@@ -8,7 +8,7 @@
  * @license https://opensource.org/licenses/MIT MIT
  *
  * @category plugin
- * @version 10.10.26
+ * @version 9.11.26
  */
 
 namespace LightPortal\Plugins\Carve;
@@ -150,28 +150,22 @@ class Carve extends Plugin
 
 	private function addOutputTransformers(CarveConverter $converter): void
 	{
-		$converter->addOutputTransformer(function (string $html): string {
-			return preg_replace(
-				'/<li>((?:(?!<\/li>).)*<input type="checkbox"[^>]*>)/',
-				'<li style="list-style: none; margin-left: -20px">$1',
-				$html
-			);
-		});
+		$converter->addOutputTransformer(fn(string $html): string => preg_replace(
+			'/<li>((?:(?!<\/li>).)*<input type="checkbox"[^>]*>)/',
+			'<li style="list-style: none; margin-left: -20px">$1',
+			$html
+		));
 
 		$converter->addOutputTransformer(function (string $html): string {
 			$html = preg_replace_callback(
 				'/<thead>(.*?)<\/thead>/s',
-				function (array $m) {
-					return '<thead>' . preg_replace('/<tr>/', '<tr class="title_bar">', $m[1]) . '</thead>';
-				},
+				fn(array $m) => '<thead>' . preg_replace('/<tr>/', '<tr class="title_bar">', $m[1]) . '</thead>',
 				$html
 			);
 
 			return preg_replace_callback(
 				'/<tbody>(.*?)<\/tbody>/s',
-				function (array $m) {
-					return '<tbody>' . preg_replace('/<tr>/', '<tr class="windowbg">', $m[1]) . '</tbody>';
-				},
+				fn(array $m) => '<tbody>' . preg_replace('/<tr>/', '<tr class="windowbg">', $m[1]) . '</tbody>',
 				$html
 			);
 		});

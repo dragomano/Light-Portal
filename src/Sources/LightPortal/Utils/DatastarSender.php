@@ -20,7 +20,7 @@ if (! defined('SMF'))
 
 final class DatastarSender
 {
-	private ServerSentEventGenerator $sse;
+	private readonly ServerSentEventGenerator $sse;
 
 	private bool $headersSent = false;
 

@@ -371,7 +371,7 @@ abstract class AbstractArea implements AreaInterface
 
 	protected function parseIds(string $value): array
 	{
-		return array_values(array_map('intval', array_filter(explode(',', $value))));
+		return array_values(array_map(intval(...), array_filter(explode(',', $value))));
 	}
 
 	protected function clearCache(): void

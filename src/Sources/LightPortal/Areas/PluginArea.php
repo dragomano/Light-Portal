@@ -148,7 +148,7 @@ final readonly class PluginArea
 		$this->cache()->flush();
 	}
 
-	protected function getFreshQuantity(): ?int
+	protected function getFreshQuantity(): int
 	{
 		return count(Setting::getEnabledPlugins());
 	}

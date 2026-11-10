@@ -78,7 +78,8 @@ final readonly class PluginHandler
 
 		foreach ($this->manager->getAll(PortalHook::prepareAssets->name) as $listener) {
 			$builder = new AssetBuilder($listener);
-			$event = new Event((object) ['builder' => $builder]);
+			$event   = new Event((object) ['builder' => $builder]);
+
 			$listener->prepareAssets($event);
 			$builder->appendTo($assets);
 		}
