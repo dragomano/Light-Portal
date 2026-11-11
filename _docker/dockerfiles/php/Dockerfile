@@ -23,41 +23,21 @@ ARG SMF_VERSION
 
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 
+COPY dockerfiles/php/download-smf.sh /usr/local/bin/download-smf.sh
+COPY dockerfiles/php/install-smf-languages.sh /usr/local/bin/install-smf-languages.sh
+COPY dockerfiles/downloads/ /tmp/smf-downloads/
+
 RUN set -eux; \
     SMF_VERSION_DASH="${SMF_VERSION//./-}"; \
-    curl -o /tmp/smf.zip https://download.simplemachines.org/index.php/smf_${SMF_VERSION_DASH}_install.zip \
+    sh /usr/local/bin/download-smf.sh "smf_${SMF_VERSION_DASH}_install.zip" /tmp/smf.zip \
     && unzip /tmp/smf.zip -d /var/www/html \
     && rm /tmp/smf.zip
 
 RUN set -eux; \
     SMF_VERSION_DASH="${SMF_VERSION//./-}"; \
-    curl -o /tmp/spanish.zip https://download.simplemachines.org/index.php/smf_${SMF_VERSION_DASH}_language-spanish_es.zip \
-    && unzip /tmp/spanish.zip -d /tmp/spanish \
-    && cp -r /tmp/spanish/Themes/default/languages/*.php /var/www/html/Themes/default/languages/ \
-    && rm -rf /tmp/spanish /tmp/spanish.zip
+    sh /usr/local/bin/install-smf-languages.sh "$SMF_VERSION_DASH" /var/www/html
 
-RUN set -eux; \
-    SMF_VERSION_DASH="${SMF_VERSION//./-}"; \
-    curl -o /tmp/russian.zip https://download.simplemachines.org/index.php/smf_${SMF_VERSION_DASH}_language-russian.zip \
-    && unzip /tmp/russian.zip -d /tmp/russian \
-    && cp -r /tmp/russian/Themes/default/languages/*.php /var/www/html/Themes/default/languages/ \
-    && rm -rf /tmp/russian /tmp/russian.zip
-
-RUN set -eux; \
-    SMF_VERSION_DASH="${SMF_VERSION//./-}"; \
-    curl -o /tmp/italian.zip https://download.simplemachines.org/index.php/smf_${SMF_VERSION_DASH}_language-italian.zip \
-    && unzip /tmp/italian.zip -d /tmp/italian \
-    && cp -r /tmp/italian/Themes/default/languages/*.php /var/www/html/Themes/default/languages/ \
-    && rm -rf /tmp/italian /tmp/italian.zip
-
-RUN set -eux; \
-    SMF_VERSION_DASH="${SMF_VERSION//./-}"; \
-    curl -o /tmp/turkish.zip https://download.simplemachines.org/index.php/smf_${SMF_VERSION_DASH}_language-turkish.zip \
-    && unzip /tmp/turkish.zip -d /tmp/turkish \
-    && cp -r /tmp/turkish/Themes/default/languages/*.php /var/www/html/Themes/default/languages/ \
-    && rm -rf /tmp/turkish /tmp/turkish.zip
-
-RUN curl -L --retry 5 --retry-delay 5 --max-time 300 \
+RUN curl --fail --show-error -L --retry 5 --retry-delay 5 --max-time 300 \
     -o /tmp/light_portal.tgz "https://github.com/dragomano/Light-Portal/releases/download/v3.0.2/light_portal_3.0.2_dev_edition.tgz" \
     && cp /tmp/light_portal.tgz /var/www/html/Packages/light_portal.tgz \
     && tar -xzf /tmp/light_portal.tgz -C /var/www/html --wildcards "Sources/*" "Themes/*" "portal.php" \
