@@ -3,6 +3,9 @@
     "nette/php-generator": "^4.2"
   },
   "config": {
-    "optimize-autoloader": true
+    "optimize-autoloader": true,
+    "platform": {
+      "php": "8.2"
+    }
   }
 }

@@ -1,14 +1,17 @@
 {
-    "require": {
-        "league/commonmark": "^2.8",
-        "zoon/commonmark-ext-youtube-iframe": "^2.0"
-    },
-    "autoload": {
-        "psr-4": {
-            "LightPortal\\Plugins\\Markdown\\SMF\\": "SMF/"
-        }
-    },
-    "config": {
-        "optimize-autoloader": true
+  "require": {
+    "league/commonmark": "^2.8",
+    "zoon/commonmark-ext-youtube-iframe": "^2.0"
+  },
+  "autoload": {
+    "psr-4": {
+      "LightPortal\\Plugins\\Markdown\\SMF\\": "SMF/"
     }
+  },
+  "config": {
+    "optimize-autoloader": true,
+    "platform": {
+      "php": "8.2"
+    }
+  }
 }

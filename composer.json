@@ -1,7 +1,7 @@
 {
   "autoload": {
     "psr-4": {
-      "LightPortal\\": "src\\Sources\\LightPortal"
+      "LightPortal\\": "src/Sources/LightPortal/"
     }
   },
   "autoload-dev": {
@@ -19,20 +19,14 @@
     "ext-zip": "*"
   },
   "require-dev": {
-    "consolidation/robo": "@dev",
+    "consolidation/robo": "^5.2",
     "dg/bypass-finals": "^1.11",
-    "mockery/mockery": "^1.6.15",
+    "mockery/mockery": "^1.6",
     "pear/archive_tar": "^1.6",
     "pestphp/pest": "^3|^4|^5",
     "pestphp/pest-plugin-faker": "^3|^4|^5",
     "rector/rector": "^2.6"
   },
-  "repositories": [
-    {
-      "type": "vcs",
-      "url": "https://github.com/laetus007/robo"
-    }
-  ],
   "config": {
     "sort-packages": true,
     "platform": {

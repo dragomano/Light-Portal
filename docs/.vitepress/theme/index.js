@@ -6,8 +6,8 @@ import { toRefs } from 'vue';
 import ExampleArea from '../components/ExampleArea.vue';
 import ExampleSites from '../components/ExampleSites.vue';
 import ExampleSitesItem from '../components/ExampleSitesItem.vue';
-import BackToTopButton from '@miletorix/vitepress-back-to-top-button';
-import '@miletorix/vitepress-back-to-top-button/style.css';
+import BackToTopButton from '@belikellwyd/vitepress-back-to-top-button';
+import '@belikellwyd/vitepress-back-to-top-button/style.css';
 
 export default {
   ...DefaultTheme,
