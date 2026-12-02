@@ -2,6 +2,10 @@
 
 #svelte_plugins {
   .information {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+
     [role='button'] {
       opacity: 0.6;
 
@@ -9,6 +13,12 @@
         opacity: 1;
         @include functions.pointer;
       }
+    }
+
+    .hidden-xs {
+      float: none;
+      margin-left: auto;
+      flex-shrink: 0;
     }
   }
 
@@ -86,7 +96,7 @@
 
   label {
     font-weight: bold;
-    color: initial;
+    color: inherit;
   }
 
   input {

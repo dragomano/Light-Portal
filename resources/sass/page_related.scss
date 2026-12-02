@@ -38,3 +38,8 @@
     }
   }
 }
+
+html.scheme-dark .related_pages .list > div {
+  background-color: var(--panel-2, #262b34);
+  border-color: var(--border, #323a46);
+}
