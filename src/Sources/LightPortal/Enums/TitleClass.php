@@ -28,6 +28,8 @@ enum TitleClass: string
 	case GENERIC_LIST_WRAPPER = 'generic_list_wrapper';
 	case PROGRESS_BAR         = 'progress_bar';
 	case POPUP_CONTENT        = 'popup_content';
+	case TITLE_ACCENT         = 'title_accent';
+	case TITLE_CONTRAST       = 'title_contrast';
 	case EMPTY                = '';
 
 	public function getList(): string

@@ -30,6 +30,8 @@ enum ContentClass: string
 	case DESCBOX              = 'descbox';
 	case BBC_CODE             = 'bbc_code';
 	case GENERIC_LIST_WRAPPER = 'generic_list_wrapper';
+	case CONTENT_ACCENT       = 'content_accent';
+	case CONTENT_CONTRAST     = 'content_contrast';
 	case EMPTY                = '';
 
 	public function getList(): string
