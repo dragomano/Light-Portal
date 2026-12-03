@@ -8,7 +8,7 @@
  * @license https://spdx.org/licenses/GPL-3.0-or-later.html GPL-3.0-or-later
  *
  * @category plugin
- * @version 10.02.26
+ * @version 03.12.26
  */
 
 namespace LightPortal\Plugins\EhPortalMigration;
@@ -24,7 +24,7 @@ if (! defined('LP_NAME'))
 
 class CategoryImport extends AbstractDatabaseCategoryImport
 {
-	protected string $langKey = 'lp_eh_portal_migration';
+	protected string $pluginName = 'eh_portal_migration';
 
 	protected string $formAction = 'import_from_ep';
 

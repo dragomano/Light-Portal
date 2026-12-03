@@ -40,9 +40,9 @@
 	@can ('light_portal_manage_pages_any')
 		<li class="lefttext">
 			<hr>
-			@icon('pager', $txt['lp_user_info']['moderate_pages'] ?? '')
+			@icon('pager', $pluginTxt['moderate_pages'] ?? '')
 			<a href="{{ $scripturl }}?action=admin;area=lp_pages;sa=main;moderate;{{ $context['session_var'] }}={{ $context['session_id'] }}">
-				{{ $txt['lp_user_info']['moderate_pages'] }}
+				{{ $pluginTxt['moderate_pages'] }}
 			</a>
 		</li>
 	@endcan

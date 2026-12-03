@@ -2,11 +2,11 @@
 	<h3 class="catbg">{{ $txt['search_results'] }}</h3>
 </div>
 
-@empty ($context['search_results'])
+@empty ($results)
 	<div class="information">{{ $txt['search_no_results'] }}</div>
 @else
 	<div class="search_results noup">
-		@foreach ($context['search_results'] as $i => $result)
+		@foreach ($results as $i => $result)
 			<div class="windowbg">
 				<div class="block">
                     <div class="floatleft half_content">

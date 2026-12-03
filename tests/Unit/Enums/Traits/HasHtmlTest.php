@@ -9,10 +9,10 @@ it('works with real ContentClass enum', function () {
     $values = ContentClass::values();
 
     expect($values)->toBeArray()
-        ->and($values)->toHaveCount(12) // ContentClass has 12 cases
+        ->and($values)->toHaveCount(14)
         ->and($values)->toHaveKey('roundframe')
         ->and($values)->toHaveKey('windowbg')
-        ->and($values)->toHaveKey('bbc_code')
+        ->and($values)->toHaveKeys(['bbc_code', 'content_accent', 'content_contrast'])
         ->and($values)->toHaveKey(''); // EMPTY case
 
     $first = ContentClass::first();
@@ -23,10 +23,10 @@ it('works with real TitleClass enum', function () {
     $values = TitleClass::values();
 
     expect($values)->toBeArray()
-        ->and($values)->toHaveCount(10) // TitleClass has 10 cases
+        ->and($values)->toHaveCount(12)
         ->and($values)->toHaveKey('cat_bar')
         ->and($values)->toHaveKey('title_bar')
-        ->and($values)->toHaveKey('progress_bar')
+        ->and($values)->toHaveKeys(['progress_bar', 'title_accent', 'title_contrast'])
         ->and($values)->toHaveKey(''); // EMPTY case
 
     $first = TitleClass::first();
@@ -37,7 +37,7 @@ it('checks that ContentClass has correct cases count', function () {
     $cases = ContentClass::cases();
 
     expect($cases)->toBeArray()
-        ->and($cases)->toHaveCount(12);
+        ->and($cases)->toHaveCount(14);
 
     // Check that we have expected case names (they come as objects, not strings)
     $caseNames = array_map(fn($case) => $case->name, $cases);
@@ -50,7 +50,7 @@ it('checks that TitleClass has correct cases count', function () {
     $cases = TitleClass::cases();
 
     expect($cases)->toBeArray()
-        ->and($cases)->toHaveCount(10);
+        ->and($cases)->toHaveCount(12);
 
     // Check that we have expected case names (they come as objects, not strings)
     $caseNames = array_map(fn($case) => $case->name, $cases);

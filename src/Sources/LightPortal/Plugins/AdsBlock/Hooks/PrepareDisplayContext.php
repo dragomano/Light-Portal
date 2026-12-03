@@ -8,7 +8,7 @@
  * @license https://spdx.org/licenses/GPL-3.0-or-later.html GPL-3.0-or-later
  *
  * @category plugin
- * @version 01.11.25
+ * @version 03.12.26
  */
 
 namespace LightPortal\Plugins\AdsBlock\Hooks;
@@ -16,7 +16,10 @@ namespace LightPortal\Plugins\AdsBlock\Hooks;
 use Bugo\Compat\Theme;
 use Bugo\Compat\Utils;
 use LightPortal\Plugins\AdsBlock\Placement;
+use LightPortal\Plugins\AdsBlock\AdsBlock;
 use LightPortal\Plugins\AdsBlock\HasMagicThings;
+
+use function LightPortal\app;
 
 class PrepareDisplayContext
 {
@@ -41,7 +44,7 @@ class PrepareDisplayContext
 
 	private function shouldProcessAds(): bool
 	{
-		return ! empty(Utils::$context['lp_ads_blocks']) && ! $this->isRepliesBelowMinimum();
+		return ! empty(app(AdsBlock::class)->getAdBlocks()) && ! $this->isRepliesBelowMinimum();
 	}
 
 	private function buildContext(array $output): array
@@ -60,7 +63,7 @@ class PrepareDisplayContext
 
 	private function hasBlock(string $placement): bool
 	{
-		return ! empty(Utils::$context['lp_ads_blocks'][$placement]);
+		return ! empty(app(AdsBlock::class)->getAdBlocks()[$placement]);
 	}
 
 	private function handleBeforeFirstPost(array $context): void

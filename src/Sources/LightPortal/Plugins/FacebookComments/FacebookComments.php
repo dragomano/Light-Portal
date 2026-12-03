@@ -8,13 +8,12 @@
  * @license https://spdx.org/licenses/GPL-3.0-or-later.html GPL-3.0-or-later
  *
  * @category plugin
- * @version 10.02.26
+ * @version 03.12.26
  */
 
 namespace LightPortal\Plugins\FacebookComments;
 
 use Bugo\Compat\Config;
-use Bugo\Compat\Lang;
 use Bugo\Compat\Utils;
 use LightPortal\Enums\PluginType;
 use LightPortal\Plugins\Event;
@@ -35,9 +34,9 @@ class FacebookComments extends Plugin
 
 	private array $sortOrder = ['reverse-time', 'time'];
 
-	public function init(): void
+	public function commentProviders(Event $e): void
 	{
-		Lang::setTxt(['lp_comment_block_set', 'facebook'], 'Facebook');
+		$e->args->providers['facebook'] = 'Facebook';
 	}
 
 	public function addSettings(Event $e): void
@@ -56,12 +55,12 @@ class FacebookComments extends Plugin
 			->toArray();
 	}
 
-	public function comments(): void
+	public function comments(Event $e): void
 	{
 		if (Setting::getCommentBlock() !== 'facebook')
 			return;
 
-		Utils::$context['lp_facebook_comment_block'] = /** @lang text */ '
+		$e->args->html = /** @lang text */ '
 			<div id="fb-root"></div>
 			<script>
 				window.fbAsyncInit = function() {

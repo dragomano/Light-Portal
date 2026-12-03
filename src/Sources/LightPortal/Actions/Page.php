@@ -122,10 +122,12 @@ final readonly class Page implements ActionInterface
 		$this->prepareMetadata();
 		$this->prepareNavigationLinks();
 		$this->prepareRelatedPages();
-		$this->prepareComments();
+
+		$commentHtml = $this->prepareComments();
+
 		$this->updateNumViews();
 
-		TemplateLoader::fromFile('page_view');
+		TemplateLoader::fromFile('page_view', ['commentHtml' => $commentHtml]);
 	}
 
 	public function getDataBySlug(string $slug): array
@@ -372,24 +374,31 @@ final readonly class Page implements ActionInterface
 			->setFallback(fn() => $this->repository->getRelatedPages($page));
 	}
 
-	private function prepareComments(): void
+	private function prepareComments(): ?string
 	{
-		if (Setting::getCommentBlock() === '' || Setting::getCommentBlock() === 'none')
-			return;
+		if (Setting::getCommentBlock() === '' || Setting::getCommentBlock() === 'none') {
+			return null;
+		}
 
-		if (empty(Utils::$context['lp_page']['options']['allow_comments']))
-			return;
+		if (empty(Utils::$context['lp_page']['options']['allow_comments'])) {
+			return null;
+		}
 
 		Lang::load('Editor');
 
-		$this->dispatcher->dispatch(PortalHook::comments);
+		$html = null;
 
-		if (isset(Utils::$context['lp_' . Setting::getCommentBlock() . '_comment_block']))
-			return;
+		$this->dispatcher->dispatch(PortalHook::comments, ['html' => &$html]);
+
+		if ($html !== null) {
+			return $html;
+		}
 
 		$this->handleApi();
 
 		app(Comment::class)->show();
+
+		return null;
 	}
 
 	private function handleApi(): void

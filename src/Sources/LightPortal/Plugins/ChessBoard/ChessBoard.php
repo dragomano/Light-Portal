@@ -8,12 +8,11 @@
  * @license https://spdx.org/licenses/GPL-3.0-or-later.html GPL-3.0-or-later
  *
  * @category plugin
- * @version 05.10.26
+ * @version 03.12.26
  */
 
 namespace LightPortal\Plugins\ChessBoard;
 
-use Bugo\Compat\Lang;
 use Bugo\Compat\Theme;
 use LightPortal\Enums\License;
 use LightPortal\Enums\Tab;
@@ -67,7 +66,7 @@ class ChessBoard extends GameBlock
 		'bevel'              => 'bevel',
 	];
 
-	public function init(): void
+	public function getDisplayTexts(): array
 	{
 		$link = Str::html('a')
 			->href('https://github.com/nmrugg/stockfish.js')
@@ -75,10 +74,11 @@ class ChessBoard extends GameBlock
 			->rel('noopener')
 			->addText('Stockfish ' . self::VERSION);
 
-		Lang::setTxt(
-			['lp_chess_board', 'description'],
-			__('lp_chess_board')['description'] . ' ' . sprintf(__('lp_chess_board')['engine_note'], $link)
-		);
+		$txt = parent::getDisplayTexts();
+
+		$txt['description'] .= ' ' . sprintf($txt['engine_note'], $link);
+
+		return $txt;
 	}
 
 	public function prepareAssets(Event $e): void

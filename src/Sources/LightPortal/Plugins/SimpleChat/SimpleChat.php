@@ -8,13 +8,12 @@
  * @license https://opensource.org/licenses/MIT MIT
  *
  * @category plugin
- * @version 05.10.26
+ * @version 03.12.26
  */
 
 namespace LightPortal\Plugins\SimpleChat;
 
 use Bugo\Compat\Theme;
-use Bugo\Compat\Utils;
 use LightPortal\Assets\ExternalJs;
 use LightPortal\Enums\Tab;
 use LightPortal\Plugins\Block;
@@ -112,12 +111,12 @@ class SimpleChat extends Block
 
 		$messages = $this->getCachedMessages($id, $e->args->cacheTime);
 
-		Utils::$context['lp_chats'][$id] = json_encode($messages, JSON_UNESCAPED_UNICODE);
-
 		$this->handleChatRequests($id, $e->args->cacheTime);
 
 		echo $this->view(params: [
 			'id'          => $id,
+			'messages'    => $messages,
+			'pluginTxt'   => $this->txt,
 			'baseUrl'     => LP_BASE_URL,
 			'parameters'  => $parameters,
 			'isInSidebar' => $this->isInSidebar($id)

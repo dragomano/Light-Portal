@@ -8,27 +8,33 @@
  * @license https://spdx.org/licenses/GPL-3.0-or-later.html GPL-3.0-or-later
  *
  * @category plugin
- * @version 01.11.25
+ * @version 03.12.26
  */
 
 namespace LightPortal\Plugins\AdsBlock;
 
 use Bugo\Compat\Utils;
+use LightPortal\Enums\ContentType;
 use LightPortal\UI\TemplateLoader;
+use LightPortal\Plugins\ConfigHandler;
+
+use function LightPortal\app;
 
 trait HasMagicThings
 {
 	protected function isRepliesBelowMinimum(): bool
 	{
-		return isset(Utils::$context['lp_ads_block_plugin']['min_replies'])
-			&& Utils::$context['topicinfo']['num_replies'] < (int) Utils::$context['lp_ads_block_plugin']['min_replies'];
+		$minimum = app(ConfigHandler::class)->get('ads_block')['min_replies'] ?? null;
+
+		return $minimum !== null && Utils::$context['topicinfo']['num_replies'] < (int) $minimum;
 	}
 
 	protected function showBlocks(string $panel = ''): void
 	{
 		echo TemplateLoader::fromFile('partials/_panel', [
-			'panel'  => $panel,
-			'blocks' => Utils::$context['lp_ads_blocks'],
+			'panel'        => $panel,
+			'blocks'       => app(AdsBlock::class)->getAdBlocks(),
+			'contentTypes' => ContentType::available(),
 		], false);
 	}
 }

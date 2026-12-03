@@ -103,8 +103,10 @@ $list = $txtData = [];
 $list['version'] = LP_VERSION;
 
 $pluginList = app(PluginList::class)();
-$handler    = app(PluginHandler::class)($pluginList);
-$plugins    = $handler->getLoadedPlugins();
+
+app(PluginHandler::class)($pluginList);
+
+$plugins = PluginHandler::getLoadedPlugins();
 
 $i = 0;
 
@@ -141,9 +143,9 @@ foreach ($links as $type => $plugin) {
 			$list[$type][$i]['languages'][$shortname] = $txtData[$shortname]['description'] ?? '';
 		}
 
-		$origValues = $list[$type][$i]['languages'];
-
+		$origValues   = $list[$type][$i]['languages'];
 		$uniqueValues = array_filter($origValues, fn($value) => $value !== $origValues['english']);
+
 		$uniqueValues['english'] = $origValues['english'];
 
 		$list[$type][$i]['languages'] = array_intersect_key($origValues, $uniqueValues);

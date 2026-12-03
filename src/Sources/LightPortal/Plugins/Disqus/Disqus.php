@@ -8,12 +8,11 @@
  * @license https://spdx.org/licenses/GPL-3.0-or-later.html GPL-3.0-or-later
  *
  * @category plugin
- * @version 05.10.26
+ * @version 03.12.26
  */
 
 namespace LightPortal\Plugins\Disqus;
 
-use Bugo\Compat\Lang;
 use Bugo\Compat\Utils;
 use LightPortal\Assets\ExternalJs;
 use LightPortal\Enums\PluginType;
@@ -30,9 +29,9 @@ if (! defined('LP_NAME'))
 #[PluginAttribute(type: PluginType::COMMENT)]
 class Disqus extends Plugin
 {
-	public function init(): void
+	public function commentProviders(Event $e): void
 	{
-		Lang::setTxt(['lp_comment_block_set', $this->name], 'Disqus');
+		$e->args->providers[$this->name] = 'Disqus';
 	}
 
 	public function addSettings(Event $e): void
@@ -45,12 +44,12 @@ class Disqus extends Plugin
 			->toArray();
 	}
 
-	public function comments(): void
+	public function comments(Event $e): void
 	{
 		if (Setting::getCommentBlock() !== $this->name || empty($this->context['shortname']))
 			return;
 
-		Utils::$context['lp_disqus_comment_block'] = /** @lang text */ '
+		$e->args->html = /** @lang text */ '
 			<div id="disqus_thread" class="windowbg"></div>
 			<script>
 				let disqus_config = function () {

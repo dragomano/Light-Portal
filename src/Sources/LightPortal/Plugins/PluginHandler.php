@@ -29,21 +29,27 @@ if (! defined('LP_NAME'))
 
 final readonly class PluginHandler
 {
+	private const SERVICE_PREFIX = 'plugin.';
+
 	public function __construct(
 		private EventManager $manager,
 		private AssetHandler $assetHandler,
-		private ConfigHandler $configHandler,
 		private LangHandler $langHandler,
 		array $plugins = []
 	) {
 		$this->prepareListeners($plugins);
 		$this->prepareAssets();
 		$this->assetHandler->minify();
-
-		Utils::$context['lp_loaded_addons'] = $this->getLoadedPlugins();
 	}
 
-	public function getLoadedPlugins(): array
+	public static function getLoadedPlugin(string $name): ?PluginInterface
+	{
+		$service = self::SERVICE_PREFIX . $name;
+
+		return app()->has($service) ? app($service) : null;
+	}
+
+	public static function getLoadedPlugins(): array
 	{
 		if (! app()->has('plugins')) {
 			return [];
@@ -54,11 +60,16 @@ final readonly class PluginHandler
 		try {
 			$warehouse = app()->get('plugins');
 		} catch (Throwable $e) {
-			ErrorHandler::log('[LP] pluginHandler: ' . $e->getMessage(), file: $e->getFile(), line: $e->getLine());
+			ErrorHandler::log(
+				'[LP] pluginHandler: ' . $e->getMessage(),
+				file: $e->getFile(),
+				line: $e->getLine(),
+			);
 		}
 
 		$processed = array_map(function (PluginInterface $plugin) {
 			$data = get_object_vars($plugin);
+
 			$data['name'] = $plugin->getCamelName();
 
 			return [$plugin->getSnakeName() => $data];
@@ -81,6 +92,7 @@ final readonly class PluginHandler
 			$event   = new Event((object) ['builder' => $builder]);
 
 			$listener->prepareAssets($event);
+
 			$builder->appendTo($assets);
 		}
 
@@ -104,18 +116,20 @@ final readonly class PluginHandler
 
 			app()->add($className)->addTag('plugins');
 
-			$this->manager->addHookListener(app($className));
+			$plugin = app($className);
+
+			app()->set(self::SERVICE_PREFIX . $plugin->getSnakeName(), $plugin);
+
+			$this->manager->addHookListener($plugin);
 		}
 	}
 
 	private function handlePlugin(string $pluginName): void
 	{
 		$snakeName = Str::getSnakeName($pluginName);
-
-		$path = __DIR__ . DIRECTORY_SEPARATOR . $pluginName . DIRECTORY_SEPARATOR;
+		$path      = __DIR__ . DIRECTORY_SEPARATOR . $pluginName . DIRECTORY_SEPARATOR;
 
 		$this->assetHandler->handle($path, $pluginName);
-		$this->configHandler->handle($snakeName);
-		$this->langHandler->handle($path, $snakeName);
+		$this->langHandler->load($path, $snakeName);
 	}
 }

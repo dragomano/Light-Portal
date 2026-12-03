@@ -3,10 +3,10 @@
 	<tbody>
 	<tr class="popup_content">
 		<td class="descbox" colspan="2">
-			<strong>{{ $txt['lp_main_menu']['menu_item'] }}</strong>
+			<strong>{{ $pluginTxt['menu_item'] }}</strong>
 		</td>
 	</tr>
-	@php $i = 0; @endphp;
+	@php $i = 0; @endphp
 	@foreach ($context['lp_languages'] as $lang)
 		<tr class="bg {{ $i++ % 2 === 0 ? 'odd' : 'even' }}">
 			<td><strong>{{ $lang['name'] }}</strong></td>
@@ -15,7 +15,7 @@
 					type="text"
 					name="portal_item_langs[{{ $lang['filename'] }}]"
 					placeholder="{{ $lang['filename'] }}"
-					value="{{ $context['lp_main_menu_portal_langs'][$lang['filename']] ?? '' }}"
+					value="{{ $portalLangs[$lang['filename']] ?? '' }}"
 				>
 			</td>
 		</tr>
@@ -28,10 +28,10 @@
 	<tbody>
 	<tr class="popup_content">
 		<td class="descbox" colspan="2">
-			<strong>{{ $txt['lp_main_menu']['menu_item'] }}</strong>
+			<strong>{{ $pluginTxt['menu_item'] }}</strong>
 		</td>
 	</tr>
-	@php $i = 0; @endphp;
+	@php $i = 0; @endphp
 	@foreach ($context['lp_languages'] as $lang)
 		<tr class="bg {{ $i++ % 2 === 0 ? 'odd' : 'even' }}">
 			<td><strong>{{ $lang['name'] }}</strong></td>
@@ -40,7 +40,7 @@
 					type="text"
 					name="forum_item_langs[{{ $lang['filename'] }}]"
 					placeholder="{{ $lang['filename'] }}"
-					value="{{ $context['lp_main_menu_forum_langs'][$lang['filename']] ?? '' }}"
+					value="{{ $forumLangs[$lang['filename']] ?? '' }}"
 				>
 			</td>
 		</tr>

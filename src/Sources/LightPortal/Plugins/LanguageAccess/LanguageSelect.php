@@ -8,13 +8,16 @@
  * @license https://spdx.org/licenses/GPL-3.0-or-later.html GPL-3.0-or-later
  *
  * @category plugin
- * @version 10.02.26
+ * @version 03.12.26
  */
 
 namespace LightPortal\Plugins\LanguageAccess;
 
 use Bugo\Compat\Utils;
 use LightPortal\UI\Partials\AbstractSelect;
+use LightPortal\Plugins\LangHandler;
+
+use function LightPortal\app;
 
 if (! defined('LP_NAME'))
 	die('No direct access...');
@@ -39,7 +42,7 @@ final class LanguageSelect extends AbstractSelect
 		return [
 			'id'       => 'allowed_languages',
 			'multiple' => true,
-			'hint'     => __('lp_language_access')['allowed_languages_subtext'],
+			'hint'     => app(LangHandler::class)->get('language_access')['allowed_languages_subtext'],
 			'value'    => $this->normalizeValue($this->params['allowed_languages']),
 		];
 	}

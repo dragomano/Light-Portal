@@ -8,7 +8,7 @@
  * @license https://spdx.org/licenses/GPL-3.0-or-later.html GPL-3.0-or-later
  *
  * @category plugin
- * @version 28.10.26
+ * @version 03.12.26
  */
 
 namespace LightPortal\Plugins\Search;
@@ -105,9 +105,7 @@ class Search extends Block
 
 		$this->breadcrumbs()->add(Utils::$context['page_title']);
 
-		Utils::$context['search_results'] = $this->getResults();
-
-		$this->useCustomTemplate();
+		$this->useCustomTemplate(params: ['results' => $this->getResults()]);
 
 		Utils::obExit();
 	}

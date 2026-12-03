@@ -3,32 +3,14 @@
 declare(strict_types=1);
 
 use Bugo\Compat\Config;
-use Bugo\Compat\Lang;
-use Bugo\Compat\Utils;
 use LightPortal\Assets\ExternalResource;
 use LightPortal\Enums\PluginType;
+use LightPortal\Plugins\ConfigHandler;
 use LightPortal\Plugins\Plugin;
 use LightPortal\Plugins\PluginAttribute;
 use LightPortal\Repositories\PluginRepositoryInterface;
 use Tests\AppMockRegistry;
-
-function lpInitPluginContext(string $snake): void
-{
-    Lang::$txt['lp_' . $snake] = Lang::$txt['lp_' . $snake] ?? [];
-    Utils::$context['lp_' . $snake . '_plugin'] = Utils::$context['lp_' . $snake . '_plugin'] ?? [];
-}
-
-beforeEach(function () {
-    foreach ([
-        'test_configured_plugin',
-        'test_plain_plugin',
-        'test_multi_type_plugin',
-        'test_parent_plugin',
-        'test_child_plugin',
-    ] as $snake) {
-        lpInitPluginContext($snake);
-    }
-});
+use Tests\ReflectionAccessor;
 
 it('resolves camel and snake names', function () {
     $plugin = new TestConfiguredPlugin();
@@ -81,21 +63,25 @@ it('checks if the plugin is enabled', function () {
 
 it('adds default values to the plugin context', function () {
     $repository = mock(PluginRepositoryInterface::class);
+    $repository->shouldReceive('getSettings')->once()->andReturn([]);
     $repository->shouldReceive('changeSettings')
         ->once()
         ->with('test_configured_plugin', ['lp_test_param' => 'default']);
 
-    AppMockRegistry::set(PluginRepositoryInterface::class, $repository);
+    $config = new ConfigHandler($repository);
+    AppMockRegistry::set(ConfigHandler::class, $config);
 
     $plugin = new TestConfiguredPlugin();
     $plugin->addDefaultValues(['lp_test_param' => 'default']);
 
-    expect(Utils::$context['lp_test_configured_plugin_plugin']['lp_test_param'])->toBe('default');
+    $pluginContext = new ReflectionAccessor($plugin);
+    expect($pluginContext->getProperty('context'))->toBe(['lp_test_param' => 'default']);
 
     // Existing context values must not be overwritten
     $plugin->addDefaultValues(['lp_test_param' => 'other']);
 
-    expect(Utils::$context['lp_test_configured_plugin_plugin']['lp_test_param'])->toBe('default');
+    expect($pluginContext->getProperty('context'))->toBe(['lp_test_param' => 'default'])
+        ->and($config->get('test_configured_plugin'))->toBe(['lp_test_param' => 'default']);
 });
 
 it('loads external resources', function () {

@@ -5,10 +5,12 @@ declare(strict_types=1);
 use Bugo\Compat\Config;
 use Bugo\Compat\Lang;
 use Bugo\Compat\User;
+use Bugo\Compat\Utils;
 use LightPortal\Database\PortalSql;
 use LightPortal\Enums\ContentType;
 use LightPortal\Enums\Status;
 use LightPortal\Events\EventDispatcherInterface;
+use LightPortal\Plugins\LangHandler;
 use LightPortal\Repositories\AbstractRepository;
 use LightPortal\Repositories\BlockRepository;
 use LightPortal\Utils\CacheInterface;
@@ -23,7 +25,6 @@ arch()
 
 beforeEach(function () {
     Lang::$txt['guest_title'] = 'Guest';
-    Lang::$txt['lp_custom']['title'] = 'Custom';
 
     User::$me = new User(1);
     User::$me->language = 'english';
@@ -49,6 +50,10 @@ beforeEach(function () {
 });
 
 it('returns grouped blocks for placements', function () {
+    $catalog = mock(LangHandler::class);
+    $catalog->shouldReceive('getForDisplay')->once()->with('custom')->andReturn(['title' => 'Custom']);
+    AppMockRegistry::set(LangHandler::class, $catalog);
+
     $this->sql->getAdapter()->query(/** @lang text */ "
         INSERT INTO lp_blocks (
             block_id, icon, type, placement, priority, permissions, status, areas, title_class, content_class
@@ -65,7 +70,8 @@ it('returns grouped blocks for placements', function () {
     expect($result)->toHaveKey('left')
         ->and($result)->toHaveKey('right')
         ->and($result['left'])->toHaveKey(1)
-        ->and($result['left'][1]['title'])->toBe('Block One');
+        ->and($result['left'][1]['title'])->toBe('Block One')
+        ->and(Utils::$context['lp_missing_block_types'] ?? [])->not->toHaveKey('custom');
 });
 
 it('returns list blocks with parameters', function () {

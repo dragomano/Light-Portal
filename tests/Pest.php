@@ -44,10 +44,9 @@ $GLOBALS['_INITIAL_STATE'] = [
     'context'     => $GLOBALS['context'],
 ];
 
-require_once __DIR__ . '/../src/Sources/LightPortal/Libs/autoload.php';
-
-pest()->extends(CustomTestCase::class);
-
 require_once __DIR__ . '/constants.php';
 require_once __DIR__ . '/functions.php';
+require_once __DIR__ . '/../src/Sources/LightPortal/Libs/autoload.php';
 require_once __DIR__ . '/namespace_functions.php';
+
+pest()->extends(CustomTestCase::class);

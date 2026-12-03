@@ -8,7 +8,7 @@
  * @license https://spdx.org/licenses/GPL-3.0-or-later.html GPL-3.0-or-later
  *
  * @category plugin
- * @version 07.11.26
+ * @version 03.12.26
  */
 
 namespace LightPortal\Plugins\PluginMaker;
@@ -25,7 +25,8 @@ use LightPortal\Enums\License;
 use LightPortal\Enums\PluginType;
 use LightPortal\Enums\Tab;
 use LightPortal\Events\EventDispatcherInterface;
-use LightPortal\Repositories\PluginRepositoryInterface;
+use LightPortal\Plugins\ConfigHandler;
+use LightPortal\Plugins\LangHandler;
 use LightPortal\UI\Fields\CheckboxField;
 use LightPortal\UI\Fields\CustomField;
 use LightPortal\UI\Fields\SelectField;
@@ -56,115 +57,127 @@ class Handler
 
 	private const PLUGIN_NAME = 'MyNewAddon';
 
+	private array $plugin = [];
+
 	public function __construct(private readonly EventDispatcherInterface $dispatcher) {}
 
 	public function add(): void
 	{
-		Utils::$context['page_title'] = __('lp_portal') . ' - ' . __('lp_plugin_maker')['add_title'];
-		Utils::$context['page_area_title'] = __('lp_plugin_maker')['add_title'];
+		$pluginTxt = app(LangHandler::class)->get('plugin_maker');
+
+		Utils::$context['page_title']  = __('lp_portal') . ' - ' . $pluginTxt['add_title'];
 		Utils::$context['form_action'] = Config::$scripturl . '?action=admin;area=lp_plugins;sa=add';
 
 		$this->setFormSubmitContext();
 
 		Utils::$context[Utils::$context['admin_menu_name']]['tab_data'] = [
 			'title'       => LP_NAME,
-			'description' => __('lp_plugin_maker')['add_desc'],
+			'description' => $pluginTxt['add_desc'],
 		];
 
-		Lang::setTxt(
-			['lp_plugin_maker', 'add_info'],
-			sprintf(
-				__('lp_plugin_maker')['add_info'],
-				sprintf(
-					Str::html('strong')
-						->style('color', 'initial')
-						->setHtml('%s/' . Str::html('span', ['data-text' => '$plugin_name'])->setText('%s'))
-						->toHtml(),
-					LP_ADDON_DIR,
-					self::PLUGIN_NAME,
-				)
-			)
+		$pluginTxt['add_info'] = sprintf(
+			$pluginTxt['add_info'],
+			Str::html('strong')
+				->style('color', 'initial')
+				->setHtml(LP_ADDON_DIR . '/' . Str::html('span', ['data-text' => '$plugin_name'])->setText(self::PLUGIN_NAME))
+				->toHtml()
 		);
 
-		if (! is_writable(LP_ADDON_DIR)) {
-			Utils::$context['lp_addon_dir_is_not_writable'] = sprintf(
-				__('lp_plugin_maker')['addon_dir_not_writable'], LP_ADDON_DIR
-			);
-		}
+		$directoryError = is_writable(LP_ADDON_DIR)
+			? ''
+			: sprintf($pluginTxt['addon_dir_not_writable'], LP_ADDON_DIR);
 
-		$this->prepareForumLanguages();
-		$this->validateData();
-		$this->prepareFormFields();
-		$this->setData();
+		$languages = $this->getForumLanguages();
+
+		app()->add(Validator::class)->addArguments([PortalSqlInterface::class, EventDispatcherInterface::class]);
+
+		$validator = app(Validator::class);
+
+		$this->validateData($validator->validate(), $languages);
+
+		$errors = $validator->getErrorMessages();
+
+		$this->prepareFormFields($languages);
+		$this->setData($errors);
 
 		if (DatastarSender::isDatastarRequest()) {
-			$this->sendFormUpdate();
+			$this->sendFormUpdate($errors);
 			exit;
 		}
 
-		$this->useCustomTemplate();
+		$this->useCustomTemplate(params: [
+			'pluginTxt'      => $pluginTxt,
+			'languages'      => $languages,
+			'postErrors'     => $this->getPostErrorsHtml($errors),
+			'directoryError' => $directoryError,
+			'options'        => $this->plugin['options'],
+			'optionTypes'    => array_combine(
+				[
+					'text', 'url', 'color', 'int', 'float', 'check',
+					'multiselect', 'select', 'range', 'title', 'desc', 'callback'
+				],
+				$pluginTxt['option_type_set']
+			),
+		]);
 
 		Utils::obExit();
 	}
 
-	public function prepareForumLanguages(): void
+	private function getForumLanguages(): array
 	{
-		$temp = Lang::get();
-
+		$default  = 'english';
+		$temp     = Lang::get();
 		$baseLang = Language::getNameFromLocale(Config::$language);
 
 		if (empty(Config::$modSettings['userLanguage'])) {
-			Utils::$context['lp_languages'] = ['english' => $temp[Language::getFallbackValue()]];
+			$languages = [$default => $temp[Language::getFallbackValue()]];
 
-			if ($baseLang !== 'english') {
-				Utils::$context['lp_languages'][$baseLang] = $temp[Config::$language];
+			if ($baseLang !== $default) {
+				$languages[$baseLang] = $temp[Config::$language];
 			}
 
-			return;
+			return $languages;
 		}
 
 		$userLang = Language::getNameFromLocale(User::$me->language);
 
-		Utils::$context['lp_languages'] = array_merge([
-			'english' => $temp[Language::getFallbackValue()],
+		return array_merge([
+			$default  => $temp[Language::getFallbackValue()],
 			$userLang => $temp[User::$me->language],
 			$baseLang => $temp[Config::$language],
 		]);
 	}
 
-	private function validateData(): void
+	private function validateData(array $postData, array $languages): void
 	{
-		app()->add(Validator::class)->addArguments([PortalSqlInterface::class, EventDispatcherInterface::class]);
+		$defaults = app(ConfigHandler::class)->get('plugin_maker');
 
-		$postData = app(Validator::class)->validate();
-
-		Utils::$context['lp_plugin'] = [
-			'name'       => $postData['name'] ?? Utils::$context['lp_plugin']['name'] = self::PLUGIN_NAME,
-			'type'       => $postData['type'] ?? Utils::$context['lp_plugin']['type'] ?? PluginType::BLOCK->value,
-			'icon'       => $postData['icon'] ?? Utils::$context['lp_plugin']['icon'] ?? '',
+		$this->plugin = [
+			'name'       => $postData['name'] ?? self::PLUGIN_NAME,
+			'type'       => $postData['type'] ?? $this->plugin['type'] ?? PluginType::BLOCK->value,
+			'icon'       => $postData['icon'] ?? $this->plugin['icon'] ?? '',
 			'author'     => $postData['author']
-								?? Utils::$context['lp_plugin']['author']
-								?? Utils::$context['lp_plugin_maker_plugin']['author']
+								?? $this->plugin['author']
+								?? $defaults['author']
 								?? User::$me->name,
-			'email'      => $postData['email'] ?? Utils::$context['lp_plugin']['email']
-								?? Utils::$context['lp_plugin_maker_plugin']['email']
+			'email'      => $postData['email'] ?? $this->plugin['email']
+								?? $defaults['email']
 								?? User::$me->email,
 			'site'       => $postData['site']
-								?? Utils::$context['lp_plugin']['site']
-								?? Utils::$context['lp_plugin_maker_plugin']['site']
+								?? $this->plugin['site']
+								?? $defaults['site']
 								?? 'https://custom.simplemachines.org/index.php?mod=4244',
 			'license'    => $postData['license']
-								?? Utils::$context['lp_plugin']['license']
-								?? Utils::$context['lp_plugin_maker_plugin']['license']
+								?? $this->plugin['license']
+								?? $defaults['license']
 								?? License::Gpl3->name,
-			'smf_hooks'  => $postData['smf_hooks'] ?? Utils::$context['lp_plugin']['smf_hooks'] ?? false,
-			'smf_ssi'    => $postData['smf_ssi'] ?? Utils::$context['lp_plugin']['smf_ssi'] ?? false,
-			'components' => $postData['components'] ?? Utils::$context['lp_plugin']['components'] ?? false,
-			'options'    => Utils::$context['lp_plugin']['options'] ?? []
+			'smf_hooks'  => $postData['smf_hooks'] ?? $this->plugin['smf_hooks'] ?? false,
+			'smf_ssi'    => $postData['smf_ssi'] ?? $this->plugin['smf_ssi'] ?? false,
+			'components' => $postData['components'] ?? $this->plugin['components'] ?? false,
+			'options'    => $this->plugin['options'] ?? []
 		];
 
 		$this->prepareTypes();
-
 		$this->validateIcon();
 
 		if (! empty($postData['option_name'])) {
@@ -172,7 +185,7 @@ class Handler
 				if (empty($option))
 					continue;
 
-				Utils::$context['lp_plugin']['options'][$id] = [
+				$this->plugin['options'][$id] = [
 					'name'         => $option,
 					'type'         => $postData['option_type'][$id],
 					'default'      => $postData['option_type'][$id] === 'check'
@@ -184,36 +197,40 @@ class Handler
 			}
 		}
 
-		foreach (array_keys(Utils::$context['lp_languages']) as $lang) {
-			Utils::$context['lp_plugin']['titles'][$lang]
-				= $postData['titles'][$lang] ?? Utils::$context['lp_plugin']['titles'][$lang] ?? '';
-			Utils::$context['lp_plugin']['descriptions'][$lang]
-				= $postData['descriptions'][$lang] ?? Utils::$context['lp_plugin']['descriptions'][$lang] ?? '';
+		foreach (array_keys($languages) as $lang) {
+			$this->plugin['titles'][$lang]
+				= $postData['titles'][$lang] ?? $this->plugin['titles'][$lang] ?? '';
+
+			$this->plugin['descriptions'][$lang]
+				= $postData['descriptions'][$lang] ?? $this->plugin['descriptions'][$lang] ?? '';
 
 			if (! empty($postData['option_translations'][$lang])) {
 				foreach ($postData['option_translations'][$lang] as $id => $translation) {
 					if (! empty($translation)) {
-						Utils::$context['lp_plugin']['options'][$id]['translations'][$lang] = $translation;
+						$this->plugin['options'][$id]['translations'][$lang] = $translation;
 					}
 				}
 			}
 		}
 
-		Utils::$context['lp_plugin']['titles']       = array_filter(Utils::$context['lp_plugin']['titles']);
-		Utils::$context['lp_plugin']['descriptions'] = array_filter(Utils::$context['lp_plugin']['descriptions']);
+		$this->plugin['titles']       = array_filter($this->plugin['titles']);
+		$this->plugin['descriptions'] = array_filter($this->plugin['descriptions']);
 
-		Str::cleanBbcode(Utils::$context['lp_plugin']['descriptions']);
+		Str::cleanBbcode($this->plugin['descriptions']);
 	}
 
-	private function prepareFormFields(): void
+	private function prepareFormFields(array $languages): void
 	{
+		$plugin = $this->plugin;
+		$txt    = app(LangHandler::class)->get('plugin_maker');
+
 		Security::checkSubmitOnce('register');
 
 		$this->prepareIconList();
 
-		TextField::make('name', __('lp_plugin_maker')['name'])
+		TextField::make('name', $txt['name'])
 			->setTab(Tab::CONTENT)
-			->setDescription(__('lp_plugin_maker')['name_subtext'])
+			->setDescription($txt['name_subtext'])
 			->required()
 			->setAttributes([
 				'maxlength' => 255,
@@ -221,71 +238,71 @@ class Handler
 				'style'     => 'width: 100%',
 				'data-bind' => 'plugin_name',
 			])
-			->setValue(Utils::$context['lp_plugin']['name']);
+			->setValue($plugin['name']);
 
-		CustomField::make('type', __('lp_plugin_maker')['type'])
+		CustomField::make('type', $txt['type'])
 			->setTab(Tab::CONTENT)
-			->setValue(static fn() => new TypeSelect());
+			->setValue(static fn() => new TypeSelect(['value' => $plugin['type']]));
 
 		CustomField::make('icon', __('current_icon'))
 			->setTab(Tab::CONTENT)
 			->setValue(static fn() => SelectFactory::icon([
-				'icon' => Utils::$context['lp_plugin']['icon'],
-				'type' => Utils::$context['lp_plugin']['type'],
+				'icon' => $plugin['icon'],
+				'type' => $plugin['type'],
 			]));
 
-		$this->setTitleField();
+		$this->setTitleField($languages);
 
 		TextField::make('author', __('author'))
 			->setTab('copyright')
 			->setAttribute('maxlength', 255)
 			->required()
-			->setValue(Utils::$context['lp_plugin']['author']);
+			->setValue($plugin['author']);
 
 		TextField::make('email', __('email'))
 			->setTab('copyright')
 			->setAttribute('maxlength', 255)
 			->setAttribute('style', 'width: 100%')
 			->setType('email')
-			->setValue(Utils::$context['lp_plugin']['email']);
+			->setValue($plugin['email']);
 
 		UrlField::make('site', __('website'))
 			->setTab('copyright')
-			->setDescription(__('lp_plugin_maker')['site_subtext'])
+			->setDescription($txt['site_subtext'])
 			->placeholder('https://custom.simplemachines.org/index.php?mod=4244')
-			->setValue(Utils::$context['lp_plugin']['site']);
+			->setValue($plugin['site']);
 
-		SelectField::make('license', __('lp_plugin_maker')['license'])
+		SelectField::make('license', $txt['license'])
 			->setTab('copyright')
 			->setOptions(array_merge(
 				array_column(License::cases(), 'value', 'name'),
-				['own' => __('lp_plugin_maker')['license_own']]
+				['own' => $txt['license_own']]
 			))
-			->setValue(Utils::$context['lp_plugin']['license']);
+			->setValue($plugin['license']);
 
-		CheckboxField::make('smf_hooks', __('lp_plugin_maker')['use_smf_hooks'])
-			->setValue(Utils::$context['lp_plugin']['smf_hooks']);
+		CheckboxField::make('smf_hooks', $txt['use_smf_hooks'])
+			->setValue($plugin['smf_hooks']);
 
-		CheckboxField::make('smf_ssi', __('lp_plugin_maker')['use_smf_ssi'])
-			->setValue(Utils::$context['lp_plugin']['smf_ssi']);
+		CheckboxField::make('smf_ssi', $txt['use_smf_ssi'])
+			->setValue($plugin['smf_ssi']);
 
-		CheckboxField::make('components', __('lp_plugin_maker')['use_components'])
-			->setValue(Utils::$context['lp_plugin']['components']);
+		CheckboxField::make('components', $txt['use_components'])
+			->setValue($plugin['components']);
 
 		$this->preparePostFields();
 	}
 
-	private function setTitleField(): void
+	private function setTitleField(array $languages): void
 	{
 		$value = Str::html('div');
 
-		if (count(Utils::$context['lp_languages']) > 1) {
+		if (count($languages) > 1) {
 			$nav = Str::html('nav');
 			if (! Utils::$context['right_to_left']) {
 				$nav->class('floatleft');
 			}
 
-			foreach (Utils::$context['lp_languages'] as $key => $lang) {
+			foreach ($languages as $key => $lang) {
 				$link = Str::html('a')
 					->class('button floatnone')
 					->setText($lang['name'])
@@ -302,20 +319,20 @@ class Handler
 			$value->addHtml($nav);
 		}
 
-		foreach (Utils::$context['lp_languages'] as $key => $lang) {
+		foreach ($languages as $key => $lang) {
 			$inputDiv = Str::html('div')
 				->setAttribute('data-show', "\$tab === '$key'");
 
 			$inputTitle = Str::html('input')
 				->setAttribute('type', 'text')
 				->setAttribute('name', "titles[$key]")
-				->setAttribute('value', Utils::$context['lp_plugin']['titles'][$key] ?? '')
+				->setAttribute('value', $this->plugin['titles'][$key] ?? '')
 				->placeholder(__('lp_title'));
 
 			$inputDescription = Str::html('input')
 				->setAttribute('type', 'text')
 				->setAttribute('name', "descriptions[$key]")
-				->setAttribute('value', Utils::$context['lp_plugin']['descriptions'][$key] ?? '')
+				->setAttribute('value', $this->plugin['descriptions'][$key] ?? '')
 				->placeholder(__('lp_page_description'));
 
 			if ($lang['filename'] === Language::getFallbackValue()) {
@@ -324,6 +341,7 @@ class Handler
 
 			$inputDiv->addHtml($inputTitle);
 			$inputDiv->addHtml($inputDescription);
+
 			$value->addHtml($inputDiv);
 		}
 
@@ -332,18 +350,18 @@ class Handler
 			->setValue($value);
 	}
 
-	private function setData(): void
+	private function setData(array $errors): void
 	{
 		if (
-			! empty(Utils::$context['post_errors'])
-			|| empty(Utils::$context['lp_plugin'])
+			$errors !== []
+			|| empty($this->plugin)
 			|| $this->request()->hasNot('save')
 		)
 			return;
 
 		Security::checkSubmitOnce('check');
 
-		$generator = new Generator(Utils::$context['lp_plugin']);
+		$generator = new Generator($this->plugin);
 		$generator->generate();
 
 		$this->saveAuthorData();
@@ -353,19 +371,19 @@ class Handler
 
 	private function prepareTypes(): void
 	{
-		$types = explode(',', Utils::$context['lp_plugin']['type']);
+		$types = explode(',', $this->plugin['type']);
 
 		if (in_array(PluginType::GAMES->value, $types) || in_array(PluginType::SSI->value, $types)) {
 			$types = array_unique(array_merge([PluginType::BLOCK->value], $types));
 		}
 
-		Utils::$context['lp_plugin']['types'] = $types;
+		$this->plugin['types'] = $types;
 	}
 
 	private function validateIcon(): void
 	{
-		$types = Utils::$context['lp_plugin']['types'];
-		$icon  = Utils::$context['lp_plugin']['icon'];
+		$types = $this->plugin['types'];
+		$icon  = $this->plugin['icon'];
 
 		$excludes = [
 			PluginType::BLOCK->value,
@@ -374,17 +392,17 @@ class Handler
 		];
 
 		if (empty(array_intersect($types, $excludes)) || $icon === 'undefined') {
-			Utils::$context['lp_plugin']['icon'] = '';
+			$this->plugin['icon'] = '';
 		}
 	}
 
 	private function saveAuthorData(): void
 	{
-		app(PluginRepositoryInterface::class)->changeSettings('plugin_maker', [
-			'author'  => Utils::$context['lp_plugin']['author'],
-			'email'   => Utils::$context['lp_plugin']['email'],
-			'site'    => Utils::$context['lp_plugin']['site'],
-			'license' => Utils::$context['lp_plugin']['license'],
+		app(ConfigHandler::class)->save('plugin_maker', [
+			'author'  => $this->plugin['author'],
+			'email'   => $this->plugin['email'],
+			'site'    => $this->plugin['site'],
+			'license' => $this->plugin['license'],
 		]);
 	}
 }

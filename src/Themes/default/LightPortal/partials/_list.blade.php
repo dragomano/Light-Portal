@@ -12,7 +12,7 @@
 @foreach ($blocks[$panel] as $block)
 	@php
 		// Skip empty content blocks
-		if (in_array($block['type'], array_keys($context['lp_content_types'])) && empty($block['content'])) {
+		if (isset($contentTypes[$block['type']]) && empty($block['content'])) {
 			continue;
 		}
 

@@ -8,7 +8,7 @@
  * @license https://spdx.org/licenses/GPL-3.0-or-later.html GPL-3.0-or-later
  *
  * @category plugin
- * @version 29.10.25
+ * @version 03.12.26
  */
 
 namespace LightPortal\Plugins\MainMenu;
@@ -45,26 +45,29 @@ class MainMenu extends Plugin
 
 	public function menuButtons(array &$buttons): void
 	{
-		$this->prepareVariables();
+		$portalLangs = $this->getLabels('portal_langs');
+		$forumLangs  = $this->getLabels('forum_langs');
 
-		if (! empty(Utils::$context['lp_main_menu_portal_langs'][User::$me->language])) {
-			$buttons[LP_ACTION]['title'] = Utils::$context['lp_main_menu_portal_langs'][User::$me->language];
+		if (! empty($portalLangs[User::$me->language])) {
+			$buttons[LP_ACTION]['title'] = $portalLangs[User::$me->language];
 		}
 
-		if (! empty(Utils::$context['lp_main_menu_forum_langs'][User::$me->language])) {
+		if (! empty($forumLangs[User::$me->language])) {
 			$action = empty(Config::$modSettings['lp_standalone_mode']) ? Action::HOME->value : Action::FORUM->value;
-			$buttons[$action]['title'] = Utils::$context['lp_main_menu_forum_langs'][User::$me->language];
+			$buttons[$action]['title'] = $forumLangs[User::$me->language];
 		}
 	}
 
 	public function frontLayouts(): void
 	{
+		$portalLangs = $this->getLabels('portal_langs');
+
 		if (
-			! empty(Utils::$context['lp_main_menu_portal_langs'][User::$me->language])
+			! empty($portalLangs[User::$me->language])
 			&& ! empty($this->breadcrumbs()->getByIndex(1))
 		) {
 			$this->breadcrumbs()->update(
-				1, 'name', Utils::$context['lp_main_menu_portal_langs'][User::$me->language]
+				1, 'name', $portalLangs[User::$me->language]
 			);
 		}
 	}
@@ -78,9 +81,11 @@ class MainMenu extends Plugin
 	{
 		Language::prepareList();
 
-		$this->prepareVariables();
-
-		return $this->view();
+		return $this->view(params: [
+			'portalLangs' => $this->getLabels('portal_langs'),
+			'forumLangs'  => $this->getLabels('forum_langs'),
+			'pluginTxt'   => $this->txt,
+		]);
 	}
 
 	public function saveSettings(Event $e): void
@@ -109,14 +114,10 @@ class MainMenu extends Plugin
 		$e->args->settings['forum_langs']  = json_encode($forumLangs, JSON_UNESCAPED_UNICODE);
 	}
 
-	private function prepareVariables(): void
+	private function getLabels(string $key): array
 	{
-		Utils::$context['lp_main_menu_portal_langs'] = Utils::jsonDecode(
-			$this->context['portal_langs'] ?? '', true
-		);
+		$labels = Utils::jsonDecode($this->context[$key] ?? '', true);
 
-		Utils::$context['lp_main_menu_forum_langs']  = Utils::jsonDecode(
-			$this->context['forum_langs'] ?? '', true
-		);
+		return is_array($labels) ? $labels : [];
 	}
 }

@@ -8,7 +8,7 @@
  * @license https://spdx.org/licenses/GPL-3.0-or-later.html GPL-3.0-or-later
  *
  * @category plugin
- * @version 10.02.26
+ * @version 03.12.26
  */
 
 namespace LightPortal\Plugins\BlogMode;
@@ -17,6 +17,8 @@ use Bugo\Compat\Config;
 use Bugo\Compat\Utils;
 use LightPortal\Actions\FrontPage;
 use LightPortal\Utils\Traits\HasBreadcrumbs;
+use LightPortal\Plugins\LangHandler;
+use LightPortal\Plugins\ConfigHandler;
 
 use function LightPortal\app;
 
@@ -35,7 +37,7 @@ class BlogIndex
 	{
 		$this->front = app(FrontPage::class);
 
-		$this->action = Utils::$context['lp_blog_mode_plugin']['blog_action'] ?? '';
+		$this->action = app(ConfigHandler::class)->get('blog_mode')['blog_action'] ?? '';
 	}
 
 	public function show(): void
@@ -44,10 +46,10 @@ class BlogIndex
 
 		Utils::$context['canonical_url'] = Config::$scripturl . '?action=' . $this->action;
 
-		Utils::$context['page_title'] = Utils::$context['forum_name'] . ' - ' . __('lp_blog_mode')['menu_item_title'];
+		Utils::$context['page_title'] = Utils::$context['forum_name'] . ' - ' . app(LangHandler::class)->get('blog_mode')['menu_item_title'];
 
 		$this->breadcrumbs()
 			->remove(1)
-			->add(__('lp_blog_mode')['menu_item_title']);
+			->add(app(LangHandler::class)->get('blog_mode')['menu_item_title']);
 	}
 }

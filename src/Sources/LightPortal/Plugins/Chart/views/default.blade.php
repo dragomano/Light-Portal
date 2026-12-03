@@ -15,7 +15,7 @@
 										x-model="dataset.label"
 										type="text"
 										name="set_label[]"
-										placeholder="{{ $txt['lp_chart']['set_label'] }}"
+										placeholder="{{ $pluginTxt['set_label'] }}"
 										required
 									>
 								</td>
@@ -26,14 +26,14 @@
 										x-model="dataset.data"
 										type="text"
 										name="set_data[]"
-										placeholder="{{ $txt['lp_chart']['datasets_placeholder'] }}"
+										placeholder="{{ $pluginTxt['datasets_placeholder'] }}"
 										required
 									>
 								</td>
 							</tr>
 							<tr class="windowbg">
 								<td x-id="['select']">
-									<label :for="$id('select')">{{ $txt['lp_chart']['type'] }}</label>
+									<label :for="$id('select')">{{ $pluginTxt['type'] }}</label>
 									<select x-model="dataset.type" name="set_type[]" :id="$id('select')">
 										<template x-for="(value, key) in charts" :key="key">
 											<option :value="key" :selected="key === dataset.type" x-text="value"></option>
@@ -41,7 +41,7 @@
 									</select>
 								</td>
 								<td x-id="['input-number']">
-									<label :for="$id('input-number')">{{ $txt['lp_chart']['border_width'] }}</label>
+									<label :for="$id('input-number')">{{ $pluginTxt['border_width'] }}</label>
 									<input
 										type="number"
 										min="0"
@@ -59,7 +59,7 @@
 						<template x-if="!usePalette">
 							<tr class="windowbg">
 								<td x-id="['input-color']">
-									<label :for="$id('input-color')">{{ $txt['lp_chart']['background_color'] }}</label>
+									<label :for="$id('input-color')">{{ $pluginTxt['background_color'] }}</label>
 									<input type="color" x-model="dataset.backgroundColor" :id="$id('input-color')">
 									<input
 										x-model="dataset.backgroundColor"
@@ -69,7 +69,7 @@
 									>
 								</td>
 								<td x-id="['input-color']">
-									<label :for="$id('input-color')">{{ $txt['lp_chart']['border_color'] }}</label>
+									<label :for="$id('input-color')">{{ $pluginTxt['border_color'] }}</label>
 									<input type="color" x-model="dataset.borderColor" :id="$id('input-color')">
 									<input
 										x-model="dataset.borderColor"
@@ -89,7 +89,7 @@
 	</table>
 
 	<button type="button" class="button floatnone" @click="addSet()">
-		<span class="main_icons plus"></span> {{ $txt['lp_chart']['set_add'] }}
+		<span class="main_icons plus"></span> {{ $pluginTxt['set_add'] }}
 	</button>
 </div>
 
@@ -109,7 +109,7 @@
 	function handleDataSets() {
 		return {
 			datasets: {!! $options['datasets'] ?: "[]" !!},
-			charts: @json($context['lp_chart_types'] ?? []),
+			charts: @json($charts),
 			type: "{{ $options['chart_type'] ?? '' }}",
 			usePalette: {{ empty($options['default_palette']) ? 'false' : 'true' }},
 			addSet() {

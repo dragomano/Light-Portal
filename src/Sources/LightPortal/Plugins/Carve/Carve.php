@@ -47,9 +47,9 @@ if (! defined('LP_NAME'))
 #[PluginAttribute(type: PluginType::PARSER)]
 class Carve extends Plugin
 {
-	public function init(): void
+	public function contentTypes(Event $e): void
 	{
-		Utils::$context['lp_content_types'][$this->name] = $this->getCamelName();
+		$e->args->types[$this->name] = $this->getCamelName();
 	}
 
 	public function parseContent(Event $e): void

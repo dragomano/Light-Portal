@@ -80,8 +80,9 @@ class PageValidator extends AbstractValidator
 		$this->dispatcher->dispatch(
 			PortalHook::findPageErrors,
 			[
-				'errors' => &$this->errors,
-				'data'   => $this->filteredData,
+				'errors'        => &$this->errors,
+				'errorMessages' => &$this->errorMessages,
+				'data'          => $this->filteredData,
 			]
 		);
 	}

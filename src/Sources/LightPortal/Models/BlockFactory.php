@@ -12,7 +12,7 @@
 
 namespace LightPortal\Models;
 
-use Bugo\Compat\Utils;
+use LightPortal\Plugins\PluginHandler;
 use LightPortal\Enums\Action;
 use LightPortal\Enums\ContentClass;
 use LightPortal\Enums\Permission;
@@ -54,6 +54,6 @@ class BlockFactory extends AbstractFactory
 
 	private function shouldShowContentClass(string $type): bool
 	{
-		return Utils::$context['lp_loaded_addons'][$type]['showContentClass'] ?? true;
+		return PluginHandler::getLoadedPlugin($type)->showContentClass ?? true;
 	}
 }

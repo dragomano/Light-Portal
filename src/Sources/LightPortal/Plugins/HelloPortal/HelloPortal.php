@@ -8,7 +8,7 @@
  * @license https://spdx.org/licenses/GPL-3.0-or-later.html GPL-3.0-or-later
  *
  * @category plugin
- * @version 05.10.26
+ * @version 03.12.26
  */
 
 namespace LightPortal\Plugins\HelloPortal;
@@ -64,7 +64,7 @@ class HelloPortal extends Plugin
 
 		Utils::$context['lp_reference_links'][] = [
 			'icon'   => 'fas fa-circle-info',
-			'text'   => __('lp_hello_portal')['tour_button'],
+			'text'   => $this->txt['tour_button'],
 			'params' => 'x-on:click.prevent="runTour()" x-data',
 		];
 

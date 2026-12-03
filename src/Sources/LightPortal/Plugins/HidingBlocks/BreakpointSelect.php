@@ -8,12 +8,15 @@
  * @license https://spdx.org/licenses/GPL-3.0-or-later.html GPL-3.0-or-later
  *
  * @category plugin
- * @version 10.02.26
+ * @version 03.12.26
  */
 
 namespace LightPortal\Plugins\HidingBlocks;
 
 use LightPortal\UI\Partials\AbstractSelect;
+use LightPortal\Plugins\LangHandler;
+
+use function LightPortal\app;
 
 if (! defined('LP_NAME'))
 	die('No direct access...');
@@ -24,7 +27,7 @@ final class BreakpointSelect extends AbstractSelect
 	{
 		$breakpoints = array_combine(
 			$this->params['classes'],
-			__('lp_hiding_blocks')['hidden_breakpoints_set']
+			app(LangHandler::class)->get('hiding_blocks')['hidden_breakpoints_set']
 		);
 
 		$data = [];
@@ -43,7 +46,7 @@ final class BreakpointSelect extends AbstractSelect
 		return [
 			'id'       => 'hidden_breakpoints',
 			'multiple' => true,
-			'hint'     => __('lp_hiding_blocks')['hidden_breakpoints_subtext'],
+			'hint'     => app(LangHandler::class)->get('hiding_blocks')['hidden_breakpoints_subtext'],
 			'value'    => $this->normalizeValue($this->params['hidden_breakpoints']),
 		];
 	}

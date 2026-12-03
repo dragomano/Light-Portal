@@ -6,6 +6,8 @@ use Bugo\Compat\Config;
 use Bugo\Compat\Lang;
 use Bugo\Compat\Utils;
 use LightPortal\Areas\Configs\ExtraConfig;
+use LightPortal\Enums\PortalHook;
+use LightPortal\Events\EventDispatcherInterface;
 use LightPortal\Utils\InputFilter;
 use LightPortal\Utils\PostInterface;
 use LightPortal\Utils\RequestInterface;
@@ -13,13 +15,9 @@ use LightPortal\Utils\ResponseInterface;
 use Tests\AppMockRegistry;
 
 beforeEach(function () {
-    Lang::$txt['lang_locale']          = 'en_US';
-    Lang::$txt['lp_extra']             = 'Extra';
-    Lang::$txt['lp_comment_block_set'] = [
-        0        => 'None',
-        1        => 'Default',
-        'custom' => 'Custom',
-    ];
+    Lang::$txt['lang_locale']             = 'en_US';
+    Lang::$txt['lp_extra']                = 'Extra';
+    Lang::$txt['lp_comment_block_set']    = ['None', 'Default'];
     Lang::$txt['lp_page_og_image_set']    = ['none' => 'None'];
     Lang::$txt['lp_sort_by_created']      = 'Created';
     Lang::$txt['lp_sort_by_created_desc'] = 'Created desc';
@@ -44,16 +42,28 @@ beforeEach(function () {
     AppMockRegistry::set(ResponseInterface::class, $this->response);
 
     $this->inputFilter = mock(InputFilter::class);
+
+    $dispatcher = mock(EventDispatcherInterface::class);
+    $dispatcher->shouldReceive('dispatch')
+        ->once()
+        ->with(PortalHook::commentProviders, Mockery::type('array'))
+        ->andReturnUsing(function (PortalHook $hook, array $params): void {
+            $hook->createArgs($params)->providers['custom'] = 'Custom';
+        });
+    AppMockRegistry::set(EventDispatcherInterface::class, $dispatcher);
 });
 
 it('shows extra settings with defaults', function () {
     (new ExtraConfig($this->inputFilter))->show();
 
+    $options = array_column(Utils::$context['config_vars'], 'options', 'name');
+
     expect(Utils::$context['page_title'])->toBe('Extra')
         ->and(Utils::$context['post_url'])->toContain('area=lp_settings;sa=extra;save')
         ->and(Config::$modSettings['lp_num_comments_per_page'])->toBe(10)
         ->and(Config::$modSettings['lp_page_maximum_tags'])->toBe(10)
-        ->and(Utils::$context['config_vars'])->not->toBeEmpty();
+        ->and($options['lp_comment_block'])->toBe(['custom' => 'Custom', 'default' => 'Default', 'none' => 'None'])
+        ->and(Lang::$txt['lp_comment_block_set'])->toBe(['None', 'Default']);
 });
 
 it('saves extra settings and filters url values', function () {

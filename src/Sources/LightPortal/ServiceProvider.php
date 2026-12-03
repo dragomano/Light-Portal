@@ -63,7 +63,6 @@ class ServiceProvider
 				BoardIndex::class,
 				BreadcrumbRenderer::class,
 				CategoryFactory::class,
-				ConfigHandler::class,
 				EventManager::class,
 				EventManagerFactory::class,
 				FeedbackConfig::class,
@@ -81,6 +80,7 @@ class ServiceProvider
 				TagFactory::class,
 			],
 			'factories' => [
+				ConfigHandler::class => fn($c) => new ConfigHandler($c->get(PluginRepositoryInterface::class)),
 				PortalSqlInterface::class => fn() => new PortalSql(
 					PortalAdapterFactory::create()
 				),
@@ -240,7 +240,6 @@ class ServiceProvider
 				PluginHandler::class => fn($c) => fn(array $plugins = []) => new PluginHandler(
 					$c->get(EventManager::class),
 					$c->get(AssetHandler::class),
-					$c->get(ConfigHandler::class),
 					$c->get(LangHandler::class),
 					$plugins
 				),
@@ -418,7 +417,7 @@ class ServiceProvider
 				),
 
 				PluginArea::class => fn($c) => new PluginArea(
-					$c->get(PluginRepositoryInterface::class),
+					$c->get(ConfigHandler::class),
 					$c->get(EventDispatcherInterface::class),
 					$c->get(InputFilter::class)
 				),

@@ -22,9 +22,13 @@ use Bugo\Bricks\Settings\TextConfig;
 use Bugo\Bricks\Settings\TitleConfig;
 use Bugo\Compat\Actions\Admin\ACP;
 use Bugo\Compat\{Config, Lang, User, Utils};
+use LightPortal\Enums\PortalHook;
+use LightPortal\Events\EventDispatcherInterface;
 use LightPortal\Utils\InputFilter;
 use LightPortal\Utils\Setting;
 use LightPortal\Utils\Str;
+
+use function LightPortal\app;
 
 if (! defined('SMF'))
 	die('No direct access...');
@@ -101,18 +105,22 @@ final class ExtraConfig extends AbstractConfig
 
 	private function getCommentSettings(): array
 	{
-		Lang::setTxt(['lp_comment_block_set', 'none'], __('lp_comment_block_set')[0]);
-		Lang::setTxt(['lp_comment_block_set', 'default'], __('lp_comment_block_set')[1]);
+		$labels    = __('lp_comment_block_set');
+		$providers = ['none' => $labels[0], 'default' => $labels[1]];
 
-		unset(Lang::$txt['lp_comment_block_set'][0], Lang::$txt['lp_comment_block_set'][1]);
-		asort(Lang::$txt['lp_comment_block_set']);
+		app(EventDispatcherInterface::class)->dispatch(
+			PortalHook::commentProviders,
+			['providers' => &$providers],
+		);
+
+		asort($providers);
 
 		return [
 			/* @uses template_callback_comment_settings_before */
 			CallbackConfig::make('comment_settings_before'),
 
 			SelectConfig::make('lp_comment_block')
-				->setOptions(__('lp_comment_block_set'))
+				->setOptions($providers)
 				->setJavaScript('data-bind="comment_block"'),
 
 			IntConfig::make('lp_time_to_change_comments')

@@ -35,7 +35,6 @@ beforeEach(function () {
     Utils::$context += [
         'lp_block'         => ['options' => ['hide_header' => false], 'type' => 'bbc'],
         'lp_current_block' => ['type' => 'bbc'],
-        'lp_content_types' => ['bbc' => 'BBC'],
         'preview_title'    => 'Test Title',
         'right_to_left'    => false,
     ];

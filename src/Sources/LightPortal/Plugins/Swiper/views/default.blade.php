@@ -20,7 +20,7 @@
 									x-model="image.link"
 									name="image_link[]"
 									required
-									placeholder="{{ $txt['lp_swiper']['link_placeholder'] }}"
+									placeholder="{{ $pluginTxt['link_placeholder'] }}"
 								>
 							</td>
 						</tr>
@@ -31,7 +31,7 @@
 									x-model="image.title"
 									name="image_title[]"
 									maxlength="255"
-									placeholder="{{ $txt['lp_swiper']['title_placeholder'] }}"
+									placeholder="{{ $pluginTxt['title_placeholder'] }}"
 								>
 							</td>
 						</tr>
@@ -43,7 +43,7 @@
 		</tbody>
 	</table>
 	<button type="button" class="button floatnone" @click="addImage()">
-		<span class="main_icons plus"></span> {{ $txt['lp_swiper']['image_add'] }}
+		<span class="main_icons plus"></span> {{ $pluginTxt['image_add'] }}
 	</button>
 </div>
 

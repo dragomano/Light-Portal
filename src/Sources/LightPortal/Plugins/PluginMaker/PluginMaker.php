@@ -8,12 +8,11 @@
  * @license https://spdx.org/licenses/GPL-3.0-or-later.html GPL-3.0-or-later
  *
  * @category plugin
- * @version 05.10.26
+ * @version 03.12.26
  */
 
 namespace LightPortal\Plugins\PluginMaker;
 
-use Bugo\Compat\Utils;
 use LightPortal\Enums\License;
 use LightPortal\Events\EventDispatcherInterface;
 use LightPortal\Plugins\CreditsFactory;
@@ -30,17 +29,6 @@ if (! defined('LP_NAME'))
 #[PluginAttribute]
 class PluginMaker extends Plugin
 {
-	public function init(): void
-	{
-		Utils::$context['lp_plugin_option_types'] = array_combine(
-			[
-				'text', 'url', 'color', 'int', 'float', 'check',
-				'multiselect', 'select', 'range', 'title', 'desc', 'callback'
-			],
-			$this->txt['option_type_set']
-		);
-	}
-
 	public function extendAdminAreas(Event $e): void
 	{
 		$areas = &$e->args->areas;

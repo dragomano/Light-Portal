@@ -8,12 +8,15 @@
  * @license https://spdx.org/licenses/GPL-3.0-or-later.html GPL-3.0-or-later
  *
  * @category plugin
- * @version 01.04.26
+ * @version 03.12.26
  */
 
 namespace LightPortal\Plugins\AdsBlock;
 
 use LightPortal\Enums\Traits\HasValues;
+use LightPortal\Plugins\LangHandler;
+
+use function LightPortal\app;
 
 enum Placement: string
 {
@@ -36,6 +39,6 @@ enum Placement: string
 
 	public static function all(): array
 	{
-		return array_combine(self::values(), __('lp_ads_block')['placement_set']);
+		return array_combine(self::values(), app(LangHandler::class)->get('ads_block')['placement_set']);
 	}
 }

@@ -8,7 +8,7 @@
  * @license https://spdx.org/licenses/GPL-3.0-or-later.html GPL-3.0-or-later
  *
  * @category plugin
- * @version 05.11.25
+ * @version 03.12.26
  */
 
 namespace LightPortal\Plugins\SimpleMenu;
@@ -65,7 +65,7 @@ class SimpleMenu extends Block
 	{
 		CustomField::make('items', $this->txt['items'])
 			->setTab(Tab::CONTENT)
-			->setValue($this->view(params: ['options' => $e->args->options]));
+			->setValue($this->view(params: ['options' => $e->args->options, 'pluginTxt' => $this->txt]));
 	}
 
 	public function getData(string $items): array

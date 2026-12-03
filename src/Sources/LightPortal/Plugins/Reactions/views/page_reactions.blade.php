@@ -1,9 +1,9 @@
-@if (empty($context['can_react']) || empty($context['user']['is_logged']))
-	<hr @if (! $context['can_react']) class="hidden" @endif>
+@if (empty($canReact) || empty($context['user']['is_logged']))
+	<hr @if (! $canReact) class="hidden" @endif>
 	<div class="reactions">
-		@foreach ($context['reaction_buttons'] as $button)
-			@isset ($context['prepared_reactions'][$button['name']])
-				<button title="{{ $button['title'] }}">{{ $button['emoji'] }} {{ $context['prepared_reactions'][$button['name']] }}</button>
+		@foreach ($buttons as $button)
+			@isset ($reactions[$button['name']])
+				<button title="{{ $button['title'] }}">{{ $button['emoji'] }} {{ $reactions[$button['name']] }}</button>
 			@endisset
 		@endforeach
 	</div>
@@ -14,8 +14,8 @@
 		buttons: [],
 		reactions: [],
 		init() {
-			this.buttons = @json($context['reaction_buttons']);
-			this.reactions = @json($context['prepared_reactions']);
+			this.buttons = @json($buttons);
+			this.reactions = @json($reactions);
 			window.pageReactions = this;
 		}
 	}'>

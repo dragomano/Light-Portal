@@ -18,7 +18,6 @@ use Bugo\Compat\Theme;
 use Bugo\Compat\Utils;
 use LightPortal\Assets\ExternalCss;
 use LightPortal\Assets\ExternalJs;
-use LightPortal\Enums\ContentType;
 use LightPortal\Enums\EntryType;
 use LightPortal\Enums\Placement;
 use LightPortal\Enums\PluginType;
@@ -57,7 +56,6 @@ class LoadTheme extends AbstractHook
 
 		Utils::$context['lp_block_placements'] = Placement::all();
 		Utils::$context['lp_plugin_types']     = PluginType::all();
-		Utils::$context['lp_content_types']    = ContentType::all();
 		Utils::$context['lp_page_types']       = EntryType::all();
 	}
 

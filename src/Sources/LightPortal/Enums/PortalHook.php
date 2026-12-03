@@ -25,7 +25,9 @@ enum PortalHook
 	case beforePageContent;
 	case changeIconSet;
 	case commentButtons;
+	case commentProviders;
 	case comments;
+	case contentTypes;
 	case credits;
 	case downloadRequest;
 	case extendAdminAreas;
@@ -82,6 +84,15 @@ enum PortalHook
 			self::commentButtons => new class(...$data) {
 				public function __construct(public readonly array $comment, public array &$buttons) {}
 			},
+			self::commentProviders => new class(...$data) {
+				public function __construct(public array &$providers) {}
+			},
+			self::comments => new class(...$data) {
+				public function __construct(public ?string &$html = null) {}
+			},
+			self::contentTypes => new class(...$data) {
+				public function __construct(public array &$types) {}
+			},
 			self::credits => new class(...$data) {
 				public function __construct(public array &$links) {}
 			},
@@ -101,7 +112,11 @@ enum PortalHook
 			},
 			self::findBlockErrors,
 			self::findPageErrors => new class(...$data) {
-				public function __construct(public array &$errors, public readonly array $data) {}
+				public function __construct(
+					public array &$errors,
+					public readonly array $data,
+					public array &$errorMessages = []
+				) {}
 			},
 			self::frontBoards,
 			self::frontPages,

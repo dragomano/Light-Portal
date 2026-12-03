@@ -13,12 +13,9 @@
 namespace LightPortal\Plugins;
 
 use Bugo\Compat\ErrorHandler;
-use Bugo\Compat\Lang;
-use Bugo\Compat\Utils;
 use LightPortal\Assets\ExternalResource;
 use LightPortal\Database\PortalSqlInterface;
 use LightPortal\Enums\PluginType;
-use LightPortal\Repositories\PluginRepositoryInterface;
 use LightPortal\Utils\Setting;
 use LightPortal\Utils\Str;
 use LightPortal\Utils\Traits\HasBreadcrumbs;
@@ -45,7 +42,9 @@ if (! defined('LP_NAME'))
  * @method void beforePageContent(Event $e)
  * @method void changeIconSet(Event $e)
  * @method void commentButtons(Event $e)
+ * @method void commentProviders(Event $e)
  * @method void comments(Event $e)
+ * @method void contentTypes(Event $e)
  * @method void credits(Event $e)
  * @method void downloadRequest(Event $e)
  * @method void extendAdminAreas(Event $e)
@@ -130,8 +129,10 @@ abstract class Plugin implements PluginInterface, Stringable
 		$this->showSaveButton   = $attr->showSaveButton ?? true;
 		$this->showContentClass = $attr->showContentClass ?? true;
 
-		$this->context = &Utils::$context['lp_' . $this->name . '_plugin'];
-		$this->txt     = &Lang::$txt['lp_' . $this->name];
+		$path = LP_ADDON_DIR . DIRECTORY_SEPARATOR . $this->getCamelName() . DIRECTORY_SEPARATOR;
+
+		$this->context = app(ConfigHandler::class)->get($this->name);
+		$this->txt     = app(LangHandler::class)->load($path, $this->name);
 	}
 
 	public function __toString(): string
@@ -154,18 +155,25 @@ abstract class Plugin implements PluginInterface, Stringable
 		return in_array($this->getCamelName(), Setting::getEnabledPlugins());
 	}
 
+	public function getDisplayTexts(): array
+	{
+		return $this->txt;
+	}
+
 	public function addDefaultValues(array $values): void
 	{
 		$new = [];
 		foreach ($values as $config => $value) {
 			if (! isset($this->context[$config])) {
 				$new[$config] = $value;
-				$this->context[$config] = $value;
 			}
 		}
 
 		if ($new) {
-			app(PluginRepositoryInterface::class)->changeSettings($this->name, $new);
+			$config = app(ConfigHandler::class);
+			$config->save($this->name, $new);
+
+			$this->context = $config->get($this->name);
 		}
 	}
 

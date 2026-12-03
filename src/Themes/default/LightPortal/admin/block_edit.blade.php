@@ -1,6 +1,6 @@
 @extends('admin.partials.entity_edit')
 
-@php use LightPortal\Enums\{ContentClass, TitleClass}; @endphp
+@php use LightPortal\Enums\{ContentClass, ContentType, TitleClass}; @endphp
 
 @section('preview')
 	@if (isset($context['preview_content']) && empty($context['post_errors']))
@@ -11,11 +11,12 @@
 			</div>
 		</div>
 	@else
+		@php $blockTexts = ContentType::getTexts($context['lp_block']['type']); @endphp
 		<div class="cat_bar">
-			<h3 class="catbg">{!! $txt['lp_' . $context['lp_block']['type']]['title'] !!}</h3>
+			<h3 class="catbg">{!! $blockTexts['title'] ?? htmlspecialchars($context['lp_block']['type'], ENT_QUOTES) !!}</h3>
 		</div>
 		<div class="information">
-			{!! $txt['lp_' . $context['lp_block']['type']]['description'] !!}
+			{!! $blockTexts['description'] ?? '' !!}
 		</div>
 	@endif
 @endsection

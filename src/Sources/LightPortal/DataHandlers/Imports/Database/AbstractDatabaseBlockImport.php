@@ -11,6 +11,8 @@
 
 namespace LightPortal\DataHandlers\Imports\Database;
 
+use LightPortal\Enums\ContentType;
+
 if (! defined('SMF'))
 	die('No direct access...');
 
@@ -21,6 +23,13 @@ abstract class AbstractDatabaseBlockImport extends AbstractDatabaseImport
 	protected string $entity = 'blocks';
 
 	abstract protected function getType(mixed $type): string;
+
+	protected function getTypeTitle(mixed $sourceType): string
+	{
+		$type = $this->getType($sourceType);
+
+		return ContentType::getTexts($type)['title'] ?? $type;
+	}
 
 	abstract protected function getPlacement(int $col): string;
 

@@ -380,7 +380,7 @@ final class BlockRepository extends AbstractRepository implements BlockRepositor
 
 	private function prepareMissingBlockTypes(string $type): void
 	{
-		if (Lang::txtExists('lp_' . $type) && isset(Lang::getTxt('lp_' . $type)['title']))
+		if (isset(ContentType::getTexts($type)['title']))
 			return;
 
 		$plugin = Str::getCamelName($type);

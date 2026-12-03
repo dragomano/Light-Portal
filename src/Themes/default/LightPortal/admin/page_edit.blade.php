@@ -1,6 +1,8 @@
 @extends('admin.partials.entity_edit')
 
 @php
+	use LightPortal\Enums\ContentType;
+
 	$type = $context['lp_page']['type'];
 @endphp
 
@@ -18,7 +20,7 @@
 		</div>
 		<div class="information">
 			<div>
-				{!! $txt['lp_' . $type]['description'] ?? $type !!}
+				{!! ContentType::getTexts($type)['description'] ?? htmlspecialchars($type, ENT_QUOTES) !!}
 			</div>
 		</div>
 	@endif

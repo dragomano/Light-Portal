@@ -33,18 +33,18 @@ trait HasDatastar
 	 * The response for a Datastar form post: the error box is patched with the validation
 	 * errors, while a successful save redirects before this method is called
 	 */
-	protected function sendFormUpdate(): void
+	protected function sendFormUpdate(?array $messages = null): void
 	{
-		$errors = $this->getPostErrorsHtml();
+		$errors = $this->getPostErrorsHtml($messages);
 
 		if ($errors !== '') {
 			$this->getDatastarSender()->patchElements($errors, '#lp_post_errors', ElementPatchMode::Inner);
 		}
 	}
 
-	protected function getPostErrorsHtml(): string
+	protected function getPostErrorsHtml(?array $errors = null): string
 	{
-		$errors = Utils::$context['post_errors'] ?? [];
+		$errors ??= Utils::$context['post_errors'] ?? [];
 
 		if ($errors === []) {
 			return '';

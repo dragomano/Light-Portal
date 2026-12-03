@@ -8,7 +8,7 @@
  * @license https://spdx.org/licenses/GPL-3.0-or-later.html GPL-3.0-or-later
  *
  * @category plugin
- * @version 05.11.25
+ * @version 03.12.26
  */
 
 namespace LightPortal\Plugins\SiteList;
@@ -37,7 +37,7 @@ class SiteList extends Plugin
 	public function addSettings(Event $e): void
 	{
 		$e->args->settings[$this->name] = SettingsFactory::make()
-			->custom('urls', $this->view())
+			->custom('urls', $this->view(params: ['pluginTxt' => $this->txt]))
 			->toArray();
 
 		$this->prepareUrls();
@@ -77,7 +77,7 @@ class SiteList extends Plugin
 		$urls = Utils::jsonDecode($this->context['urls'] ?? '', true);
 
 		$sites = [];
-		foreach ($urls as $url => $data) {
+		foreach (is_array($urls) ? $urls : [] as $url => $data) {
 			$sites[] = [
 				'url'   => $url,
 				'image' => $data[0],

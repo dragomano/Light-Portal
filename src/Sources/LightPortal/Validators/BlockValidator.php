@@ -90,8 +90,9 @@ class BlockValidator extends AbstractValidator
 		$this->dispatcher->dispatch(
 			PortalHook::findBlockErrors,
 			[
-				'errors' => &$this->errors,
-				'data'   => $this->filteredData,
+				'errors'        => &$this->errors,
+				'errorMessages' => &$this->errorMessages,
+				'data'          => $this->filteredData,
 			]
 		);
 	}

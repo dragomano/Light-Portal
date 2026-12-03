@@ -8,7 +8,7 @@
  * @license https://spdx.org/licenses/GPL-3.0-or-later.html GPL-3.0-or-later
  *
  * @category plugin
- * @version 08.11.25
+ * @version 03.12.26
  */
 
 namespace LightPortal\Plugins\TinyPortalMigration;
@@ -23,7 +23,7 @@ if (! defined('LP_NAME'))
 
 class CategoryImport extends AbstractDatabaseCategoryImport
 {
-	protected string $langKey = 'lp_tiny_portal_migration';
+	protected string $pluginName = 'tiny_portal_migration';
 
 	protected string $formAction = 'import_from_tp';
 

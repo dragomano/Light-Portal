@@ -8,13 +8,11 @@
  * @license https://spdx.org/licenses/GPL-3.0-or-later.html GPL-3.0-or-later
  *
  * @category plugin
- * @version 10.02.26
+ * @version 03.12.26
  */
 
 namespace LightPortal\Plugins\Giscus;
 
-use Bugo\Compat\Lang;
-use Bugo\Compat\Utils;
 use LightPortal\Enums\PluginType;
 use LightPortal\Plugins\Event;
 use LightPortal\Plugins\Plugin;
@@ -60,9 +58,9 @@ class Giscus extends Plugin
 		'fro'                    => 'Fro',
 	];
 
-	public function init(): void
+	public function commentProviders(Event $e): void
 	{
-		Lang::setTxt(['lp_comment_block_set', $this->name], 'Giscus');
+		$e->args->providers[$this->name] = 'Giscus';
 	}
 
 	public function addSettings(Event $e): void
@@ -90,7 +88,7 @@ class Giscus extends Plugin
 			->toArray();
 	}
 
-	public function comments(): void
+	public function comments(Event $e): void
 	{
 		if (Setting::getCommentBlock() !== $this->name)
 			return;
@@ -104,7 +102,7 @@ class Giscus extends Plugin
 		if (empty($this->context['category_id']))
 			return;
 
-		Utils::$context['lp_giscus_comment_block'] = /** @lang text */ '
+		$e->args->html = /** @lang text */ '
 			<div class="giscus windowbg"></div>
 			<script src="https://giscus.app/client.js"
 				data-repo="' . $this->context['repo'] . '"

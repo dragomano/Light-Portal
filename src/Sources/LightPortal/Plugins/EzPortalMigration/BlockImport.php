@@ -8,7 +8,7 @@
  * @license https://spdx.org/licenses/GPL-3.0-or-later.html GPL-3.0-or-later
  *
  * @category plugin
- * @version 10.02.26
+ * @version 03.12.26
  */
 
 namespace LightPortal\Plugins\EzPortalMigration;
@@ -28,7 +28,7 @@ if (! defined('LP_NAME'))
 
 class BlockImport extends AbstractDatabaseBlockImport
 {
-	protected string $langKey = 'lp_ez_portal_migration';
+	protected string $pluginName = 'ez_portal_migration';
 
 	protected string $formAction = 'import_from_ez';
 
@@ -77,7 +77,7 @@ class BlockImport extends AbstractDatabaseBlockImport
 		foreach ($result as $row) {
 			$items[$row['id_block']] = [
 				'id'        => $row['id_block'],
-				'type'      => __('lp_' . $this->getType($row['type']))['title'],
+				'type'      => $this->getTypeTitle($row['type']),
 				'title'     => $row['title'],
 				'placement' => Utils::$context['lp_block_placements'][$this->getPlacement($row['col'])],
 			];

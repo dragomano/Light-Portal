@@ -8,7 +8,7 @@
  * @license https://spdx.org/licenses/GPL-3.0-or-later.html GPL-3.0-or-later
  *
  * @category plugin
- * @version 28.06.26
+ * @version 03.12.26
  */
 
 namespace LightPortal\Plugins\PageList;
@@ -95,13 +95,11 @@ class PageList extends Block
 
 	public function getData(Params $parameters): array
 	{
-		$allCategories = app(CategoryList::class)();
-
-		$categories = explode(',', $parameters['categories']);
-		$sort = $parameters->get('sort', 'page_id');
-		$numPages = $parameters->get('num_pages', 10);
-		$type = $parameters->get('types', EntryType::DEFAULT->value);
-
+		$allCategories   = app(CategoryList::class)();
+		$categories      = explode(',', (string) $parameters['categories']);
+		$sort            = $parameters->get('sort', 'page_id');
+		$numPages        = Str::typed('int', $parameters['num_pages'], default: 10);
+		$type            = $parameters->get('types', EntryType::DEFAULT->value);
 		$whereConditions = ['p.entry_type = ?' => $type];
 
 		if ($categories && $categories[0] !== '') {
@@ -156,6 +154,7 @@ class PageList extends Block
 				}
 
 				$li = Str::html('li');
+
 				$link = Str::html('a', [
 					'href' => Config::$scripturl . '?' . LP_PAGE_PARAM . '=' . $page['slug'],
 				])->setText($title);
