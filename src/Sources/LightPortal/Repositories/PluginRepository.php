@@ -29,7 +29,7 @@ final class PluginRepository implements PluginRepositoryInterface
 		if ($settings === [])
 			return;
 
-		$replace = $this->sql->replace('lp_plugins')->batch($settings);
+		$replace = $this->sql->replace('lp_plugins')->setConflictKeys(['name', 'config'])->batch($settings);
 
 		$this->sql->execute($replace);
 

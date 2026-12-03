@@ -166,7 +166,7 @@ enum PortalHook
 				public function __construct(public string &$content, public readonly string $type) {}
 			},
 			self::preloadStyles => new class(...$data) {
-				public function __construct(public array $styles) {}
+				public function __construct(public array &$styles) {}
 			},
 			self::prepareAssets => new class(...$data) {
 				public function __construct(public AssetBuilder $builder) {}

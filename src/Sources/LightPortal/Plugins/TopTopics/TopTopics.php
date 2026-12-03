@@ -8,7 +8,7 @@
  * @license https://spdx.org/licenses/GPL-3.0-or-later.html GPL-3.0-or-later
  *
  * @category plugin
- * @version 10.10.26
+ * @version 03.12.26
  */
 
 namespace LightPortal\Plugins\TopTopics;
@@ -65,8 +65,8 @@ class TopTopics extends SsiBlock
 	{
 		$parameters = $e->args->parameters;
 
-		$type = Str::typed('string', $parameters['popularity_type'], default: $e->args->params['popularity_type']);
-		$numTopics = Str::typed('int', $parameters['num_topics'], default: $e->args->params['num_topics']);
+		$type      = Str::typed('string', $parameters['popularity_type'], default: 'replies');
+		$numTopics = Str::typed('int', $parameters['num_topics'], default: 10);
 
 		$topTopics = $this->userCache($this->name . '_addon_b' . $e->args->id)
 			->setLifeTime($e->args->cacheTime)
@@ -82,19 +82,16 @@ class TopTopics extends SsiBlock
 		if (empty($topTopics))
 			return;
 
-		$dl = Str::html('dl', ['class' => $this->name . ' stats']);
-
+		$dl  = Str::html('dl', ['class' => $this->name . ' stats']);
 		$max = $topTopics[0]['num_' . $type];
 
 		foreach ($topTopics as $topic) {
 			if ($topic['num_' . $type] < 1)
 				continue;
 
-			$width = $topic['num_' . $type] * 100 / $max;
-
-			$dt = Str::html('dt')->addHtml($topic['link']);
-
-			$dd = Str::html('dd', ['class' => 'statsbar generic_bar righttext']);
+			$width    = $topic['num_' . $type] * 100 / $max;
+			$dt       = Str::html('dt')->addHtml($topic['link']);
+			$dd       = Str::html('dd', ['class' => 'statsbar generic_bar righttext']);
 			$barClass = empty($topic['num_' . $type]) ? 'bar empty' : 'bar';
 			$barStyle = empty($topic['num_' . $type]) ? null : 'width: ' . $width . '%';
 

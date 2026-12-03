@@ -8,7 +8,7 @@
  * @license https://spdx.org/licenses/GPL-3.0-or-later.html GPL-3.0-or-later
  *
  * @category plugin
- * @version 28.06.26
+ * @version 03.12.26
  */
 
 namespace LightPortal\Plugins\TopPosters;
@@ -74,8 +74,7 @@ class TopPosters extends Block
 			->order('posts DESC')
 			->limit($numPosters);
 
-		$result = $this->sql->execute($select);
-
+		$result  = $this->sql->execute($select);
 		$members = iterator_to_array($result);
 
 		if (empty($members)) {
@@ -118,8 +117,7 @@ class TopPosters extends Block
 			return;
 		}
 
-		$dl = Str::html('dl', ['class' => $this->name . ' stats']);
-
+		$dl  = Str::html('dl', ['class' => $this->name . ' stats']);
 		$max = $topPosters[0]['posts'];
 
 		foreach ($topPosters as $poster) {
@@ -132,7 +130,7 @@ class TopPosters extends Block
 				$dt->addHtml($poster['avatar'] . ' ' . $poster['link']);
 			}
 
-			$dd = Str::html('dd', ['class' => 'statsbar generic_bar righttext']);
+			$dd       = Str::html('dd', ['class' => 'statsbar generic_bar righttext']);
 			$barClass = empty($poster['posts']) ? 'bar empty' : 'bar';
 			$barStyle = empty($poster['posts']) ? null : 'width: ' . $width . '%';
 

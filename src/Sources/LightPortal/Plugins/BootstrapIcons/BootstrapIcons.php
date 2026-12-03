@@ -8,13 +8,12 @@
  * @license https://spdx.org/licenses/GPL-3.0-or-later.html GPL-3.0-or-later
  *
  * @category plugin
- * @version 05.10.26
+ * @version 04.12.26
  */
 
 namespace LightPortal\Plugins\BootstrapIcons;
 
 use Bugo\Compat\Utils;
-use LightPortal\Assets\ExternalCss;
 use LightPortal\Enums\License;
 use LightPortal\Enums\PluginType;
 use LightPortal\Plugins\CreditsFactory;
@@ -33,18 +32,16 @@ class BootstrapIcons extends Plugin
 {
 	private string $prefix = 'bi bi-';
 
-	public function init(): void
+	public function preloadStyles(Event $e): void
 	{
-		$this->loadExternalResources(new ExternalCss(
-			'https://cdn.jsdelivr.net/npm/bootstrap-icons@1/font/bootstrap-icons.min.css'
-		));
+		$e->args->styles[] = 'https://cdn.jsdelivr.net/npm/bootstrap-icons@1/font/bootstrap-icons.min.css';
 	}
 
 	public function prepareIconList(Event $e): void
 	{
 		$biIcons = $this->cache()->remember('all_bi_icons', function () {
 			$content = file_get_contents('https://cdn.jsdelivr.net/npm/bootstrap-icons@1/font/bootstrap-icons.json');
-			$json = array_flip(Utils::jsonDecode($content, true));
+			$json    = array_flip(Utils::jsonDecode($content, true));
 
 			$icons = [];
 			foreach ($json as $icon) {
