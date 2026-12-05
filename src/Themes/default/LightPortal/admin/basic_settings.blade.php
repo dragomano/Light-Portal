@@ -14,6 +14,7 @@
 </div>
 
 <form
+	id="lp_basic_settings"
 	action="{{ $context['post_url'] }}"
 	method="post"
 	accept-charset="{{ $context['character_set'] }}"

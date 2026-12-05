@@ -21,6 +21,37 @@
   }
 }
 
+// The side panels sit beside the page list starting at the portal's lg breakpoint.
+@media (width >= 992px) {
+  #manage_pages {
+    container: lp-page-list / inline-size;
+
+    #lp_pages {
+      td.slug {
+        overflow-wrap: anywhere;
+      }
+
+      @container lp-page-list (width <= 640px) {
+        :is(th, td).slug {
+          display: none;
+        }
+      }
+
+      @container lp-page-list (width <= 460px) {
+        :is(th, td).num_views {
+          display: none;
+        }
+      }
+
+      @container lp-page-list (width <= 380px) {
+        :is(th, td).date {
+          display: none;
+        }
+      }
+    }
+  }
+}
+
 .lp_search_box {
   position: relative;
 

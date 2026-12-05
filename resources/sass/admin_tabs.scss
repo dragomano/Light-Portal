@@ -303,7 +303,7 @@ html.scheme-dark .lp_tabs section {
   font-size: 1rem;
 }
 
-#lp_post:has(input:is([name='block_id'], [name='page_id'])) .lp_tabs {
+:is(#lp_basic_settings, #lp_post:has(input:is([name='block_id'], [name='page_id']))) .lp_tabs {
   > [data-navigation] > [data-tab] {
     overflow-wrap: normal;
     word-break: normal;
@@ -315,11 +315,11 @@ html.scheme-dark .lp_tabs section {
       align-items: stretch;
       column-gap: 6px;
       row-gap: 6px;
-      flex-wrap: wrap;
+      flex-wrap: var(--lp-editor-tabs-wrap, wrap);
 
       > [data-tab] {
         display: flex;
-        flex: none;
+        flex: var(--lp-editor-tab-flex, none);
         max-inline-size: 100%;
         align-items: center;
         gap: 8px;
@@ -327,7 +327,7 @@ html.scheme-dark .lp_tabs section {
         min-inline-size: 0;
         min-block-size: 44px;
         padding-block: 8px;
-        padding-inline: 12px;
+        padding-inline: var(--lp-editor-tab-padding-inline, 12px);
         text-align: start;
         white-space: normal;
       }

@@ -4,7 +4,7 @@
 
 @php use LightPortal\Utils\Setting; @endphp
 
-<div class="generic_list_wrapper">
+<div class="generic_list_wrapper lp-panel-preview">
 	<div class="centertext{{ empty($modSettings['lp_swap_header_footer']) ? '' : ' column reverse' }}">
 		<div class="row center-xs">
 			<div class="col-xs-{{ Setting::getHeaderPanelWidth() }}">
@@ -22,7 +22,7 @@
 				</div>
 			</div>
 		</div>
-		<div class="row{{ Setting::isSwapLeftRight() ? ' reverse' : '' }}">
+		<div class="row lp-panel-preview-columns{{ Setting::isSwapLeftRight() ? ' reverse' : '' }}">
 			<div class="col-xs-12 col-sm-12 col-md-12 col-lg-{{ Setting::getLeftPanelWidth()['lg'] }} col-xl-{{ Setting::getLeftPanelWidth()['xl'] }}">
 				<div class="title_bar">
 					<h3 class="titlebg">{{ $context['lp_block_placements']['left'] }}</h3>
