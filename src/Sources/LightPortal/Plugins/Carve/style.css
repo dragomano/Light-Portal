@@ -8,23 +8,20 @@
 	width: 100% !important;
 }
 
-.page_carve .errorbox > strong:first-child,
-.page_carve .noticebox > strong:first-child,
-.page_carve .infobox > strong:first-child,
-.block_carve .errorbox > strong:first-child,
-.block_carve .noticebox > strong:first-child,
-.block_carve .infobox > strong:first-child {
-	display: block;
+.page_carve :is(.errorbox, .noticebox, .infobox) > .admonition-title,
+.block_carve :is(.errorbox, .noticebox, .infobox) > .admonition-title {
 	margin-bottom: 4px;
 }
 
-.page_carve .errorbox > p:first-of-type,
-.page_carve .noticebox > p:first-of-type,
-.page_carve .infobox > p:first-of-type,
-.block_carve .errorbox > p:first-of-type,
-.block_carve .noticebox > p:first-of-type,
-.block_carve .infobox > p:first-of-type {
+.page_carve :is(.errorbox, .noticebox, .infobox) > :is(p:first-of-type, .admonition-title + p),
+.block_carve :is(.errorbox, .noticebox, .infobox) > :is(p:first-of-type, .admonition-title + p) {
 	margin-top: 0;
+}
+
+.page_carve li.task,
+.block_carve li.task {
+	list-style: none;
+	margin-left: -20px;
 }
 
 .page_carve .errorbox > :last-child,

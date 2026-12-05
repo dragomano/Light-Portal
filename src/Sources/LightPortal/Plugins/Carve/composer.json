@@ -1,6 +1,6 @@
 {
   "require": {
-    "markup-carve/carve-php": "^0.1"
+    "markup-carve/carve-php": "^0.2"
   },
   "config": {
     "optimize-autoloader": true,
