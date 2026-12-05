@@ -15,12 +15,9 @@ In this section, you can create a portal page with the content you need.
 - **HTML**: Raw HTML content
 - **PHP**: Executable PHP code (admin only)
 
-### Plugin-based pages
+### Content types added by plugins
 
-Plugins can extend the functionality by adding new page types or statuses. Examples:
-
-- **Markdown**: Enables Markdown syntax for content
-- **BlogMode**: Adds a new "Blog entry" type for displaying pages in a separate menu section
+Enable a parser plugin to add a format to the page creation menu. For example, **Markdown** lets you write pages using Markdown syntax.
 
 ## Content tab
 
@@ -38,7 +35,7 @@ Here you can configure:
 - status — inactive, active, or unapproved
 - permissions — specify who will access your page
 - category — if you like to keep things organized
-- type — default, internal, or draft
+- type — default, internal, or draft. **BlogMode** adds the **Blog entry** option for users with permission to post blog entries.
 
 ![Access tab](access_tab.png)
 

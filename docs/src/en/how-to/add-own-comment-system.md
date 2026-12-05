@@ -2,15 +2,12 @@
 description: Instructions on how to add custom comments for portal pages
 ---
 
-# Add own comment system
+# Add a comment system
 
-Suppose you're not happy with the default commenting system and you decide to integrate an external service.
+Install and enable a comment plugin that supports your version of Light Portal. Available plugins include Disqus, FacebookComments, Giscus, TelegramComments, and VkComments.
 
-Choose and enable one of comment widget plugins:
+1. Open the plugin's settings and enter the details required by the service.
+2. Go to **Portal** → **Settings** → **Pages and blocks**, select the provider under **Show page comments**, and save.
+3. Open the **Tuning** tab on each page where you want the widget to appear, enable **Allow comments**, and save the page.
 
-- Disqus
-- FacebookComments
-- Giscus
-- VkComments
-
-Change plugin settings to suit your needs, then go to _Portal => Settings => Pages and blocks_ area, look for the option labelled **Show page comments** and select your desired variant. Finally, save your settings.
+To build your own comment plugin, see the [commentProviders](../plugins/all-hooks.md#commentproviders) and [comments](../plugins/all-hooks.md#comments) hooks.
