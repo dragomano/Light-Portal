@@ -7,7 +7,7 @@
     "ext-simplexml": "*",
     "ext-zip": "*",
     "bugo/fa-icon-builder": "^0.5",
-    "bugo/laminas-db-extra": "^0.2",
+    "bugo/laminas-db-extra": "^0.3",
     "bugo/smf-bricks": "^0.10",
     "bugo/smf-compat": "^0.4",
     "doctrine/event-manager": "^2.1",

@@ -14,7 +14,6 @@ namespace LightPortal\Database;
 
 use Bugo\Compat\Config;
 use Laminas\Db\Extra\Adapter\AdapterFactory;
-use Laminas\Db\Extra\Adapter\ExtendedProfiler;
 
 if (! defined('SMF'))
 	die('No direct access...');
@@ -29,8 +28,7 @@ class PortalAdapterFactory extends AdapterFactory
 			return self::$instance;
 		}
 
-		$driver   = self::getDriver();
-		$profiler = new ExtendedProfiler(self::getPlatform($driver));
+		$driver = $config['driver'] ?? self::getDriver();
 
 		$baseConfig = [
 			'driver'   => $driver,
@@ -39,10 +37,9 @@ class PortalAdapterFactory extends AdapterFactory
 			'prefix'   => str_replace('`' . Config::$db_name . '`.', '', Config::$db_prefix),
 			'username' => Config::$db_user,
 			'password' => Config::$db_passwd,
-			'profiler' => $profiler,
 		];
 
-		$adapter = new PortalAdapter(array_merge($baseConfig, $config));
+		$adapter = new PortalAdapter(array_merge($baseConfig, $config), enableDefaultProfiler: true);
 
 		if (empty($config)) {
 			self::$instance = $adapter;

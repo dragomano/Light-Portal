@@ -32,7 +32,7 @@ describe('TranslationsTableUpgrader', function () {
 
         expect($indexes)->toHaveKey('idx_translations_entity')
             ->and($indexes)->toHaveKey('title_prefix')
-            ->and($indexes['idx_translations_entity'])->toContain('type, item_id, lang')
-            ->and($indexes['title_prefix'])->toContain('title');
+            ->and($indexes['idx_translations_entity'])->toContain('"type", "item_id", "lang"')
+            ->and($indexes['title_prefix'])->toContain('substr("title", 1, 100)');
     });
 });

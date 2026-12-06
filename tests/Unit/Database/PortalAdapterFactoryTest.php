@@ -37,6 +37,10 @@ describe('PortalAdapterFactory', function () {
             ->and($params['database'])->toBe(':memory:')
             ->and($params['hostname'])->toBe('localhost')
             ->and($params['profiler'])->toBeInstanceOf(ExtendedProfiler::class);
+
+        $adapter->query('SELECT :name AS name', ['name' => "O'Reilly"]);
+
+        expect($adapter->getProfiler()->getLastProfile()['sql'])->toContain("'O''Reilly'");
     });
 
     it('creates adapter with mysql driver by default', function () {
