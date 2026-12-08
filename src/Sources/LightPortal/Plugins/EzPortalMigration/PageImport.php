@@ -8,7 +8,7 @@
  * @license https://spdx.org/licenses/GPL-3.0-or-later.html GPL-3.0-or-later
  *
  * @category plugin
- * @version 03.12.26
+ * @version 07.12.26
  */
 
 namespace LightPortal\Plugins\EzPortalMigration;
@@ -55,7 +55,7 @@ class PageImport extends AbstractDatabasePageImport
 
 		$select = $this->sql->select()
 			->from('ezp_page')
-			->columns(['id_page', 'date', 'title', 'views'])
+			->columns(['id_page', 'date', 'title', 'views', 'pagetype'])
 			->order($sort)
 			->limit($limit)
 			->offset($start);
@@ -67,7 +67,7 @@ class PageImport extends AbstractDatabasePageImport
 			$items[$row['id_page']] = [
 				'id'         => $row['id_page'],
 				'slug'       => $this->generateSlug(['english' => $row['title']]),
-				'type'       => 'html',
+				'type'       => $row['pagetype'],
 				'status'     => 1,
 				'num_views'  => $row['views'],
 				'author_id'  => User::$me->id,
@@ -98,7 +98,7 @@ class PageImport extends AbstractDatabasePageImport
 	{
 		$select = $this->sql->select()
 			->from('ezp_page')
-			->columns(['id_page', 'date', 'title', 'content', 'views', 'permissions']);
+			->columns(['id_page', 'date', 'title', 'description', 'content', 'views', 'permissions', 'pagetype']);
 
 		if ($ids !== []) {
 			$select->where->in('id_page', $ids);
@@ -113,9 +113,9 @@ class PageImport extends AbstractDatabasePageImport
 				'category_id'     => 0,
 				'author_id'       => User::$me->id,
 				'slug'            => $this->generateSlug(['english' => $row['title']]),
-				'description'     => '',
+				'description'     => $row['description'],
 				'content'         => $row['content'],
-				'type'            => 'html',
+				'type'            => $row['pagetype'],
 				'entry_type'      => EntryType::DEFAULT->value,
 				'permissions'     => $this->getPermission($row),
 				'status'          => 1,
