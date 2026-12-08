@@ -28,6 +28,15 @@ class ChosenPageArticleQuery extends PageArticleQuery
 		parent::init($params);
 	}
 
+	public function getAdjacentPages(int $pageId): array
+	{
+		if (empty($this->params['selected_pages'])) {
+			return [];
+		}
+
+		return parent::getAdjacentPages($pageId);
+	}
+
 	public function getRawData(): iterable
 	{
 		if (empty($this->params['selected_pages'])) {

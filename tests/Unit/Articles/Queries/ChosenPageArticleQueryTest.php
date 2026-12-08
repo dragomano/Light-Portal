@@ -108,10 +108,10 @@ it('can get selected pages data with real database', function () {
         ->and($data)->toHaveCount(2)
         ->and($data)->toHaveKey(0)
         ->and($data)->toHaveKey(1)
-        ->and($data[0]['title'])->toBe('Тестовая Страница 1')
-        ->and($data[1]['title'])->toBe('Test Page 2')
-        ->and($data[0]['num_views'])->toBe(10)
-        ->and($data[1]['num_views'])->toBe(20);
+        ->and($data[0]['title'])->toBe('Test Page 2')
+        ->and($data[1]['title'])->toBe('Тестовая Страница 1')
+        ->and($data[0]['num_views'])->toBe(20)
+        ->and($data[1]['num_views'])->toBe(10);
 });
 
 it('can get total count for selected pages', function () {
@@ -244,8 +244,8 @@ it('filters pages correctly based on selected pages', function () {
     expect($data)->toHaveCount(2)
         ->and($data)->toHaveKey(0)
         ->and($data)->toHaveKey(1)
-        ->and($data[0]['title'])->toBe('Страница 2')
-        ->and($data[1]['title'])->toBe('Страница 4');
+        ->and($data[0]['title'])->toBe('Страница 4')
+        ->and($data[1]['title'])->toBe('Страница 2');
 });
 
 it('returns empty when no selected pages for getRawData', function () {

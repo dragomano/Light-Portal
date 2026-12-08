@@ -328,6 +328,10 @@ final class PageRepository extends AbstractRepository implements PageRepositoryI
 
 	public function getPrevNextLinks(array $page, bool $withinCategory = false): array
 	{
+		if (($page['entry_type'] ?? null) === EntryType::DRAFT->value) {
+			return ['', '', '', ''];
+		}
+
 		$params = $this->getLangQueryParams();
 		$sortOptions = $this->getSortOptions($params);
 		$sorting = Utils::$context['lp_current_sorting'] ?? 'created;desc';
@@ -753,7 +757,7 @@ final class PageRepository extends AbstractRepository implements PageRepositoryI
 		$baseWhere = [
 			'p.page_id != ?'    => $page['id'],
 			'p.created_at <= ?' => time(),
-			'p.entry_type = ?'  => EntryType::DEFAULT->value,
+			'p.entry_type = ?'  => $page['entry_type'] ?? EntryType::DEFAULT->value,
 			'p.status = ?'      => Status::ACTIVE->value,
 			'p.deleted_at = ?'  => 0,
 			'p.permissions'     => Permission::all(),

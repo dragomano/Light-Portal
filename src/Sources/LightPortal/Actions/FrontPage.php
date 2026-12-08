@@ -18,11 +18,14 @@ use Bugo\Compat\PageIndex;
 use Bugo\Compat\User;
 use Bugo\Compat\Utils;
 use LightPortal\Articles\ArticleInterface;
+use LightPortal\Articles\PageArticle;
+use LightPortal\Articles\Queries\PageArticleQuery;
 use LightPortal\Enums\FrontPageMode;
 use LightPortal\Enums\PortalHook;
 use LightPortal\Events\EventDispatcherInterface;
 use LightPortal\Renderers\RendererInterface;
 use LightPortal\UI\TemplateLoader;
+use LightPortal\Utils\FrontPageViewOrder;
 use LightPortal\Utils\Icon;
 use LightPortal\Utils\Setting;
 use LightPortal\Utils\Str;
@@ -35,6 +38,7 @@ use LightPortal\Utils\Traits\HasSorting;
 use function LightPortal\app;
 
 use const LP_BASE_URL;
+use const LP_PAGE_URL;
 
 if (! defined('SMF'))
 	die('No direct access...');
@@ -48,6 +52,8 @@ class FrontPage implements ActionInterface
 	use HasSorting;
 
 	private ArticleInterface $article;
+
+	private bool $canFreezeViewOrder;
 
 	private array $modes = [];
 
@@ -75,6 +81,9 @@ class FrontPage implements ActionInterface
 		$this->article = array_key_exists($currentMode, $this->modes)
 			? app($this->modes[$currentMode])
 			: app($this->modes[FrontPageMode::ALL_PAGES->value]);
+
+		$this->canFreezeViewOrder = $currentMode === FrontPageMode::ALL_PAGES->value
+			&& $this->modes[$currentMode] === PageArticle::class;
 	}
 
 	public function show(): void
@@ -111,6 +120,53 @@ class FrontPage implements ActionInterface
 		$this->prepareSortingOptions($this->article);
 		$this->prepareSorting('frontpage_sorting');
 
+		$baseUrl   = LP_BASE_URL;
+		$viewOrder = $this->getViewOrder();
+
+		if ($viewOrder === null) {
+			[$articlesData, $itemsCount] = $this->getCachedArticles($start, $limit);
+
+			$currentStart = $this->request()->get('start');
+		} else {
+			Utils::$context['lp_current_sorting'] = $viewOrder['sort'];
+
+			$itemsCount = count($viewOrder['ids']);
+			if ($itemsCount !== 0) {
+				$this->updateStart($itemsCount, $start, $limit);
+			}
+
+			$start        -= $start % $limit;
+			$currentStart  = $start;
+			$suffix        = FrontPageViewOrder::urlSuffix($viewOrder['token']);
+			$baseUrl      .= $suffix;
+			$articlesData  = $this->getViewOrderedArticles(array_slice($viewOrder['ids'], $start, $limit), $suffix);
+		}
+
+		Utils::$context['total_articles'] = $itemsCount;
+
+		$this->preLoadImages($articlesData);
+
+		Utils::$context['page_index'] = new PageIndex($baseUrl, $start, $itemsCount, $limit);
+
+		Utils::$context['start'] = $currentStart;
+
+		if (Setting::get('lp_use_simple_pagination', 'bool', false)) {
+			Utils::$context['page_index'] = $this->simplePaginate($baseUrl, $itemsCount, $limit);
+		}
+
+		$start = (int) $currentStart;
+
+		Utils::$context['portal_next_page'] = $start + $limit < $itemsCount
+			? $baseUrl . ';start=' . ($start + $limit)
+			: '';
+
+		Utils::$context['lp_frontpage_articles'] = $articlesData;
+
+		$this->dispatcher->dispatch(PortalHook::frontAssets);
+	}
+
+	private function getCachedArticles(int $start, int $limit): array
+	{
 		$key = "articles_{$start}_{$limit}_" . Utils::$context['lp_current_sorting'];
 		$key = ltrim(($this->request()->get('action') ?? '') . '_' . $key, '_');
 
@@ -126,29 +182,65 @@ class FrontPage implements ActionInterface
 				return ['total' => $total, 'articles' => $articles];
 			});
 
-		[$articlesData, $itemsCount] = [$data['articles'], $data['total']];
+		return [$data['articles'], $data['total']];
+	}
 
-		Utils::$context['total_articles'] = $itemsCount;
-
-		$this->preLoadImages($articlesData);
-
-		Utils::$context['page_index'] = new PageIndex(LP_BASE_URL, $start, $itemsCount, $limit);
-
-		Utils::$context['start'] = $this->request()->get('start');
-
-		if (Setting::get('lp_use_simple_pagination', 'bool', false)) {
-			Utils::$context['page_index'] = $this->simplePaginate(LP_BASE_URL, $itemsCount, $limit);
+	/** @return array{token: string, sort: string, ids: list<int>}|null */
+	private function getViewOrder(): ?array
+	{
+		if (! $this->canFreezeViewOrder) {
+			return null;
 		}
 
-		$start = (int) $this->request()->get('start');
+		$storage = new FrontPageViewOrder();
+		$order   = $storage->get($this->request()->get(FrontPageViewOrder::PARAMETER));
+		$sort    = Utils::$context['lp_current_sorting'];
 
-		Utils::$context['portal_next_page'] = $start + $limit < $itemsCount
-			? LP_BASE_URL . ';start=' . ($start + $limit)
-			: '';
+		if ($order !== null && (! $this->request()->has('sort') || $order['sort'] === $sort)) {
+			return $order;
+		}
 
-		Utils::$context['lp_frontpage_articles'] = $articlesData;
+		if (! FrontPageViewOrder::supports($sort)) {
+			return null;
+		}
 
-		$this->dispatcher->dispatch(PortalHook::frontAssets);
+		$query = app(PageArticleQuery::class);
+		$query->setSorting($sort);
+
+		return $storage->save($sort, $query->getPageIdsInOrder());
+	}
+
+	private function getViewOrderedArticles(array $pageIds, string $suffix): array
+	{
+		if ($pageIds === []) {
+			return [];
+		}
+
+		app(PageArticleQuery::class)->restrictDataToPages($pageIds);
+
+		$articles = iterator_to_array(
+			$this->article->getData(
+				0,
+				count($pageIds),
+				Utils::$context['lp_current_sorting'],
+			),
+		);
+
+		$ordered = [];
+		foreach ($pageIds as $id) {
+			if (! isset($articles[$id])) {
+				continue;
+			}
+
+			$article = $articles[$id];
+			if (empty($article['is_redirect']) && str_starts_with($article['link'], LP_PAGE_URL)) {
+				$article['link'] .= $suffix;
+			}
+
+			$ordered[$id] = $article;
+		}
+
+		return $ordered;
 	}
 
 	public function prepareTemplates(): void
@@ -250,22 +342,18 @@ class FrontPage implements ActionInterface
 	private function simplePaginate(string $url, int $total, int $limit): string
 	{
 		$maxPages = (($total - 1) / $limit) * $limit;
-
-		$prev = Utils::$context['start'] - $limit;
-
-		$next = Utils::$context['start'] + $limit > $maxPages ? '' : Utils::$context['start'] + $limit;
-
+		$prev     = Utils::$context['start'] - $limit;
+		$next     = Utils::$context['start'] + $limit > $maxPages ? '' : Utils::$context['start'] + $limit;
 		$paginate = '';
-
-		$button = Str::html('a')->class('button')->href('%s;start=%s');
+		$button   = Str::html('a')->class('button')->href('%s;start=%s');
 
 		if ($prev >= 0) {
-			$title = Icon::get('arrow_left') . ' ' . __('prev');
+			$title     = Icon::get('arrow_left') . ' ' . __('prev');
 			$paginate .= sprintf($button->startTag(), $url, $prev) . $title . $button->endTag();
 		}
 
 		if ($next) {
-			$title = __('next') . ' ' . Icon::get('arrow_right');
+			$title     = __('next') . ' ' . Icon::get('arrow_right');
 			$paginate .= sprintf($button->startTag(), $url, $next) . $title . $button->endTag();
 		}
 

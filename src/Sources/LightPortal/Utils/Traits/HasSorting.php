@@ -41,4 +41,15 @@ trait HasSorting
 
 		$this->session('lp')->put($sessionKey, Utils::$context['lp_current_sorting']);
 	}
+
+	protected function resolveSorting(mixed $sort, array $options): string
+	{
+		if (is_string($sort) && isset($options[$sort])) {
+			return $sort;
+		}
+
+		$default = Setting::get('lp_frontpage_article_sorting', 'string', 'created;desc');
+
+		return isset($options[$default]) ? $default : 'created;desc';
+	}
 }

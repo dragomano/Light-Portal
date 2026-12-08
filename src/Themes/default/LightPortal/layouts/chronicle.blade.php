@@ -3,7 +3,7 @@
 @section('content')
 	@php
 		$groups       = [];
-		$undated      = [];
+		$lastDay      = null;
 		$undatedTitle = ($txt['lang_locale'] ?? '') === 'ru_RU' ? 'Без даты' : 'Undated';
 		$currentYear  = date('Y');
 
@@ -17,21 +17,12 @@
 					: '';
 			}
 
-			if ($day !== '') {
-				$groups[$day][] = $article;
-			} else {
-				$undated[] = $article;
+			if ($day !== $lastDay) {
+				$groups[] = ['day' => $day, 'articles' => []];
+				$lastDay  = $day;
 			}
-		}
 
-		if (in_array($context['lp_current_sorting'] ?? '', ['created', 'updated'], true)) {
-			ksort($groups, SORT_STRING);
-		} else {
-			krsort($groups, SORT_STRING);
-		}
-
-		if ($undated !== []) {
-			$groups[''] = $undated;
+			$groups[array_key_last($groups)]['articles'][] = $article;
 		}
 	@endphp
 
@@ -39,7 +30,10 @@
 		@include('partials.pagination', ['position' => 'top'])
 
 		<div class="lp-portal-chronicle__days">
-			@foreach ($groups as $day => $articles)
+			@foreach ($groups as $group)
+				@php
+					$day = $group['day'];
+				@endphp
 				<section class="lp-portal-chronicle__day">
 					<h2>
 						@if ($day === '')
@@ -60,7 +54,7 @@
 					</h2>
 
 					<ul>
-						@foreach ($articles as $article)
+						@foreach ($group['articles'] as $article)
 							@php
 								$sectionName = $article['section']['name'] ?? $article['category'] ?? '';
 							@endphp
