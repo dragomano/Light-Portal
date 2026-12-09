@@ -558,7 +558,7 @@ public function saveSettings(Event $e): void
 
 ### prepareAssets
 
-Register files for the plugin loader to fetch into the default theme. The loader calls each listener with its own `AssetBuilder` in `$e->args->builder`. An asset can be a URL or a path relative to the plugin directory. Files are saved under `scripts/light_portal/<plugin_name>`, `css/light_portal/<plugin_name>`, or `images/light_portal/<plugin_name>` in the theme, using the plugin's snake-case name.
+Register files for the plugin loader to publish into the default theme. The loader calls each listener with its own `AssetBuilder` in `$e->args->builder`. Use `add()` or `addMultiple()` for downloads and `addBundled()` for files shipped inside the plugin folder. The loader refreshes bundled files when their modification time or size changes. Files are saved under `scripts/light_portal/<plugin_name>`, `css/light_portal/<plugin_name>`, or `images/light_portal/<plugin_name>` in the theme, using the plugin's snake-case name.
 
 ChessBoard registers scripts, a stylesheet, and images. Load prepared files from the hook that needs them. Chart calls `Theme::loadJavaScriptFile()` from `prepareContent()` when rendering a chart. Root-level `style.css` and `script.js` are bundled separately for enabled plugins.
 
@@ -566,18 +566,19 @@ ChessBoard registers scripts, a stylesheet, and images. Load prepared files from
 // Inside the ChessBoard plugin class.
 public function prepareAssets(Event $e): void
 {
-    $e->args->builder->scripts()
-        ->add('chessboard.js')
-        ->add('stockfish/' . self::ENGINE . '.js')
-        ->add('stockfish/' . self::ENGINE . '.wasm');
+    $e->args->builder->scripts()->addBundled(
+        'chessboard.js',
+        'stockfish/' . self::ENGINE . '.js',
+        'stockfish/' . self::ENGINE . '.wasm',
+    );
 
-    $e->args->builder->css()->add('chessboard.css');
+    $e->args->builder->css()->addBundled('chessboard.css');
 
-    $e->args->builder->images()->addMultiple([
+    $e->args->builder->images()->addBundled(
         'images/standard.svg',
         'images/staunty.svg',
         'images/markers.svg',
-    ]);
+    );
 }
 ```
 

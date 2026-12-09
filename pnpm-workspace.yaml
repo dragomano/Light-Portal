@@ -19,7 +19,10 @@ minimumReleaseAgeExclude:
   - svelte-check@4.7.1 || 4.7.2
   - svelte@5.56.4 || 5.60.0
   - vite-plugin-static-copy@4.1.1
-  - vite@8.1.0 || 8.1.3 || 8.3.1 || 8.4.1
+  - vite@8.1.0 || 8.1.3 || 8.3.1 || 8.4.1 || 8.4.2
   - '@sveltejs/vite-plugin-svelte@7.1.4 || 7.2.0'
   - vitepress@2.0.0-alpha.18 || 2.0.0-alpha.20
   - dompurify@3.5.1
+  - sass@1.109.0
+  - '@dragomano/chess-board@0.1.0'
+  - '@dragomano/memory-game@0.1.0'

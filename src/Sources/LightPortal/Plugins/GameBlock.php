@@ -13,6 +13,7 @@
 namespace LightPortal\Plugins;
 
 use LightPortal\Enums\PluginType;
+use LightPortal\Utils\Language;
 
 if (! defined('LP_NAME'))
 	die('No direct access...');
@@ -50,11 +51,27 @@ abstract class GameBlock extends Block
 		return [];
 	}
 
+	protected function getGameLocale(): string
+	{
+		return match (Language::getNameFromLocale(Language::getCurrent())) {
+			'norwegian'     => 'nb',
+			'spanish_latin' => 'es-419',
+			default         => strtolower(str_replace('_', '-', (string) __('lang_dictionary'))),
+		};
+	}
+
+	protected function getGameScript(string $filename): string
+	{
+		$source = __DIR__ . '/' . $this->getCamelName() . '/' . $filename;
+		$script = $this->getSnakeName() . '/' . $filename;
+
+		return is_file($source) ? $script . '?v=' . filemtime($source) . '-' . filesize($source) : $script;
+	}
+
 	protected function buildApiUrl(Event $e): string
 	{
 		$currentUrl = $this->request()->url();
-
-		$separator = str_contains($currentUrl, '?') ? ';' : '?';
+		$separator  = str_contains($currentUrl, '?') ? ';' : '?';
 
 		return $currentUrl . $separator . 'api=' . $this->name . ';id=' . $e->args->id;
 	}

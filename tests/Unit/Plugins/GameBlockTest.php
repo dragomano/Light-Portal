@@ -2,7 +2,9 @@
 
 declare(strict_types=1);
 
+use Bugo\Compat\Config;
 use Bugo\Compat\Lang;
+use Bugo\Compat\User;
 use Bugo\Compat\Utils;
 use LightPortal\Plugins\Event;
 use LightPortal\Utils\RequestInterface;
@@ -117,6 +119,20 @@ it('builds an api url with a proper separator', function () {
     expect((new ReflectionAccessor($block))->callMethod('buildApiUrl', [$event]))
         ->toBe('https://example.com/?api=test_game_block;id=7');
 });
+
+it('selects the package locale for the forum language', function (string $language, string $dictionary, string $locale) {
+    Config::$modSettings['userLanguage'] = '1';
+    User::$me->language = $language;
+    Lang::$txt['lang_dictionary'] = $dictionary;
+
+    $accessor = new ReflectionAccessor(new TestGameBlock());
+
+    expect($accessor->callMethod('getGameLocale'))->toBe($locale);
+})->with([
+    ['spanish_latin', 'es', 'es-419'],
+    ['norwegian', 'no', 'nb'],
+    ['portuguese_pt', 'pt_PT', 'pt-pt'],
+]);
 
 class TestGameBlock extends \LightPortal\Plugins\GameBlock
 {

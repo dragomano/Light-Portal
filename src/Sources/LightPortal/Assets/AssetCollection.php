@@ -42,6 +42,15 @@ abstract class AssetCollection
 		return $this;
 	}
 
+	public function addBundled(string ...$filenames): static
+	{
+		foreach ($filenames as $filename) {
+			$this->items[] = ['source' => dirname(__DIR__) . '/Plugins/' . $this->pluginName . '/' . $filename];
+		}
+
+		return $this;
+	}
+
 	public function toArray(): array
 	{
 		return $this->items;

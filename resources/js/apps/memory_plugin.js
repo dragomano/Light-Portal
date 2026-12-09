@@ -1,15 +1,13 @@
-import { mount } from 'svelte'
-import './../i18n.js'
-import MemoryGame from '../../components/apps/Memory/App.svelte'
+import { mount } from '@dragomano/memory-game'
 
 /** @type {NodeListOf<HTMLElement>} */
 const memoryBlocks = document.querySelectorAll('.memory_game')
 
 memoryBlocks.forEach((element) => {
   if (!element.dataset.mounted) {
-    mount(MemoryGame, {
-      target: element,
-    })
+    const data = element.dataset.apiData ? JSON.parse(element.dataset.apiData) : window.portalJson
+
+    mount(element, { locale: data?.context?.locale })
 
     element.dataset.mounted = 'true'
   }

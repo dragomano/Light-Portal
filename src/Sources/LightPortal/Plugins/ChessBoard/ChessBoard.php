@@ -5,10 +5,10 @@
  * @link https://custom.simplemachines.org/index.php?mod=4244
  * @author Bugo <bugo@dragomano.ru>
  * @copyright 2023-2026 Bugo
- * @license https://spdx.org/licenses/GPL-3.0-or-later.html GPL-3.0-or-later
+ * @license https://opensource.org/licenses/MIT MIT
  *
  * @category plugin
- * @version 03.12.26
+ * @version 09.12.26
  */
 
 namespace LightPortal\Plugins\ChessBoard;
@@ -83,18 +83,19 @@ class ChessBoard extends GameBlock
 
 	public function prepareAssets(Event $e): void
 	{
-		$e->args->builder->scripts()
-			->add('chessboard.js')
-			->add('stockfish/' . self::ENGINE . '.js')
-			->add('stockfish/' . self::ENGINE . '.wasm');
+		$e->args->builder->scripts()->addBundled(
+			'chessboard.js',
+			'stockfish/' . self::ENGINE . '.js',
+			'stockfish/' . self::ENGINE . '.wasm',
+		);
 
-		$e->args->builder->css()->add('chessboard.css');
+		$e->args->builder->css()->addBundled('chessboard.css');
 
-		$e->args->builder->images()->addMultiple([
+		$e->args->builder->images()->addBundled(
 			'images/standard.svg',
 			'images/staunty.svg',
 			'images/markers.svg',
-		]);
+		);
 	}
 
 	public function prepareBlockParams(Event $e): void
@@ -171,27 +172,17 @@ class ChessBoard extends GameBlock
 			data-api-data="' . htmlspecialchars(json_encode($apiData), ENT_QUOTES) . '"
 		></div>
 		<script type="module">
-			window.portalApiData = window.portalApiData || {};
-			window.portalApiData["chess_board_' . $e->args->id . '"] = "' . $e->args->id . '";
-			usePortalApi("' . $this->buildApiUrl($e) . '", "chess_board/chessboard.js")
+			loadPortalScript("' . $this->getGameScript('chessboard.js') . '", true)
 		</script>';
 	}
 
 	public function credits(Event $e): void
 	{
 		$e->args->links[$this->name] = CreditsFactory::make()
-			->title('chess.js')
-			->link('https://github.com/jhlywa/chess.js')
-			->author('Jeff Hlywa')
-			->license(License::Bsd2, 'https://github.com/jhlywa/chess.js/blob/master/LICENSE')
-			->title('cm-chessboard')
-			->link('https://github.com/shaack/cm-chessboard')
-			->author('Stefan Haack')
-			->license(License::Mit, 'https://github.com/shaack/cm-chessboard#MIT-1-ov-file')
-			->title('Stockfish.js')
-			->link('https://github.com/nmrugg/stockfish.js')
-			->author('Chess.com')
-			->license(License::Gpl3, 'https://github.com/nmrugg/stockfish.js#GPL-3.0-1-ov-file')
+			->title('@dragomano/chess-board')
+			->link('https://github.com/dragomano/chess-board')
+			->author('Bugo')
+			->license(License::Mit)
 			->toArray();
 	}
 
@@ -203,7 +194,6 @@ class ChessBoard extends GameBlock
 		$parameters = $e->args->parameters;
 
 		return [
-			'txt'     => $this->txt,
 			'context' => [
 				'id'         => $e->args->id,
 				'engineUrl'  => $scripts . '/chess_board/' . self::ENGINE . '.js',
@@ -214,7 +204,7 @@ class ChessBoard extends GameBlock
 				'markerType' => $parameters['marker_type'],
 				'skillLevel' => $parameters['skill_level'],
 				'depth'      => $parameters['depth'],
-				'locale'     => __('lang_dictionary'),
+				'locale'     => $this->getGameLocale(),
 			],
 		];
 	}

@@ -42,6 +42,23 @@ Available PluginType values:
 
 For plugins extending `Block`, `Editor`, `GameBlock`, or `SSIBlock` classes, the type is automatically inherited and doesn't need to be specified explicitly.
 
+## Building the game blocks
+
+Light Portal installs the published `@dragomano/memory-game` and `@dragomano/chess-board` packages at the versions recorded in `pnpm-lock.yaml`. The game frontends are maintained in the [Memory](https://github.com/dragomano/memory-game) and [ChessBoard](https://github.com/dragomano/chess-board) repositories.
+
+Run these commands from the Light Portal repository root to install the dependencies and build the forum assets.
+
+```sh
+pnpm install --frozen-lockfile
+pnpm run build:apps
+```
+
+The build combines the portal adapters with the published games and writes the output to `src/Sources/LightPortal/Plugins/Memory` and `src/Sources/LightPortal/Plugins/ChessBoard`. The ChessBoard output includes its stylesheet, SVG sprites, and the Stockfish worker and WASM file.
+
+For a manual forum update, copy the generated assets and the corresponding PHP changes into the matching paths under the forum's `Sources/LightPortal` directory. The plugins register their bundled assets with [`addBundled()`](./all-hooks.md#prepareassets), which refreshes the copies in the default theme when the enabled plugins load.
+
+Edit the in-game text in the `locales/` JSON files in each game repository. Edit plugin names, descriptions, and block settings labels in the PHP plugins' `langs/` files. Light Portal passes the current language and block settings to the frontends when they mount.
+
 :::info Note
 
 Install and enable **PluginMaker**, then open **Portal → Plugins → Add plugin** to generate a plugin skeleton.
