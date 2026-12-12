@@ -8,17 +8,18 @@
  * @license https://spdx.org/licenses/GPL-3.0-or-later.html GPL-3.0-or-later
  *
  * @category plugin
- * @version 29.10.25
+ * @version 10.12.26
  */
 
 namespace LightPortal\Plugins\Optimus;
 
 use Bugo\Compat\Config;
+use Bugo\Optimus\Handlers\TagHandler;
+use Bugo\Optimus\Prime;
 use LightPortal\Enums\PluginType;
 use LightPortal\Plugins\Event;
 use LightPortal\Plugins\PluginAttribute;
 use LightPortal\Plugins\Plugin;
-use Bugo\Optimus\Prime;
 use LightPortal\Plugins\SettingsFactory;
 
 if (! defined('LP_NAME'))
@@ -52,8 +53,16 @@ class Optimus extends Plugin
 		$row = $e->args->row;
 
 		if (! empty($this->context['show_topic_keywords'])) {
-			$topics[$row['id_topic']]['tags'] = $this->cache('topic_keywords')
+			$tags = $this->cache('topic_keywords')
 				->setFallback(fn() => $this->getKeywords($row['id_topic']));
+
+			if (is_callable([TagHandler::class, 'formatKeywordForDisplay'])) {
+				foreach ($tags as $index => $tag) {
+					$tags[$index]['name'] = TagHandler::formatKeywordForDisplay($tag['name'], false);
+				}
+			}
+
+			$topics[$row['id_topic']]['tags'] = $tags;
 		}
 
 		if (

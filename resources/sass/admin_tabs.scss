@@ -91,6 +91,20 @@
       -webkit-animation-name: fadeIn;
       animation-name: fadeIn;
 
+      .sceditor-dropdown input:is([type="text"], [type="url"]) {
+        inline-size: auto;
+        margin-block-start: 0;
+        padding: 4px;
+        font-size: 0.75rem;
+        box-shadow: inset 1px 2px 1px rgba(160, 187, 221, 0.2);
+
+        &:focus {
+          border-color: #aaa;
+          border-top-color: #666;
+          box-shadow: inset 0 1px 5px rgba(0, 0, 0, 0.1);
+        }
+      }
+
       @media (max-width: 600px) {
         flex-direction: row;
 
@@ -100,18 +114,6 @@
             width: fit-content;
             margin: 8px auto 0;
             float: none;
-          }
-        }
-
-        #lp_post & > dt.pf_content:has(> .floatright > #cmThemeChanger) {
-          display: flex;
-          flex-direction: column;
-          align-items: flex-start;
-          gap: 8px;
-
-          > .floatright:has(> #cmThemeChanger) {
-            order: -1;
-            max-inline-size: 100%;
           }
         }
       }

@@ -8,12 +8,13 @@
  * @license https://spdx.org/licenses/GPL-3.0-or-later.html GPL-3.0-or-later
  *
  * @category plugin
- * @version 05.10.26
+ * @version 10.12.26
  */
 
 namespace LightPortal\Plugins\TagList;
 
 use Bugo\Compat\Config;
+use Bugo\Optimus\Handlers\TagHandler;
 use LightPortal\Actions\TagIndex;
 use LightPortal\Enums\License;
 use LightPortal\Enums\PortalSubAction;
@@ -60,7 +61,7 @@ class TagList extends Block
 
 		$sources = array_combine(['lp_tags', 'keywords'], $this->txt['source_set']);
 
-		if (! class_exists('\Bugo\Optimus\Handlers\TagHandler')) {
+		if (! class_exists(TagHandler::class)) {
 			unset($sources['keywords']);
 		}
 
@@ -81,7 +82,7 @@ class TagList extends Block
 
 	public function getAllTopicKeywords(string $sort = 'ok.name'): array
 	{
-		if (! class_exists('\Bugo\Optimus\Handlers\TagHandler')) {
+		if (! class_exists(TagHandler::class)) {
 			return [];
 		}
 
@@ -132,6 +133,12 @@ class TagList extends Block
 			echo __('lp_no_tags');
 
 			return;
+		}
+
+		if ($source !== 'lp_tags' && is_callable([TagHandler::class, 'formatKeywordForDisplay'])) {
+			foreach ($tagList as $index => $tag) {
+				$tagList[$index]['title'] = TagHandler::formatKeywordForDisplay($tag['title'], ! $asCloud);
+			}
 		}
 
 		if ($asCloud) {
