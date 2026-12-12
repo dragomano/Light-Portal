@@ -17,5 +17,7 @@ return [
 	'uploaded_files_subtext' => 'Uncheck files you no longer need.',
 	'images' => 'Images',
 	'uploading' => 'Uploading',
+	'editor_upload_image' => 'Upload an image as an attachment',
+	'editor_image_expired' => 'An image upload is no longer available. Remove its reference and upload the image again.',
 	'drag_note' => 'Drag your files here or click in this area.',
 ];

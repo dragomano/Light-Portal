@@ -61,6 +61,9 @@ class LoadTheme extends AbstractHook
 
 	protected function loadAssets(): void
 	{
+		// Initialize the lazy dispatcher so the plugin bundles exist when SMF registers them
+		$this->dispatcher->getAll(PortalHook::init->name);
+
 		$this->loadFontAwesome();
 
 		Theme::loadCSSFile('light_portal/flexboxgrid.css');
