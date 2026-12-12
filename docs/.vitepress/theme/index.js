@@ -1,25 +1,25 @@
-import DefaultTheme from 'vitepress/theme';
-import './custom.css';
-import giscusTalk from 'vitepress-plugin-comment-with-giscus';
-import { useData, useRoute } from 'vitepress';
-import { toRefs } from 'vue';
-import ExampleArea from '../components/ExampleArea.vue';
-import ExampleSites from '../components/ExampleSites.vue';
-import ExampleSitesItem from '../components/ExampleSitesItem.vue';
-import BackToTopButton from '@belikellwyd/vitepress-back-to-top-button';
-import '@belikellwyd/vitepress-back-to-top-button/style.css';
+import DefaultTheme from 'vitepress/theme'
+import './custom.css'
+import giscusTalk from 'vitepress-plugin-comment-with-giscus'
+import { useData, useRoute } from 'vitepress'
+import { toRefs } from 'vue'
+import ExampleArea from '../components/ExampleArea.vue'
+import ExampleSites from '../components/ExampleSites.vue'
+import ExampleSitesItem from '../components/ExampleSitesItem.vue'
+import BackToTopButton from '@belikellwyd/vitepress-back-to-top-button'
+import '@belikellwyd/vitepress-back-to-top-button/style.css'
 
 export default {
   ...DefaultTheme,
   enhanceApp({ app }) {
-    app.component('ExampleArea', ExampleArea);
-    app.component('ExampleSites', ExampleSites);
-    app.component('ExampleSitesItem', ExampleSitesItem);
-    BackToTopButton(app);
+    app.component('ExampleArea', ExampleArea)
+    app.component('ExampleSites', ExampleSites)
+    app.component('ExampleSitesItem', ExampleSitesItem)
+    BackToTopButton(app)
   },
   setup() {
-    const { frontmatter } = toRefs(useData());
-    const route = useRoute();
+    const { frontmatter } = toRefs(useData())
+    const route = useRoute()
 
     // Obtain configuration from: https://giscus.app/
     giscusTalk(
@@ -53,7 +53,7 @@ export default {
         frontmatter,
         route,
       },
-      true
-    );
+      true,
+    )
   },
-};
+}

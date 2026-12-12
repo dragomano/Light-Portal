@@ -1,7 +1,7 @@
 import { defineConfig } from 'vitepress'
 
 export default defineConfig({
-  lang: 'en',// https://gist.github.com/Josantonius/b455e315bc7f790d14b136d61d9ae469
+  lang: 'en', // https://gist.github.com/Josantonius/b455e315bc7f790d14b136d61d9ae469
   description: 'Light Portal Online Documentation',
   themeConfig: {
     nav: [
@@ -26,8 +26,7 @@ export default defineConfig({
     lastUpdatedText: 'Last updated',
     notFound: {
       title: 'PAGE NOT FOUND',
-      quote:
-        "But if you don't change your direction, and if you keep looking, you may end up where you are heading.",
+      quote: "But if you don't change your direction, and if you keep looking, you may end up where you are heading.",
       linkLabel: 'go to home',
       linkText: 'Take me home',
     },

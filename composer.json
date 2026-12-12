@@ -56,7 +56,9 @@
       "cd src/Sources/LightPortal && composer update --no-dev -o",
       "composer update"
     ],
-    "release": ["vendor/bin/robo build"],
+    "release": [
+      "vendor/bin/robo build"
+    ],
     "build": [
       "composer run up",
       "vendor/bin/robo build:default"

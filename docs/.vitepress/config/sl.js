@@ -1,4 +1,4 @@
-import { defineConfig } from 'vitepress';
+import { defineConfig } from 'vitepress'
 export default defineConfig({
   lang: 'sl',
   // https://gist.github.com/Josantonius/b455e315bc7f790d14b136d61d9ae469
@@ -7,25 +7,25 @@ export default defineConfig({
     nav: [
       {
         text: 'Domov',
-        link: '/'
+        link: '/',
       },
       {
         text: 'Predstavitev',
-        link: '/intro'
+        link: '/intro',
       },
       {
         text: 'Primeri',
-        link: '/examples'
+        link: '/examples',
       },
       {
         text: 'Dnevnik sprememb',
-        link: '/changelog'
-      }
+        link: '/changelog',
+      },
     ],
     outline: { label: 'Na tej strani' },
     docFooter: {
       prev: 'Prejšnja stran',
-      next: 'Naslednja stran'
+      next: 'Naslednja stran',
     },
     darkModeSwitchLabel: 'Videz',
     lightModeSwitchTitle: 'Preklopi na svetlo temo',
@@ -38,14 +38,14 @@ export default defineConfig({
       title: 'STRAN NI NAJDENA',
       quote: 'Ampak če ne spremeniš svoje smeri in če nadaljuješ z iskanjem, lahko končaš tam, kamor si namenjen.',
       linkLabel: 'pojdi na začetno stran',
-      linkText: 'Vrni me domov'
+      linkText: 'Vrni me domov',
     },
     search: {
       options: {
         translations: {
           button: {
             buttonText: 'Išči',
-            buttonAriaLabel: 'Išči'
+            buttonAriaLabel: 'Išči',
           },
           modal: {
             displayDetails: 'Prikaži podroben seznam',
@@ -55,11 +55,11 @@ export default defineConfig({
             footer: {
               selectText: 'izbrati',
               navigateText: 'navigirati',
-              closeText: 'zapreti'
-            }
-          }
-        }
-      }
-    }
-  }
-});
+              closeText: 'zapreti',
+            },
+          },
+        },
+      },
+    },
+  },
+})

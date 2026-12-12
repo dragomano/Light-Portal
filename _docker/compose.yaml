@@ -13,7 +13,7 @@ services:
     volumes:
       - data:/var/lib/mysql
     healthcheck:
-      test: ["CMD-SHELL", "bash -c '</dev/tcp/127.0.0.1/3306' || exit 1"]
+      test: ['CMD-SHELL', "bash -c '</dev/tcp/127.0.0.1/3306' || exit 1"]
       interval: 3s
       timeout: 5s
       retries: 20
@@ -60,8 +60,8 @@ services:
       context: .
       dockerfile: dockerfiles/nginx/Dockerfile
     ports:
-      - "80:80"
-      - "443:443"
+      - '80:80'
+      - '443:443'
     volumes:
       - web:/var/www/html
       - ./dockerfiles/nginx/nginx.conf:/etc/nginx/conf.d/default.conf

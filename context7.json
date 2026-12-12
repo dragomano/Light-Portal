@@ -23,9 +23,5 @@
     "src",
     "tests"
   ],
-  "excludeFiles": [
-    "LICENSE",
-    "CODE_OF_CONDUCT.md",
-    "CONTRIBUTING.md"
-  ]
+  "excludeFiles": ["LICENSE", "CODE_OF_CONDUCT.md", "CONTRIBUTING.md"]
 }

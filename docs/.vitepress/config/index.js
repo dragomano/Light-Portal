@@ -18,31 +18,31 @@ function addPrefixToLinks(obj) {
   const prefix = obj.lang
 
   function processNavItems(items) {
-    return items.map(item => {
+    return items.map((item) => {
       if (item.link) {
-        item.link = `/${prefix}${item.link}`.replace(/\/+/g, '/');
+        item.link = `/${prefix}${item.link}`.replace(/\/+/g, '/')
       }
 
       if (item.items) {
-        item.items = processNavItems(item.items);
+        item.items = processNavItems(item.items)
       }
 
-      return item;
-    });
+      return item
+    })
   }
 
   if (obj.themeConfig?.nav) {
-    obj.themeConfig.nav = processNavItems(obj.themeConfig.nav);
+    obj.themeConfig.nav = processNavItems(obj.themeConfig.nav)
   }
 
-  return obj;
+  return obj
 }
 
 // https://vitepress.dev/reference/site-config
 export default defineConfig({
   ...shared,
   vite: {
-    builder: 'rolldown'
+    builder: 'rolldown',
   },
   locales: {
     root: { label: 'English', ...en },
@@ -59,15 +59,15 @@ export default defineConfig({
         { code: 'uk', label: 'Українська', config: uk },
         { code: 'fr', label: 'Français', config: fr },
         { code: 'tr', label: 'Türkçe', config: tr },
-        { code: 'sl', label: 'Slovenščina', config: sl }
+        { code: 'sl', label: 'Slovenščina', config: sl },
       ].map(({ code, label, config, dir }) => [
         code,
         {
           label,
           ...addPrefixToLinks(config),
-          ...(dir && { dir })
-        }
-      ])
-    )
+          ...(dir && { dir }),
+        },
+      ]),
+    ),
   },
 })

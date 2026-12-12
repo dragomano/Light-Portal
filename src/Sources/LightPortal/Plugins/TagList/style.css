@@ -1,18 +1,18 @@
 .block_tag_list {
-	.button {
-		margin: 4px;
-		float: inline-start;
-		transition: all 0.2s 0.01s ease-in;
+  .button {
+    margin: 4px;
+    float: inline-start;
+    transition: all 0.2s 0.01s ease-in;
 
-		&:hover {
-			background-color: #ff6766;
-			transform: rotate(1deg);
-		}
-	}
+    &:hover {
+      background-color: #ff6766;
+      transform: rotate(1deg);
+    }
+  }
 
-	.laminas-tag-cloud {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 10px;
-	}
+  .laminas-tag-cloud {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
 }

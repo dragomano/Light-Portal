@@ -1,17 +1,17 @@
 .block_user_info ul {
-	list-style: none;
-	padding-inline-start: 0;
+  list-style: none;
+  padding-inline-start: 0;
 
-	.avatar {
-		margin: 1em;
-	}
+  .avatar {
+    margin: 1em;
+  }
 }
 
 @media (min-width: 769px) and (max-width: 1241px) {
-	.block_user_info span.floatleft,
-	.block_user_info span.floatright {
-		float: none;
-		margin: 0 auto;
-		display: block;
-	}
+  .block_user_info span.floatleft,
+  .block_user_info span.floatright {
+    float: none;
+    margin: 0 auto;
+    display: block;
+  }
 }

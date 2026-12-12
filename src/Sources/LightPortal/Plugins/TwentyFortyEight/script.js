@@ -2,7 +2,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const containers = document.querySelectorAll('.puzzle-container')
   const size = 4
 
-  containers.forEach(container => {
+  containers.forEach((container) => {
     const grid = container.querySelector('.grid')
     let board = Array.from({ length: size }, () => Array(size).fill(0))
 
@@ -53,7 +53,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
       if (direction === 'left' || direction === 'right') {
         for (let i = 0; i < size; i++) {
-          let row = board[i].filter(num => num !== 0)
+          let row = board[i].filter((num) => num !== 0)
 
           if (direction === 'right') row.reverse()
 
@@ -145,7 +145,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const controls = container.querySelectorAll('.button-control')
 
-    controls.forEach(button => {
+    controls.forEach((button) => {
       button.addEventListener('click', () => {
         const direction = button.dataset.direction
 

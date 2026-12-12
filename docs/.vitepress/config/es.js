@@ -1,4 +1,4 @@
-import { defineConfig } from 'vitepress';
+import { defineConfig } from 'vitepress'
 export default defineConfig({
   lang: 'es',
   // https://gist.github.com/Josantonius/b455e315bc7f790d14b136d61d9ae469
@@ -7,25 +7,25 @@ export default defineConfig({
     nav: [
       {
         text: 'Inicio',
-        link: '/'
+        link: '/',
       },
       {
         text: 'Introducción',
-        link: '/intro'
+        link: '/intro',
       },
       {
         text: 'Ejemplos',
-        link: '/examples'
+        link: '/examples',
       },
       {
         text: 'Changelog',
-        link: '/changelog'
-      }
+        link: '/changelog',
+      },
     ],
     outline: { label: 'En esta página' },
     docFooter: {
       prev: 'Página anterior',
-      next: 'Página siguiente'
+      next: 'Página siguiente',
     },
     darkModeSwitchLabel: 'Apariencia',
     lightModeSwitchTitle: 'Cambiar a tema claro',
@@ -38,14 +38,14 @@ export default defineConfig({
       title: 'PAGO NO FUNCIONADO',
       quote: 'Pero si no cambias de dirección, y si sigues mirando, puede que termines adonde vayas.',
       linkLabel: 'ir a casa',
-      linkText: 'Llévame a casa'
+      linkText: 'Llévame a casa',
     },
     search: {
       options: {
         translations: {
           button: {
             buttonText: 'Buscar',
-            buttonAriaLabel: 'Buscar'
+            buttonAriaLabel: 'Buscar',
           },
           modal: {
             displayDetails: 'Mostrar lista detallada',
@@ -55,11 +55,11 @@ export default defineConfig({
             footer: {
               selectText: 'seleccionar',
               navigateText: 'para navegar',
-              closeText: 'cerrar'
-            }
-          }
-        }
-      }
-    }
-  }
-});
+              closeText: 'cerrar',
+            },
+          },
+        },
+      },
+    },
+  },
+})

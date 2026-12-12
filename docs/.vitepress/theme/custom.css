@@ -2,51 +2,51 @@
   --vp-layout-max-width: 80%;
 }
 
-html[lang="ru"] {
+html[lang='ru'] {
   --vp-code-copy-copied-text-content: 'Скопировано';
 }
 
-html[lang="el"] {
+html[lang='el'] {
   --vp-code-copy-copied-text-content: 'Αντιγράφηκε';
 }
 
-html[lang="it"] {
+html[lang='it'] {
   --vp-code-copy-copied-text-content: 'Copiato';
 }
 
-html[lang="ar"] {
+html[lang='ar'] {
   --vp-code-copy-copied-text-content: 'تم النسخ';
 }
 
-html[lang="es"] {
+html[lang='es'] {
   --vp-code-copy-copied-text-content: 'Copiado';
 }
 
-html[lang="de"] {
+html[lang='de'] {
   --vp-code-copy-copied-text-content: 'Kopiert';
 }
 
-html[lang="nl"] {
+html[lang='nl'] {
   --vp-code-copy-copied-text-content: 'Gekopieerd';
 }
 
-html[lang="pl"] {
+html[lang='pl'] {
   --vp-code-copy-copied-text-content: 'Skopiowano';
 }
 
-html[lang="uk"] {
+html[lang='uk'] {
   --vp-code-copy-copied-text-content: 'Скопійовано';
 }
 
-html[lang="fr"] {
+html[lang='fr'] {
   --vp-code-copy-copied-text-content: 'Copié';
 }
 
-html[lang="tr"] {
+html[lang='tr'] {
   --vp-code-copy-copied-text-content: 'Kopyalandı';
 }
 
-html[lang="ru"] {
+html[lang='ru'] {
   --vp-code-copy-copied-text-content: 'Kopirano';
 }
 

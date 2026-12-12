@@ -100,8 +100,8 @@
   }
 }
 
-[data-panel="left"],
-[data-panel="right"] {
+[data-panel='left'],
+[data-panel='right'] {
   .puzzle-container {
     padding: 0;
   }

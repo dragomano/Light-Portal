@@ -1,4 +1,4 @@
-import { defineConfig } from 'vitepress';
+import { defineConfig } from 'vitepress'
 export default defineConfig({
   lang: 'nl',
   // https://gist.github.com/Josantonius/b455e315bc7f790d14b136d61d9ae469
@@ -7,25 +7,25 @@ export default defineConfig({
     nav: [
       {
         text: 'Startpagina',
-        link: '/'
+        link: '/',
       },
       {
         text: 'Introductie',
-        link: '/intro'
+        link: '/intro',
       },
       {
         text: 'Voorbeelden',
-        link: '/examples'
+        link: '/examples',
       },
       {
         text: 'Changelog',
-        link: '/changelog'
-      }
+        link: '/changelog',
+      },
     ],
     outline: { label: 'Op deze pagina' },
     docFooter: {
       prev: 'Vorige pagina',
-      next: 'Volgende pagina'
+      next: 'Volgende pagina',
     },
     darkModeSwitchLabel: 'Uiterlijk',
     lightModeSwitchTitle: 'Overschakelen naar licht thema',
@@ -38,14 +38,14 @@ export default defineConfig({
       title: 'PAGINA NIET GEVONDEN',
       quote: 'Maar als je de richting niet verandert, en als je blijft kijken, kun je eindigen waar je naartoe gaat.',
       linkLabel: 'ga naar huis',
-      linkText: 'Breng me naar huis'
+      linkText: 'Breng me naar huis',
     },
     search: {
       options: {
         translations: {
           button: {
             buttonText: 'Zoeken',
-            buttonAriaLabel: 'Zoeken'
+            buttonAriaLabel: 'Zoeken',
           },
           modal: {
             displayDetails: 'Gedetailleerde lijst weergeven',
@@ -55,11 +55,11 @@ export default defineConfig({
             footer: {
               selectText: 'te selecteren',
               navigateText: 'Om te navigeren',
-              closeText: 'te sluiten'
-            }
-          }
-        }
-      }
-    }
-  }
-});
+              closeText: 'te sluiten',
+            },
+          },
+        },
+      },
+    },
+  },
+})

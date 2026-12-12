@@ -5,5 +5,10 @@
   "useTabs": false,
   "singleQuote": true,
   "semi": false,
-  "ignorePatterns": []
+  "ignorePatterns": [
+    "**/*.md",
+    "src/Sources/LightPortal/addons.json",
+    "src/Sources/LightPortal/Plugins/DummyArticleCards/*.json",
+    "src/Themes/default/css/light_portal/flexboxgrid.css"
+  ]
 }

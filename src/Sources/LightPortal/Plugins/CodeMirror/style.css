@@ -1,15 +1,15 @@
 #post_header {
-	@media (max-width: 600px) {
-		#lp_post & > dt.pf_content:has(> .floatright > #cmThemeChanger) {
-			display: flex;
-			flex-direction: column;
-			align-items: flex-start;
-			gap: 8px;
-		}
+  @media (max-width: 600px) {
+    #lp_post & > dt.pf_content:has(> .floatright > #cmThemeChanger) {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
+    }
 
-		#lp_post & > dt.pf_content:has(> .floatright > #cmThemeChanger) > .floatright:has(> #cmThemeChanger) {
-			order: -1;
-			max-inline-size: 100%;
-		}
-	}
+    #lp_post & > dt.pf_content:has(> .floatright > #cmThemeChanger) > .floatright:has(> #cmThemeChanger) {
+      order: -1;
+      max-inline-size: 100%;
+    }
+  }
 }

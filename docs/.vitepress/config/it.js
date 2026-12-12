@@ -1,4 +1,4 @@
-import { defineConfig } from 'vitepress';
+import { defineConfig } from 'vitepress'
 export default defineConfig({
   lang: 'it',
   // https://gist.github.com/Josantonius/b455e315bc7f790d14b136d61d9ae469
@@ -7,25 +7,25 @@ export default defineConfig({
     nav: [
       {
         text: 'Inizio',
-        link: '/'
+        link: '/',
       },
       {
         text: 'Introduzione',
-        link: '/intro'
+        link: '/intro',
       },
       {
         text: 'Esempi',
-        link: '/examples'
+        link: '/examples',
       },
       {
         text: 'Changelog',
-        link: '/changelog'
-      }
+        link: '/changelog',
+      },
     ],
     outline: { label: 'In questa pagina' },
     docFooter: {
       prev: 'Pagina precedente',
-      next: 'Pagina successiva'
+      next: 'Pagina successiva',
     },
     darkModeSwitchLabel: 'Aspetto',
     lightModeSwitchTitle: 'Passa al tema chiaro',
@@ -38,14 +38,14 @@ export default defineConfig({
       title: 'PAGINA NON TROVATA',
       quote: 'Ma se non cambi direzione e se continui a guardare, potresti finire dove stai andando.',
       linkLabel: 'Vai alla home',
-      linkText: 'Vai alla Home'
+      linkText: 'Vai alla Home',
     },
     search: {
       options: {
         translations: {
           button: {
             buttonText: 'Cerca',
-            buttonAriaLabel: 'Cerca'
+            buttonAriaLabel: 'Cerca',
           },
           modal: {
             displayDetails: 'Visualizza lista dettagliata',
@@ -55,11 +55,11 @@ export default defineConfig({
             footer: {
               selectText: 'seleziona',
               navigateText: 'naviga',
-              closeText: 'chiudi'
-            }
-          }
-        }
-      }
-    }
-  }
-});
+              closeText: 'chiudi',
+            },
+          },
+        },
+      },
+    },
+  },
+})

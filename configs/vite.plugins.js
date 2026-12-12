@@ -1,8 +1,8 @@
-import { resolve } from 'path';
-import { defineConfig } from 'vite';
-import { svelte } from '@sveltejs/vite-plugin-svelte';
+import { resolve } from 'path'
+import { defineConfig } from 'vite'
+import { svelte } from '@sveltejs/vite-plugin-svelte'
 
-const dist = resolve('./src/Themes/default/scripts/light_portal');
+const dist = resolve('./src/Themes/default/scripts/light_portal')
 
 // https://vitejs.dev/config/
 export default defineConfig({
@@ -22,4 +22,4 @@ export default defineConfig({
       emitCss: false,
     }),
   ],
-});
+})

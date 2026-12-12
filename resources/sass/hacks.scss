@@ -43,7 +43,7 @@ html.scheme-dark .errorbox {
 }
 
 html.scheme-dark .noticebox strong {
-	color: var(--notice-text, #ded7c4) !important;
+  color: var(--notice-text, #ded7c4) !important;
 }
 
 .action_admin {
@@ -192,51 +192,51 @@ html.scheme-dark .noticebox strong {
 }
 
 html.scheme-dark .vscomp-toggle-button {
-	background-color: var(--inset, #1d2129);
-	border-color: var(--border, #323a46);
-	color: var(--text, #dde2ea);
+  background-color: var(--inset, #1d2129);
+  border-color: var(--border, #323a46);
+  color: var(--text, #dde2ea);
 }
 html.scheme-dark .vscomp-wrapper,
 html.scheme-dark .vscomp-dropbox {
-	color: var(--text, #dde2ea);
+  color: var(--text, #dde2ea);
 }
 html.scheme-dark .vscomp-dropbox {
-	background-color: var(--panel, #22262e);
-	border: 1px solid var(--border, #323a46);
+  background-color: var(--panel, #22262e);
+  border: 1px solid var(--border, #323a46);
 }
 html.scheme-dark .vscomp-wrapper .vscomp-value-tag {
-	background: var(--panel-3, #2a313c);
-	border-color: var(--border, #323a46);
-	color: var(--text, #dde2ea);
+  background: var(--panel-3, #2a313c);
+  border-color: var(--border, #323a46);
+  color: var(--text, #dde2ea);
 }
 html.scheme-dark .vscomp-search-container {
-	border-bottom-color: var(--border, #323a46);
+  border-bottom-color: var(--border, #323a46);
 }
 html.scheme-dark .vscomp-option.selected {
-	background-color: var(--panel-3, #2a313c);
+  background-color: var(--panel-3, #2a313c);
 }
 html.scheme-dark .vscomp-option.focused {
-	background-color: var(--panel-2, #262b34);
+  background-color: var(--panel-2, #262b34);
 }
 
 html.scheme-dark .vscomp-wrapper .checkbox-icon::after {
-	border-color: var(--muted, #98a2b2);
+  border-color: var(--muted, #98a2b2);
 }
 html.scheme-dark .vscomp-wrapper .checkbox-icon.checked::after,
 html.scheme-dark .vscomp-wrapper.multiple .vscomp-option.selected .checkbox-icon::after {
-	border-right-color: var(--accent, #4d9eff);
-	border-bottom-color: var(--accent, #4d9eff);
+  border-right-color: var(--accent, #4d9eff);
+  border-bottom-color: var(--accent, #4d9eff);
 }
 html.scheme-dark .vscomp-arrow::after {
-	border-bottom-color: var(--text, #dde2ea);
-	border-right-color: var(--text, #dde2ea);
+  border-bottom-color: var(--text, #dde2ea);
+  border-right-color: var(--text, #dde2ea);
 }
 html.scheme-dark .vscomp-clear-icon::before,
 html.scheme-dark .vscomp-clear-icon::after {
-	background-color: var(--muted, #98a2b2);
+  background-color: var(--muted, #98a2b2);
 }
 html.scheme-dark .vscomp-clear-button:hover {
-	background: var(--panel-3, #2a313c);
+  background: var(--panel-3, #2a313c);
 }
 
 /* Svelecte */

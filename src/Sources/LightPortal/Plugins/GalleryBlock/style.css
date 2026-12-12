@@ -1,14 +1,14 @@
 .gallery_block {
-	display: grid;
-	grid-auto-flow: column;
+  display: grid;
+  grid-auto-flow: column;
 
-	.item {
-		margin: 5px;
+  .item {
+    margin: 5px;
 
-		img {
-			object-fit: cover;
-			inline-size: 100%;
-			block-size: 100%;
-		}
-	}
+    img {
+      object-fit: cover;
+      inline-size: 100%;
+      block-size: 100%;
+    }
+  }
 }

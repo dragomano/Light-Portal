@@ -1,14 +1,14 @@
 .page_markdown .bbc_code,
 .block_markdown .bbc_code {
-	overflow: auto !important;
-	white-space: pre;
+  overflow: auto !important;
+  white-space: pre;
 }
 
 .page_markdown blockquote {
-	inline-size: 100% !important;
+  inline-size: 100% !important;
 }
 
 .task_list_item {
-	list-style: none;
-	margin-inline-start: -20px;
+  list-style: none;
+  margin-inline-start: -20px;
 }

@@ -1,19 +1,19 @@
 .recent_attachments {
-	display: flex;
-	flex-direction: row;
-	justify-content: space-evenly;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-evenly;
 
-	.item {
-		margin: 5px;
+  .item {
+    margin: 5px;
 
-		img {
-			object-fit: cover;
-			inline-size: 100%;
-			block-size: 100%;
-		}
-	}
+    img {
+      object-fit: cover;
+      inline-size: 100%;
+      block-size: 100%;
+    }
+  }
 }
 
 .column_direction {
-	flex-direction: column !important;
+  flex-direction: column !important;
 }

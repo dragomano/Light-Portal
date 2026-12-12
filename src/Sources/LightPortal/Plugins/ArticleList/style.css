@@ -11,7 +11,7 @@
     grid-template-columns: repeat(2, 1fr);
   }
 
-	> div {
+  > div {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -26,5 +26,5 @@
       block-size: 200px;
       object-fit: cover;
     }
-	}
+  }
 }

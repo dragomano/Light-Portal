@@ -1,4 +1,4 @@
-import { defineConfig } from 'vitepress';
+import { defineConfig } from 'vitepress'
 export default defineConfig({
   lang: 'pl',
   // https://gist.github.com/Josantonius/b455e315bc7f790d14b136d61d9ae469
@@ -7,25 +7,25 @@ export default defineConfig({
     nav: [
       {
         text: 'Strona główna',
-        link: '/'
+        link: '/',
       },
       {
         text: 'Wprowadzanie',
-        link: '/intro'
+        link: '/intro',
       },
       {
         text: 'Przykłady',
-        link: '/examples'
+        link: '/examples',
       },
       {
         text: 'Lista zmian',
-        link: '/changelog'
-      }
+        link: '/changelog',
+      },
     ],
     outline: { label: 'Na tej stronie' },
     docFooter: {
       prev: 'Poprzednia strona',
-      next: 'Następna strona'
+      next: 'Następna strona',
     },
     darkModeSwitchLabel: 'Wygląd',
     lightModeSwitchTitle: 'Przełącz na jasny motyw',
@@ -38,14 +38,14 @@ export default defineConfig({
       title: 'STRONA NIEPRZEZNACZONA',
       quote: 'Ale jeśli nie zmienisz kierunku, a jeśli będziesz szukać, możesz skończyć tam, gdzie się kierujesz.',
       linkLabel: 'idź do domu',
-      linkText: 'Zabierz mnie do domu'
+      linkText: 'Zabierz mnie do domu',
     },
     search: {
       options: {
         translations: {
           button: {
             buttonText: 'Szukaj',
-            buttonAriaLabel: 'Szukaj'
+            buttonAriaLabel: 'Szukaj',
           },
           modal: {
             displayDetails: 'Wyświetl szczegółową listę',
@@ -55,11 +55,11 @@ export default defineConfig({
             footer: {
               selectText: 'wybrać',
               navigateText: 'nawigować',
-              closeText: 'zamknąć'
-            }
-          }
-        }
-      }
-    }
-  }
-});
+              closeText: 'zamknąć',
+            },
+          },
+        },
+      },
+    },
+  },
+})

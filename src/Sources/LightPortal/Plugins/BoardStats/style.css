@@ -1,20 +1,20 @@
 .block_board_stats .board_stats_areas {
-	display: grid;
-	grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-	grid-gap: 0 10px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  grid-gap: 0 10px;
 
-	div {
-		display: flex;
-		flex-direction: column;
-		margin-block-start: 2px;
+  div {
+    display: flex;
+    flex-direction: column;
+    margin-block-start: 2px;
 
-		h4 {
-			margin-block-start: 4px;
-			margin-block-end: 4px;
-		}
+    h4 {
+      margin-block-start: 4px;
+      margin-block-end: 4px;
+    }
 
-		ul {
-			margin-inline-start: -1em;
-		}
-	}
+    ul {
+      margin-inline-start: -1em;
+    }
+  }
 }

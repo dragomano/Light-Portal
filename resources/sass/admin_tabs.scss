@@ -91,7 +91,7 @@
       -webkit-animation-name: fadeIn;
       animation-name: fadeIn;
 
-      .sceditor-dropdown input:is([type="text"], [type="url"]) {
+      .sceditor-dropdown input:is([type='text'], [type='url']) {
         inline-size: auto;
         margin-block-start: 0;
         padding: 4px;
@@ -222,7 +222,10 @@
 
 .lp_tabs div[data-navigation] > div {
   padding-top: 11px;
-  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease;
 }
 
 html.scheme-dark .lp_tabs div[data-navigation] > div:hover {

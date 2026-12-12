@@ -1,17 +1,17 @@
 .random_pages {
-	list-style: none;
-	padding-inline-start: 0;
+  list-style: none;
+  padding-inline-start: 0;
 
-	li {
-		margin-block-start: 4px;
-		margin-inline-end: 0;
-		margin-block-end: 0;
-		margin-inline-start: 0;
-		padding-block: 6px;
-		padding-inline: 12px;
-	}
+  li {
+    margin-block-start: 4px;
+    margin-inline-end: 0;
+    margin-block-end: 0;
+    margin-inline-start: 0;
+    padding-block: 6px;
+    padding-inline: 12px;
+  }
 }
 
 .random_pages > li {
-	border-inline-start: 3px solid var(--lp-accent, #ff9400);
+  border-inline-start: 3px solid var(--lp-accent, #ff9400);
 }

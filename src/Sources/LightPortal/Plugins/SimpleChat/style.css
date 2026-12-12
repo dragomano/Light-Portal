@@ -1,25 +1,25 @@
 .block_simple_chat {
-	.moderation_notes {
-		border-block-start: 1px solid #ccc;
-		block-size: 100%;
-		margin-block-start: 10px;
-		margin-block-end: 10px;
-		padding-inline-end: 1em;
-	}
+  .moderation_notes {
+    border-block-start: 1px solid #ccc;
+    block-size: 100%;
+    margin-block-start: 10px;
+    margin-block-end: 10px;
+    padding-inline-end: 1em;
+  }
 
-	.avatar {
-		inline-size: 20px;
-		vertical-align: bottom;
-	}
+  .avatar {
+    inline-size: 20px;
+    vertical-align: bottom;
+  }
 
-	.main_icons.delete {
-		cursor: pointer;
-		margin-block-start: -1px;
-		margin-inline-start: 10px;
-	}
+  .main_icons.delete {
+    cursor: pointer;
+    margin-block-start: -1px;
+    margin-inline-start: 10px;
+  }
 
-	.full_width {
-		float: none;
-		inline-size: 100%;
-	}
+  .full_width {
+    float: none;
+    inline-size: 100%;
+  }
 }

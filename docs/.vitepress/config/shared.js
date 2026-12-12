@@ -1,6 +1,6 @@
-import { defineConfig } from 'vitepress';
-import { fileURLToPath, URL } from 'node:url';
-import { withSidebar } from 'vitepress-sidebar';
+import { defineConfig } from 'vitepress'
+import { fileURLToPath, URL } from 'node:url'
+import { withSidebar } from 'vitepress-sidebar'
 
 const commonSidebarConfigs = {
   documentRootPath: 'src',
@@ -9,23 +9,15 @@ const commonSidebarConfigs = {
   useFolderTitleFromIndexFile: true,
   sortMenusByFrontmatterOrder: true,
   excludePattern: ['changelog.md', 'examples.md'],
-  manualSortFileNameByPriority: [
-    'intro.md',
-    'faq.md',
-    'getting-started',
-    'blocks',
-    'pages',
-    'plugins',
-    'how-to',
-  ],
-};
+  manualSortFileNameByPriority: ['intro.md', 'faq.md', 'getting-started', 'blocks', 'pages', 'plugins', 'how-to'],
+}
 
 const vitePressConfigs = defineConfig({
   title: 'Light Portal',
   base: '/Light-Portal/',
   srcDir: './src',
   rewrites: {
-    'en/:rest*': ':rest*'
+    'en/:rest*': ':rest*',
   },
   head: [
     ['link', { rel: 'icon', href: '/Light-Portal/favicon.ico' }],
@@ -78,7 +70,7 @@ const vitePressConfigs = defineConfig({
 })
 
 const rootLocale = 'en'
-const supportedLocales = [rootLocale, 'ru', 'el', 'it', 'ar', 'es', 'de', 'nl', 'pl', 'uk', 'fr', 'tr', 'sl'];
+const supportedLocales = [rootLocale, 'ru', 'el', 'it', 'ar', 'es', 'de', 'nl', 'pl', 'uk', 'fr', 'tr', 'sl']
 
 const vitePressSidebarConfigs = [
   ...supportedLocales.map((lang) => {
@@ -87,8 +79,8 @@ const vitePressSidebarConfigs = [
       ...(rootLocale === lang ? {} : { basePath: `/${lang}/` }),
       documentRootPath: `/src/${lang}`,
       resolvePath: rootLocale === lang ? '/' : `/${lang}/`,
-    };
-  })
+    }
+  }),
 ]
 
 export const shared = defineConfig(withSidebar(vitePressConfigs, vitePressSidebarConfigs))

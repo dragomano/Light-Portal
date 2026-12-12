@@ -30,10 +30,10 @@
   background: rgba(255, 255, 255, 0.8);
   grid-template-columns: auto auto auto;
   grid-template-areas:
-    "header header header"
-    "left   top    right"
-    "left   bottom right"
-    "footer footer footer";
+    'header header header'
+    'left   top    right'
+    'left   bottom right'
+    'footer footer footer';
   gap: 4px;
 }
 
@@ -58,27 +58,27 @@ body.lp_dragula_dragging .lp_dragula_slots,
   text-align: center;
 }
 
-[data-panel="header"].lp_dragula_slot {
+[data-panel='header'].lp_dragula_slot {
   grid-area: header;
 }
 
-[data-panel="top"].lp_dragula_slot {
+[data-panel='top'].lp_dragula_slot {
   grid-area: top;
 }
 
-[data-panel="left"].lp_dragula_slot {
+[data-panel='left'].lp_dragula_slot {
   grid-area: left;
 }
 
-[data-panel="bottom"].lp_dragula_slot {
+[data-panel='bottom'].lp_dragula_slot {
   grid-area: bottom;
 }
 
-[data-panel="right"].lp_dragula_slot {
+[data-panel='right'].lp_dragula_slot {
   grid-area: right;
 }
 
-[data-panel="footer"].lp_dragula_slot {
+[data-panel='footer'].lp_dragula_slot {
   grid-area: footer;
 }
 

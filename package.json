@@ -7,8 +7,8 @@
     "build:plugins": "vite build --config=configs/vite.plugins.js",
     "build:sass": "vite build --config=configs/vite.sass.js",
     "build:apps": "node configs/build_apps.js",
-    "fmt": "oxfmt resources",
-    "fmt:check": "oxfmt resources --check",
+    "fmt": "oxfmt .",
+    "fmt:check": "oxfmt . --check",
     "test": "svelte-check --workspace resources",
     "preinstall": "npx only-allow pnpm"
   },

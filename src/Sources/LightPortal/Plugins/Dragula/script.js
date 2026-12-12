@@ -10,12 +10,12 @@ function handleDragging() {
 
   const drake = dragula(containers, {
     moves: function (el, container, handle) {
-      return handle.classList.contains('fa-sliders');
-    }
-  });
+      return handle.classList.contains('fa-sliders')
+    },
+  })
 
   // A block can be wrapped by the panel direction, so the blocks are searched at any depth
-  const blocksIn = container => [...container.querySelectorAll('aside[id^="block_"]')]
+  const blocksIn = (container) => [...container.querySelectorAll('aside[id^="block_"]')]
 
   // A zone that received a block must stay visible, otherwise the block cannot be dragged out again
   const syncSlots = () => {
@@ -64,7 +64,7 @@ function handleDragging() {
     }
 
     document.body.classList.add('lp_dragula_dragging')
-  });
+  })
 
   drake.on('dragend', function () {
     const panels = document.querySelectorAll('[data-panel]')
@@ -75,7 +75,7 @@ function handleDragging() {
     document.body.classList.remove('lp_dragula_dragging')
 
     syncSlots()
-  });
+  })
 
   drake.on('drop', function (el, target, source) {
     const panel = target.dataset.panel
@@ -91,6 +91,10 @@ function handleDragging() {
 
     syncSlots()
 
-    saveOrder(blocksIn(panelElement || target).map(item => +item.id.replace('block_', '')), panel, source.dataset.panel)
-  });
+    saveOrder(
+      blocksIn(panelElement || target).map((item) => +item.id.replace('block_', '')),
+      panel,
+      source.dataset.panel,
+    )
+  })
 }

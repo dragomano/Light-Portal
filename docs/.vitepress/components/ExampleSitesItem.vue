@@ -1,9 +1,9 @@
 <script setup>
-import { withBase } from 'vitepress';
+import { withBase } from 'vitepress'
 
 defineProps({
   site: {},
-});
+})
 </script>
 
 <template>

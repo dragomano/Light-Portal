@@ -1,4 +1,4 @@
-import { defineConfig } from 'vitepress';
+import { defineConfig } from 'vitepress'
 export default defineConfig({
   lang: 'de',
   // https://gist.github.com/Josantonius/b455e315bc7f790d14b136d61d9ae469
@@ -7,25 +7,25 @@ export default defineConfig({
     nav: [
       {
         text: 'Zuhause',
-        link: '/'
+        link: '/',
       },
       {
         text: 'Einführung',
-        link: '/intro'
+        link: '/intro',
       },
       {
         text: 'Beispiele',
-        link: '/examples'
+        link: '/examples',
       },
       {
         text: 'Changelog',
-        link: '/changelog'
-      }
+        link: '/changelog',
+      },
     ],
     outline: { label: 'Auf dieser Seite' },
     docFooter: {
       prev: 'Vorherige Seite',
-      next: 'Nächste Seite'
+      next: 'Nächste Seite',
     },
     darkModeSwitchLabel: 'Erscheinungsbild',
     lightModeSwitchTitle: 'Zum hellen Theme wechseln',
@@ -36,16 +36,17 @@ export default defineConfig({
     lastUpdatedText: 'Last updated',
     notFound: {
       title: 'SEITE NICHT GEFUNDEN',
-      quote: 'Aber wenn man seine Richtung nicht ändert, und wenn man weiter sucht, kann man am Ende wohin man sich bewegt.',
+      quote:
+        'Aber wenn man seine Richtung nicht ändert, und wenn man weiter sucht, kann man am Ende wohin man sich bewegt.',
       linkLabel: 'nach Hause gehen',
-      linkText: 'Nimm mich nach Hause'
+      linkText: 'Nimm mich nach Hause',
     },
     search: {
       options: {
         translations: {
           button: {
             buttonText: 'Suchen',
-            buttonAriaLabel: 'Suchen'
+            buttonAriaLabel: 'Suchen',
           },
           modal: {
             displayDetails: 'Detaillierte Liste anzeigen',
@@ -55,11 +56,11 @@ export default defineConfig({
             footer: {
               selectText: 'auswählen',
               navigateText: 'navigieren',
-              closeText: 'schließen'
-            }
-          }
-        }
-      }
-    }
-  }
-});
+              closeText: 'schließen',
+            },
+          },
+        },
+      },
+    },
+  },
+})

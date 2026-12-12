@@ -62,22 +62,34 @@
 
 .block_current_month .calendar_grid__day.events {
   background: rgba(30, 245, 20, 0.1);
-  &:hover { background: rgba(30, 245, 20, 0.2); }
+  &:hover {
+    background: rgba(30, 245, 20, 0.2);
+  }
 }
 
 .block_current_month .calendar_grid__day.holidays {
   background: rgba(23, 110, 245, 0.1);
-  &:hover { background: rgba(23, 110, 245, 0.2); }
+  &:hover {
+    background: rgba(23, 110, 245, 0.2);
+  }
 }
 
 .block_current_month .calendar_grid__day.birthdays {
   background: rgba(102, 0, 255, 0.1);
-  &:hover { background: rgba(153, 51, 255, 0.2); }
+  &:hover {
+    background: rgba(153, 51, 255, 0.2);
+  }
 }
 
 .block_current_month .calendar_grid__day.calendar_today {
   font-weight: bold;
-  &.events    { background: rgba(30, 245, 20, 0.2); }
-  &.holidays  { background: rgba(23, 110, 245, 0.2); }
-  &.birthdays { background: rgba(153, 51, 255, 0.2); }
+  &.events {
+    background: rgba(30, 245, 20, 0.2);
+  }
+  &.holidays {
+    background: rgba(23, 110, 245, 0.2);
+  }
+  &.birthdays {
+    background: rgba(153, 51, 255, 0.2);
+  }
 }

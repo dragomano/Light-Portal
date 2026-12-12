@@ -1,4 +1,4 @@
-import { defineConfig } from 'vitepress';
+import { defineConfig } from 'vitepress'
 export default defineConfig({
   lang: 'fr',
   // https://gist.github.com/Josantonius/b455e315bc7f790d14b136d61d9ae469
@@ -7,25 +7,25 @@ export default defineConfig({
     nav: [
       {
         text: 'Domicile',
-        link: '/'
+        link: '/',
       },
       {
         text: 'Introduction',
-        link: '/intro'
+        link: '/intro',
       },
       {
         text: 'Exemples',
-        link: '/examples'
+        link: '/examples',
       },
       {
         text: 'Changelog',
-        link: '/changelog'
-      }
+        link: '/changelog',
+      },
     ],
     outline: { label: 'Sur cette page' },
     docFooter: {
       prev: 'Page précédente',
-      next: 'Page suivante'
+      next: 'Page suivante',
     },
     darkModeSwitchLabel: 'Apparence',
     lightModeSwitchTitle: 'Basculer vers le thème clair',
@@ -36,16 +36,17 @@ export default defineConfig({
     lastUpdatedText: 'Last updated',
     notFound: {
       title: 'PAGE NON TROUVÉ',
-      quote: 'Mais si vous ne changez pas de direction et si vous continuez à regarder, vous finirez peut-être par vous diriger.',
-      linkLabel: 'aller à la page d\'accueil',
-      linkText: 'Ramenez-moi à la maison'
+      quote:
+        'Mais si vous ne changez pas de direction et si vous continuez à regarder, vous finirez peut-être par vous diriger.',
+      linkLabel: "aller à la page d'accueil",
+      linkText: 'Ramenez-moi à la maison',
     },
     search: {
       options: {
         translations: {
           button: {
             buttonText: 'Chercher',
-            buttonAriaLabel: 'Chercher'
+            buttonAriaLabel: 'Chercher',
           },
           modal: {
             displayDetails: 'Afficher la liste détaillée',
@@ -55,11 +56,11 @@ export default defineConfig({
             footer: {
               selectText: 'pour sélectionner',
               navigateText: 'pour naviguer',
-              closeText: 'fermer'
-            }
-          }
-        }
-      }
-    }
-  }
-});
+              closeText: 'fermer',
+            },
+          },
+        },
+      },
+    },
+  },
+})

@@ -16,12 +16,6 @@ files:
       dest: '/Sources/LightPortal/Plugins/**/english.php',
       translation: '%original_path%/%language%.php',
     },
-    {
-      source: '/docs/.vitepress/config/en.js',
-      translation: '/docs/.vitepress/config/%two_letters_code%.js',
-    },
-    {
-      source: '/docs/src/en/**/*.*',
-      translation: '/docs/src/%two_letters_code%/**/%original_file_name%',
-    },
+    { source: '/docs/.vitepress/config/en.js', translation: '/docs/.vitepress/config/%two_letters_code%.js' },
+    { source: '/docs/src/en/**/*.*', translation: '/docs/src/%two_letters_code%/**/%original_file_name%' },
   ]

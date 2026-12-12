@@ -1,6 +1,11 @@
 {
   "name": "docs",
   "type": "module",
+  "scripts": {
+    "docs:dev": "vitepress dev",
+    "docs:build": "vitepress build",
+    "docs:preview": "vitepress preview"
+  },
   "devDependencies": {
     "@belikellwyd/vitepress-back-to-top-button": "^1.0.5",
     "release-timeline": "^0.6.0",
@@ -8,10 +13,5 @@
     "vitepress": "2.0.0-alpha.21",
     "vitepress-plugin-comment-with-giscus": "^1.1.15",
     "vitepress-sidebar": "^1.41.0"
-  },
-  "scripts": {
-    "docs:dev": "vitepress dev",
-    "docs:build": "vitepress build",
-    "docs:preview": "vitepress preview"
   }
 }

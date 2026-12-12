@@ -3,8 +3,8 @@
   justify-content: center;
 }
 
-[data-panel="left"],
-[data-panel="right"] {
+[data-panel='left'],
+[data-panel='right'] {
   .memory_game .game-info {
     flex-direction: column;
     padding: 0 !important;

@@ -1,15 +1,15 @@
 <script setup>
-import { computed } from 'vue';
-import ExampleSitesItem from './ExampleSitesItem.vue';
+import { computed } from 'vue'
+import ExampleSitesItem from './ExampleSitesItem.vue'
 
 const props = defineProps({
   sites: {
     type: Array,
     required: true,
   },
-});
+})
 
-const classes = computed(() => ['medium', `count-${props.sites.length}`]);
+const classes = computed(() => ['medium', `count-${props.sites.length}`])
 </script>
 
 <template>

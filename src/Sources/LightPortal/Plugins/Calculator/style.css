@@ -1,46 +1,46 @@
 .calculator {
-	box-shadow: 0 0 4px 0 rgba(0, 0, 0, 0.15);
-	overflow: hidden;
+  box-shadow: 0 0 4px 0 rgba(0, 0, 0, 0.15);
+  overflow: hidden;
 }
 
 .calculator__display {
-	background-color: #222222;
-	color: #fff;
-	font-size: 1.714285714em;
-	padding-block: 0.5em;
-	padding-inline: 0.75em;
-	text-align: end;
-	overflow-x: auto;
-	margin-block-end: 1px;
+  background-color: #222222;
+  color: #fff;
+  font-size: 1.714285714em;
+  padding-block: 0.5em;
+  padding-inline: 0.75em;
+  text-align: end;
+  overflow-x: auto;
+  margin-block-end: 1px;
 }
 
 .calculator__keys {
-	display: grid;
-	grid-gap: 1px;
-	grid-template-columns: repeat(4, 1fr);
+  display: grid;
+  grid-gap: 1px;
+  grid-template-columns: repeat(4, 1fr);
 
-	> * {
-		position: relative;
-		text-align: center;
-	}
+  > * {
+    position: relative;
+    text-align: center;
+  }
 
-	> *:active::before,
-	> .is-depressed::before {
-		background-color: rgba(0, 0, 0, 0.2);
-		inset-block-end: 0;
-		box-shadow: 0 0 6px 0 rgba(0, 0, 0, 0.5) inset;
-		content: "";
-		inset-inline-start: 0;
-		opacity: 0.3;
-		position: absolute;
-		inset-inline-end: 0;
-		inset-block-start: 0;
-		z-index: 1;
-	}
+  > *:active::before,
+  > .is-depressed::before {
+    background-color: rgba(0, 0, 0, 0.2);
+    inset-block-end: 0;
+    box-shadow: 0 0 6px 0 rgba(0, 0, 0, 0.5) inset;
+    content: '';
+    inset-inline-start: 0;
+    opacity: 0.3;
+    position: absolute;
+    inset-inline-end: 0;
+    inset-block-start: 0;
+    z-index: 1;
+  }
 }
 
 .key--equal {
-	background-image: linear-gradient(to bottom, #fe886a, #ff7033);
-	grid-column: -2;
-	grid-row: 2 / span 4;
+  background-image: linear-gradient(to bottom, #fe886a, #ff7033);
+  grid-column: -2;
+  grid-row: 2 / span 4;
 }

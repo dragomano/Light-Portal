@@ -1,4 +1,4 @@
-import { defineConfig } from 'vitepress';
+import { defineConfig } from 'vitepress'
 export default defineConfig({
   lang: 'el',
   // https://gist.github.com/Josantonius/b455e315bc7f790d14b136d61d9ae469
@@ -7,25 +7,25 @@ export default defineConfig({
     nav: [
       {
         text: 'Αρχική',
-        link: '/'
+        link: '/',
       },
       {
         text: 'Εισαγωγή',
-        link: '/intro'
+        link: '/intro',
       },
       {
         text: 'Παραδείγματα',
-        link: '/examples'
+        link: '/examples',
       },
       {
         text: 'Αρχείο καταγραφής αλλαγών',
-        link: '/changelog'
-      }
+        link: '/changelog',
+      },
     ],
     outline: { label: 'Σε αυτήν την σελίδα' },
     docFooter: {
       prev: 'Προηγούμενη σελίδα',
-      next: 'Επόμενη σελίδα'
+      next: 'Επόμενη σελίδα',
     },
     darkModeSwitchLabel: 'Εμφάνιση',
     lightModeSwitchTitle: 'Εναλλαγή σε φωτεινό θέμα',
@@ -38,14 +38,14 @@ export default defineConfig({
       title: 'Η ΣΕΛΙΔΑ ΔΕΝ ΒΡΕΘΗΚΕ',
       quote: 'Αλλά αν δεν αλλάξετε κατεύθυνση και αν συνεχίσετε να ψάχνετε, μπορεί να καταλήξετε εκεί που πηγαίνετε.',
       linkLabel: 'πήγαινε στην αρχική',
-      linkText: 'Πήγαινε με στην αρχική'
+      linkText: 'Πήγαινε με στην αρχική',
     },
     search: {
       options: {
         translations: {
           button: {
             buttonText: 'Αναζήτηση',
-            buttonAriaLabel: 'Αναζήτηση'
+            buttonAriaLabel: 'Αναζήτηση',
           },
           modal: {
             displayDetails: 'Εμφάνιση λεπτομερούς λίστας',
@@ -55,11 +55,11 @@ export default defineConfig({
             footer: {
               selectText: 'επέλεξε',
               navigateText: 'να πλοηγηθείς',
-              closeText: 'να κλείσεις'
-            }
-          }
-        }
-      }
-    }
-  }
-});
+              closeText: 'να κλείσεις',
+            },
+          },
+        },
+      },
+    },
+  },
+})

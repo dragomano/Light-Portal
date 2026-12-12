@@ -42,12 +42,12 @@
   margin-block-end: 1em;
 }
 
-.sudoku-grid+div {
+.sudoku-grid + div {
   gap: 5px !important;
 }
 
-[data-panel="left"],
-[data-panel="right"] {
+[data-panel='left'],
+[data-panel='right'] {
   .sudoku-game {
     margin: 0;
   }

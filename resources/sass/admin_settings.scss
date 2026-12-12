@@ -35,7 +35,7 @@ dl.settings {
 }
 
 .information:has(.lp_about_logo)::after {
-  content: "";
+  content: '';
   display: block;
   clear: both;
 }

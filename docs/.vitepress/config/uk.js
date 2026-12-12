@@ -1,4 +1,4 @@
-import { defineConfig } from 'vitepress';
+import { defineConfig } from 'vitepress'
 export default defineConfig({
   lang: 'uk',
   // https://gist.github.com/Josantonius/b455e315bc7f790d14b136d61d9ae469
@@ -7,25 +7,25 @@ export default defineConfig({
     nav: [
       {
         text: 'Головна',
-        link: '/'
+        link: '/',
       },
       {
         text: 'Вступ',
-        link: '/intro'
+        link: '/intro',
       },
       {
         text: 'Приклади',
-        link: '/examples'
+        link: '/examples',
       },
       {
         text: 'Список змін',
-        link: '/changelog'
-      }
+        link: '/changelog',
+      },
     ],
     outline: { label: 'На цій сторінці' },
     docFooter: {
       prev: 'Попередня сторінка',
-      next: 'Наступна сторінка'
+      next: 'Наступна сторінка',
     },
     darkModeSwitchLabel: 'Оформлення',
     lightModeSwitchTitle: 'Застосувати світлу тему',
@@ -38,14 +38,14 @@ export default defineConfig({
       title: 'СТОРІНКА НЕ ЗНАЙДЕНО',
       quote: 'Але якщо ви не зміните напрямок і продовжите шукати, ви зможете потрапити туди, куди ви прямуєте.',
       linkLabel: 'повернутися на додому',
-      linkText: 'Перейти на домашню сторінку'
+      linkText: 'Перейти на домашню сторінку',
     },
     search: {
       options: {
         translations: {
           button: {
             buttonText: 'Пошук',
-            buttonAriaLabel: 'Пошук'
+            buttonAriaLabel: 'Пошук',
           },
           modal: {
             displayDetails: 'Відобразити детальний список',
@@ -55,11 +55,11 @@ export default defineConfig({
             footer: {
               selectText: 'щоб вибрати',
               navigateText: 'для навігації',
-              closeText: 'закрити'
-            }
-          }
-        }
-      }
-    }
-  }
-});
+              closeText: 'закрити',
+            },
+          },
+        },
+      },
+    },
+  },
+})

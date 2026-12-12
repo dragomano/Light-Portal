@@ -1,7 +1,7 @@
-import { resolve } from 'path';
-import { defineConfig } from 'vite';
+import { resolve } from 'path'
+import { defineConfig } from 'vite'
 
-const dist = resolve('./src/Themes/default/css/light_portal');
+const dist = resolve('./src/Themes/default/css/light_portal')
 
 // https://vitejs.dev/config/
 export default defineConfig({
@@ -15,4 +15,4 @@ export default defineConfig({
       },
     },
   },
-});
+})

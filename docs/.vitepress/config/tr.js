@@ -1,4 +1,4 @@
-import { defineConfig } from 'vitepress';
+import { defineConfig } from 'vitepress'
 export default defineConfig({
   lang: 'tr',
   // https://gist.github.com/Josantonius/b455e315bc7f790d14b136d61d9ae469
@@ -7,25 +7,25 @@ export default defineConfig({
     nav: [
       {
         text: 'Ana Sayfa',
-        link: '/'
+        link: '/',
       },
       {
         text: 'Giriş',
-        link: '/intro'
+        link: '/intro',
       },
       {
         text: 'Örnekler',
-        link: '/examples'
+        link: '/examples',
       },
       {
         text: 'Değişiklik günlüğü',
-        link: '/changelog'
-      }
+        link: '/changelog',
+      },
     ],
     outline: { label: 'Bu sayfada' },
     docFooter: {
       prev: 'Önceki sayfa',
-      next: 'Sonraki sayfa'
+      next: 'Sonraki sayfa',
     },
     darkModeSwitchLabel: 'görünüm',
     lightModeSwitchTitle: 'Açık tema geçişi',
@@ -38,14 +38,14 @@ export default defineConfig({
       title: 'SAYFA BULUNAMADI',
       quote: 'Ama eğer yönünü değiştirmezsen ve aramaya devam edersen, gittiğin yere varabilirsin.',
       linkLabel: 'ana sayfaya git',
-      linkText: 'Beni eve götür'
+      linkText: 'Beni eve götür',
     },
     search: {
       options: {
         translations: {
           button: {
             buttonText: 'Ara',
-            buttonAriaLabel: 'Ara'
+            buttonAriaLabel: 'Ara',
           },
           modal: {
             displayDetails: 'Ayrıntılı listeyi göster',
@@ -55,11 +55,11 @@ export default defineConfig({
             footer: {
               selectText: 'seçmek için',
               navigateText: 'gezmek için',
-              closeText: 'kapatmak için'
-            }
-          }
-        }
-      }
-    }
-  }
-});
+              closeText: 'kapatmak için',
+            },
+          },
+        },
+      },
+    },
+  },
+})
