@@ -48,6 +48,47 @@ dl.settings {
   }
 }
 
+.lp-panel-preview {
+  container: lp-panel-preview / inline-size;
+}
+
+// Keep the controls usable when the portal panels narrow the desktop preview.
+@media (width >= 992px) {
+  .lp-panel-preview-columns {
+    @container lp-panel-preview (width >= 27rem) {
+      > :not(.col-xs) {
+        min-inline-size: 8rem;
+      }
+    }
+
+    @container lp-panel-preview (width < 27rem) {
+      > div {
+        flex-basis: 100%;
+        max-inline-size: 100%;
+      }
+    }
+  }
+}
+
+#lp_basic_settings {
+  .lp_tabs {
+    --lp-editor-tabs-wrap: nowrap;
+    --lp-editor-tab-flex: 0 1 auto;
+    --lp-editor-tab-padding-inline: 8px;
+  }
+
+  @container (width <= 649px) {
+    section[data-content='permissions'] #post_header > dt {
+      text-align: center;
+
+      small.floatright {
+        display: block;
+        float: none;
+      }
+    }
+  }
+}
+
 /* Dropdown Menu Fix */
 @media (max-width: 560px) {
   #mobile_generic_menu_1_tabs .dropdown_menu_1_tabs a > i {

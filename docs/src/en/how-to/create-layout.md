@@ -26,6 +26,8 @@ Layouts define the overall structure of your front page. Located in `/Themes/def
 - `simple.blade.php` - Minimalist design
 - `modern.blade.php` - Contemporary styling
 - `featured_grid.blade.php` - Highlighted content grid
+- `journal.blade.php` - Featured articles followed by the rest of the list
+- `chronicle.blade.php` - Articles grouped by date
 
 ### Partials
 
@@ -47,45 +49,34 @@ Reusable template components stored in `/Themes/default/LightPortal/layouts/part
 
 In addition to existing front page layouts, you can always add your own.
 
-To do this, create a file `custom.blade.php` in the `/Themes/default/portal_layouts` directory:
+Create `custom.blade.php` in `/Themes/default/portal_layouts`. This example displays a two-column article grid on larger screens and reuses the built-in card, image, and pagination partials.
 
-```php:line-numbers {6,16}
+```blade
 @extends('partials.base')
 
 @section('content')
-	<!-- <div> @dump($context['user']) </div> -->
-
-	<div class="lp_frontpage_articles article_custom">
-		@include('partials.pagination')
+	<div class="lp_frontpage_articles article_view">
+		@include('partials.pagination', ['position' => 'top'])
 
 		@foreach ($context['lp_frontpage_articles'] as $article)
-			<div class="
-				col-xs-12 col-sm-6 col-md-4
-				col-lg-{{ $context['lp_frontpage_num_columns'] }}
-				col-xl-{{ $context['lp_frontpage_num_columns'] }}
-			">
-				<figure class="noticebox">
-					{!! parse_bbc('[code]' . print_r($article, true) . '[/code]') !!}
-				</figure>
+			<div class="col-xs-12 col-md-6">
+				<article class="roundframe{{ $article['css_class'] ?? '' }}">
+					@include('partials.image', ['article' => $article])
+					@include('partials.card', ['article' => $article])
+				</article>
 			</div>
 		@endforeach
 
 		@include('partials.pagination', ['position' => 'bottom'])
 	</div>
 @endsection
-
-<style>
-.article_custom {
-	// Your CSS
-}
-</style>
 ```
 
-After that you will see a new front page layout - `Custom` - on the portal settings:
+In the portal settings, open **The front page → Article cards** and choose **Custom** under **Template layout for article cards**.
 
 ![Select custom template](set_custom_template.png)
 
-You can create as many such layouts as you want. Use `debug.blade.php` and other layouts in `/Themes/default/LightPortal/layouts` directory as examples.
+Use the built-in layouts in `/Themes/default/LightPortal/layouts` as examples. For other template formats, enable a matching renderer such as **LatteLayouts** or **TwigLayouts**. These plugins register the file extension and the renderer through [layoutExtensions](../plugins/all-hooks.md#layoutextensions) and [frontLayouts](../plugins/all-hooks.md#frontlayouts).
 
 ## CSS customizing
 

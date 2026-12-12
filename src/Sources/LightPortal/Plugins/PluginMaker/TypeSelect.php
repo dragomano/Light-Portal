@@ -8,13 +8,16 @@
  * @license https://spdx.org/licenses/GPL-3.0-or-later.html GPL-3.0-or-later
  *
  * @category plugin
- * @version 10.02.26
+ * @version 03.12.26
  */
 
 namespace LightPortal\Plugins\PluginMaker;
 
-use Bugo\Compat\Utils;
+use LightPortal\Enums\PluginType;
 use LightPortal\UI\Partials\AbstractSelect;
+use LightPortal\Plugins\LangHandler;
+
+use function LightPortal\app;
 
 if (! defined('LP_NAME'))
 	die('No direct access...');
@@ -23,7 +26,7 @@ final class TypeSelect extends AbstractSelect
 {
 	public function getData(): array
 	{
-		$types = Utils::$context['lp_plugin_types'];
+		$types = PluginType::all();
 
 		$data = [];
 		foreach ($types as $key => $value) {
@@ -41,8 +44,7 @@ final class TypeSelect extends AbstractSelect
 		return [
 			'id'       => 'type',
 			'multiple' => true,
-			'hint'     => __('lp_plugin_maker')['type_select'],
-			'value'    => Utils::$context['lp_plugin']['type'],
+			'hint'     => app(LangHandler::class)->get('plugin_maker')['type_select'],
 		];
 	}
 }

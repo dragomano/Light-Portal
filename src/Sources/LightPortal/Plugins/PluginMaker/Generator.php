@@ -8,13 +8,12 @@
  * @license https://spdx.org/licenses/GPL-3.0-or-later.html GPL-3.0-or-later
  *
  * @category plugin
- * @version 05.10.26
+ * @version 03.12.26
  */
 
 namespace LightPortal\Plugins\PluginMaker;
 
 use Bugo\Compat\Config;
-use Bugo\Compat\Lang;
 use Bugo\Compat\User;
 use Bugo\Compat\Utils;
 use LightPortal\Enums\License;
@@ -43,6 +42,9 @@ use Nette\PhpGenerator\Method;
 use Nette\PhpGenerator\PhpFile;
 use Nette\PhpGenerator\PhpNamespace;
 use Nette\PhpGenerator\Printer;
+use LightPortal\Plugins\LangHandler;
+
+use function LightPortal\app;
 
 use const LP_NAME;
 
@@ -111,7 +113,6 @@ class Generator
 		$namespace = new PhpNamespace('LightPortal\Plugins\\' . $this->plugin['name']);
 		$namespace->addUse($this->getExtendedClass());
 		$namespace->addUse(Config::class);
-		$namespace->addUse(Lang::class);
 		$namespace->addUse(User::class);
 		$namespace->addUse(Utils::class);
 		$namespace->addUse(Event::class);
@@ -217,12 +218,6 @@ class Generator
 			->setReturnType('void');
 
 		match (true) {
-			$this->hasType(PluginType::PARSER) => $method->setBody(
-				"Utils::\$context['lp_content_types'][\$this->name] = '" . $this->plugin['name'] . "';"
-			),
-			$this->hasType(PluginType::COMMENT) => $method->setBody(
-				"Lang::setTxt(['lp_comment_block_set', \$this->name], '" . $this->plugin['name'] . "');"
-			),
 			! empty($this->plugin['smf_hooks']) => $method->setBody(
 				"// \$this->applyHook('hook_name');"
 			),
@@ -430,6 +425,12 @@ class Generator
 		if (! $this->hasType(PluginType::PARSER))
 			return;
 
+		$this->class
+			->addMethod(PortalHook::contentTypes->name)
+			->setReturnType('void')
+			->setBody('$e->args->types[$this->name] = ' . var_export($this->plugin['name'], true) . ';')
+			->addParameter('e')->setType(Event::class);
+
 		$method = $this->class
 			->addMethod(PortalHook::parseContent->name)
 			->setReturnType('void');
@@ -509,14 +510,22 @@ class Generator
 		if (! $this->hasType(PluginType::COMMENT))
 			return;
 
+		$this->class
+			->addMethod(PortalHook::commentProviders->name)
+			->setReturnType('void')
+			->setBody('$e->args->providers[$this->name] = ' . var_export($this->plugin['name'], true) . ';')
+			->addParameter('e')->setType(Event::class);
+
 		$method = $this->class
 			->addMethod(PortalHook::comments->name)
 			->setReturnType('void');
 
+		$method->addParameter('e')->setType(Event::class);
+
 		$method
 			->addBody("if (Setting::getCommentBlock() !== \$this->name)")
 			->addBody("\treturn;" . PHP_EOL)
-			->addBody("// TODO: Implement comments() method.");
+			->addBody('// Assign the rendered HTML to $e->args->html.');
 	}
 
 	private function addCreditsMethod(): void
@@ -534,10 +543,10 @@ class Generator
 
 		$method
 			->addBody('$e->args->links[$this->name] = CreditsFactory::make()')
-			->addBody("\t->title('" . __('lp_plugin_maker')['component_name'] . "')")
-			->addBody("\t->link('" . __('lp_plugin_maker')['component_link'] . "')")
-			->addBody("\t->author('" . __('lp_plugin_maker')['component_author'] . "')")
-			->addBody("\t->license(License::Mit, '" . __('lp_plugin_maker')['license_link'] . "')")
+			->addBody("\t->title('" . app(LangHandler::class)->get('plugin_maker')['component_name'] . "')")
+			->addBody("\t->link('" . app(LangHandler::class)->get('plugin_maker')['component_link'] . "')")
+			->addBody("\t->author('" . app(LangHandler::class)->get('plugin_maker')['component_author'] . "')")
+			->addBody("\t->license(License::Mit, '" . app(LangHandler::class)->get('plugin_maker')['license_link'] . "')")
 			->addBody("\t->toArray();");
 	}
 
@@ -617,7 +626,7 @@ class Generator
 
 				$method
 					->addBody("TextField::make('{$param['name']}', \$this->txt['{$param['name']}'])")
-					->addBody("\t->setValue(Utils::\$e->args->options['{$param['name']}']);" . PHP_EOL);
+					->addBody("\t->setValue(\$e->args->options['{$param['name']}']);" . PHP_EOL);
 			}
 
 			if ($param['type'] === 'url') {
@@ -626,7 +635,7 @@ class Generator
 				$method
 					->addBody("TextField::make('{$param['name']}', \$this->txt['{$param['name']}'])")
 					->addBody("\t->setType('url')")
-					->addBody("\t->setValue(Utils::\$e->args->options['{$param['name']}']);" . PHP_EOL);
+					->addBody("\t->setValue(\$e->args->options['{$param['name']}']);" . PHP_EOL);
 			}
 
 			if ($param['type'] === 'check') {
@@ -634,7 +643,7 @@ class Generator
 
 				$method
 					->addBody("CheckboxField::make('{$param['name']}', \$this->txt['{$param['name']}'])")
-					->addBody("\t->setValue(Utils::\$e->args->options['{$param['name']}']);" . PHP_EOL);
+					->addBody("\t->setValue(\$e->args->options['{$param['name']}']);" . PHP_EOL);
 			}
 
 			if ($param['type'] === 'color') {
@@ -642,7 +651,7 @@ class Generator
 
 				$method
 					->addBody("ColorField::make('{$param['name']}', \$this->txt['{$param['name']}'])")
-					->addBody("\t->setValue(Utils::\$e->args->options['{$param['name']}']);" . PHP_EOL);
+					->addBody("\t->setValue(\$e->args->options['{$param['name']}']);" . PHP_EOL);
 			}
 
 			if ($param['type'] === 'int') {
@@ -650,7 +659,7 @@ class Generator
 
 				$method
 					->addBody("NumberField::make('{$param['name']}', \$this->txt['{$param['name']}'])")
-					->addBody("\t->setValue(Utils::\$e->args->options['{$param['name']}']);" . PHP_EOL);
+					->addBody("\t->setValue(\$e->args->options['{$param['name']}']);" . PHP_EOL);
 			}
 
 			if ($param['type'] === 'float') {
@@ -659,7 +668,7 @@ class Generator
 				$method
 					->addBody("NumberField::make('{$param['name']}', \$this->txt['{$param['name']}'])")
 					->addBody("\t->setAttribute('step', 0.1)")
-					->addBody("\t->setValue(Utils::\$e->args->options['{$param['name']}']);" . PHP_EOL);
+					->addBody("\t->setValue(\$e->args->options['{$param['name']}']);" . PHP_EOL);
 			}
 
 			if ($param['type'] === 'select') {
@@ -668,7 +677,7 @@ class Generator
 				$method
 					->addBody("RadioField::make('{$param['name']}', \$this->txt['{$param['name']}'])")
 					->addBody("\t->setOptions(\$this->txt['{$param['name']}_set'])")
-					->addBody("\t->setValue(Utils::\$e->args->options['{$param['name']}']);" . PHP_EOL);
+					->addBody("\t->setValue(\$e->args->options['{$param['name']}']);" . PHP_EOL);
 			}
 
 			if ($param['type'] === 'multiselect') {
@@ -677,7 +686,7 @@ class Generator
 				$method
 					->addBody("SelectField::make('{$param['name']}', \$this->txt['{$param['name']}'])")
 					->addBody("\t->setOptions(\$this->txt['{$param['name']}_set'])")
-					->addBody("\t->setValue(Utils::\$e->args->options['{$param['name']}']);" . PHP_EOL);
+					->addBody("\t->setValue(\$e->args->options['{$param['name']}']);" . PHP_EOL);
 			}
 
 			if ($param['type'] === 'range') {
@@ -685,7 +694,7 @@ class Generator
 
 				$method
 					->addBody("RangeField::make('{$param['name']}', \$this->txt['{$param['name']}'])")
-					->addBody("\t->setValue(Utils::\$e->args->options['{$param['name']}']);" . PHP_EOL);
+					->addBody("\t->setValue(\$e->args->options['{$param['name']}']);" . PHP_EOL);
 			}
 
 			if (in_array($param['type'], ['title', 'desc', 'callback'])) {
@@ -706,8 +715,8 @@ class Generator
 			$licenseName = $license->value;
 			$licenseLink = $license->url();
 		} else {
-			$licenseName = __('lp_plugin_maker')['license_name'];
-			$licenseLink = __('lp_plugin_maker')['license_link'];
+			$licenseName = app(LangHandler::class)->get('plugin_maker')['license_name'];
+			$licenseLink = app(LangHandler::class)->get('plugin_maker')['license_link'];
 		}
 
 		$file->addComment("@package " . $this->plugin['name'] . " (" . LP_NAME .')');

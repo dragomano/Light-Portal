@@ -18,7 +18,7 @@
 					</tr>
 					<tr class="windowbg">
 						<td colspan="2">
-							<input type="url" x-model="site.image" name="image[]" placeholder="{{ $txt['lp_site_list']['image'] }}">
+							<input type="url" x-model="site.image" name="image[]" placeholder="{{ $pluginTxt['image'] }}">
 						</td>
 					</tr>
 					<tr class="windowbg">
@@ -41,7 +41,7 @@
 	<tr>
 		<td>
 			<button type="button" class="button" @click="add()" style="width: 100%">
-				<span class="main_icons plus"></span> {{ $txt['lp_site_list']['add'] }}
+				<span class="main_icons plus"></span> {{ $pluginTxt['add'] }}
 			</button>
 		</td>
 	</tr>

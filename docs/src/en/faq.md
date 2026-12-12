@@ -125,9 +125,8 @@ Check:
 
 ### Errors after update
 
-1. Clear the forum cache and browser cache
-2. Enable weekly table optimization in the **Miscellaneous** tab in portal settings
-3. Reinstall/update plugins if necessary
+1. Verify that Light Portal and its installed plugins were [updated together](./getting-started/updating.md).
+2. Clear the forum cache and browser cache.
 
 ### Where can I find error logs?
 

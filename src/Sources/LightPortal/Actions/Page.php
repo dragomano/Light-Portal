@@ -7,7 +7,7 @@
  * @copyright 2019-2026 Bugo
  * @license https://spdx.org/licenses/GPL-3.0-or-later.html GPL-3.0-or-later
  *
- * @version 3.0
+ * @version 3.1
  */
 
 namespace LightPortal\Actions;
@@ -18,6 +18,10 @@ use Bugo\Compat\Lang;
 use Bugo\Compat\Theme;
 use Bugo\Compat\User;
 use Bugo\Compat\Utils;
+use LightPortal\Articles\Queries\ChosenPageArticleQuery;
+use LightPortal\Articles\Queries\PageArticleQuery;
+use LightPortal\Articles\Services\CategoryPageArticleService;
+use LightPortal\Articles\Services\PageArticleService;
 use LightPortal\Enums\EntryType;
 use LightPortal\Enums\FrontPageMode;
 use LightPortal\Enums\PortalHook;
@@ -26,6 +30,7 @@ use LightPortal\Events\EventDispatcherInterface;
 use LightPortal\Repositories\PageRepositoryInterface;
 use LightPortal\UI\TemplateLoader;
 use LightPortal\Utils\Content;
+use LightPortal\Utils\FrontPageViewOrder;
 use LightPortal\Utils\Icon;
 use LightPortal\Utils\Setting;
 use LightPortal\Utils\Traits\HasBreadcrumbs;
@@ -69,7 +74,9 @@ final readonly class Page implements ActionInterface
 
 	private function initializePageData(): void
 	{
-		$this->prepareSorting('frontpage_sorting');
+		if (! $this->request()->has('from_category')) {
+			$this->prepareSorting('frontpage_sorting');
+		}
 
 		$slug = $this->request()->get(LP_PAGE_PARAM);
 
@@ -122,10 +129,12 @@ final readonly class Page implements ActionInterface
 		$this->prepareMetadata();
 		$this->prepareNavigationLinks();
 		$this->prepareRelatedPages();
-		$this->prepareComments();
+
+		$commentHtml = $this->prepareComments();
+
 		$this->updateNumViews();
 
-		TemplateLoader::fromFile('page_view');
+		TemplateLoader::fromFile('page_view', ['commentHtml' => $commentHtml]);
 	}
 
 	public function getDataBySlug(string $slug): array
@@ -334,28 +343,68 @@ final readonly class Page implements ActionInterface
 		if (empty($page = Utils::$context['lp_page']) || empty(Config::$modSettings['lp_show_prev_next_links']))
 			return;
 
-		$withinCategory = str_contains(
+		$withinCategory = $this->request()->has('from_category') || str_contains(
 			filter_input(INPUT_SERVER, 'HTTP_REFERER') ?? '',
 			'action=' . LP_ACTION . ';sa=' . PortalSubAction::CATEGORIES->value . ';id'
 		);
-		$withinCategory = $this->request()->has('from_category') ? true : $withinCategory;
 
-		[$prevTitle, $prevSlug, $nextTitle, $nextSlug] = $this->langCache('page_' . $page['slug'] . '_prev_next')
-			->setFallback(fn() => $this->repository->getPrevNextLinks($page, $withinCategory));
+		$categoryArticles = app(CategoryPageArticleService::class);
+		$entryType        = $page['entry_type'];
+		$suffix           = '';
 
-		$suffix = $withinCategory ? ';from_category' : '';
+		$sort = $this->resolveSorting(
+			$withinCategory
+				? $this->request()->get('sort')
+				: (Utils::$context['lp_current_sorting'] ?? null),
+			$categoryArticles->getSortingOptions()
+		);
 
-		if (! empty($prevSlug)) {
-			Utils::$context['lp_page']['prev'] = [
-				'link'  => LP_PAGE_URL . $prevSlug . $suffix,
-				'title' => $prevTitle,
+		$frontPageQuery = match (Setting::get('lp_frontpage_mode', 'string', '')) {
+			FrontPageMode::ALL_PAGES->value    => PageArticleQuery::class,
+			FrontPageMode::CHOSEN_PAGES->value => ChosenPageArticleQuery::class,
+			default                            => null,
+		};
+
+		if ($withinCategory) {
+			$suffix    = ';from_category;sort=' . rawurlencode($sort);
+			$neighbors = $categoryArticles->getAdjacentPages($page['id'], $page['category_id'], $sort, $entryType);
+		} elseif ($entryType === EntryType::DEFAULT->value && $frontPageQuery !== null) {
+			$query = app($frontPageQuery);
+			$query->init(app(PageArticleService::class)->getParams());
+
+			$viewOrder = $frontPageQuery === PageArticleQuery::class
+				? (new FrontPageViewOrder())->get($this->request()->get(FrontPageViewOrder::PARAMETER))
+				: null;
+
+			if ($viewOrder === null) {
+				$query->setSorting($sort);
+
+				$neighbors = $query->getAdjacentPages($page['id']);
+			} else {
+				$suffix    = FrontPageViewOrder::urlSuffix($viewOrder['token']);
+				$neighbors = $query->getAdjacentPagesInOrder($page['id'], $viewOrder['ids']);
+			}
+		} else {
+			Utils::$context['lp_current_sorting'] = $sort;
+
+			[$prevTitle, $prevSlug, $nextTitle, $nextSlug] = $this
+				->langCache('page_' . $page['slug'] . '_front_prev_next_' . rawurlencode($entryType) . '_' . $sort)
+				->setFallback(fn() => $this->repository->getPrevNextLinks($page));
+
+			$neighbors = [
+				'prev' => ['title' => $prevTitle, 'slug' => $prevSlug],
+				'next' => ['title' => $nextTitle, 'slug' => $nextSlug],
 			];
 		}
 
-		if (! empty($nextSlug)) {
-			Utils::$context['lp_page']['next'] = [
-				'link'  => LP_PAGE_URL . $nextSlug . $suffix,
-				'title' => $nextTitle,
+		foreach ($neighbors as $side => $neighbor) {
+			if (empty($neighbor['slug'])) {
+				continue;
+			}
+
+			Utils::$context['lp_page'][$side] = [
+				'link'  => LP_PAGE_URL . $neighbor['slug'] . $suffix,
+				'title' => $neighbor['title'],
 			];
 		}
 	}
@@ -372,24 +421,31 @@ final readonly class Page implements ActionInterface
 			->setFallback(fn() => $this->repository->getRelatedPages($page));
 	}
 
-	private function prepareComments(): void
+	private function prepareComments(): ?string
 	{
-		if (Setting::getCommentBlock() === '' || Setting::getCommentBlock() === 'none')
-			return;
+		if (Setting::getCommentBlock() === '' || Setting::getCommentBlock() === 'none') {
+			return null;
+		}
 
-		if (empty(Utils::$context['lp_page']['options']['allow_comments']))
-			return;
+		if (empty(Utils::$context['lp_page']['options']['allow_comments'])) {
+			return null;
+		}
 
 		Lang::load('Editor');
 
-		$this->dispatcher->dispatch(PortalHook::comments);
+		$html = null;
 
-		if (isset(Utils::$context['lp_' . Setting::getCommentBlock() . '_comment_block']))
-			return;
+		$this->dispatcher->dispatch(PortalHook::comments, ['html' => &$html]);
+
+		if ($html !== null) {
+			return $html;
+		}
 
 		$this->handleApi();
 
 		app(Comment::class)->show();
+
+		return null;
 	}
 
 	private function handleApi(): void

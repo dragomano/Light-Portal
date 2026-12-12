@@ -8,7 +8,7 @@
  * @license https://spdx.org/licenses/GPL-3.0-or-later.html GPL-3.0-or-later
  *
  * @category plugin
- * @version 01.04.26
+ * @version 03.12.26
  */
 
 namespace LightPortal\Plugins\AdsBlock;
@@ -16,7 +16,6 @@ namespace LightPortal\Plugins\AdsBlock;
 use Bugo\Bricks\Forms\FormBuilder;
 use Bugo\Bricks\Forms\FormPresenter;
 use Bugo\Compat\Config;
-use Bugo\Compat\Lang;
 use Bugo\Compat\Theme;
 use Bugo\Compat\Utils;
 use LightPortal\Enums\ForumHook;
@@ -43,9 +42,21 @@ class AdsBlock extends Block
 {
 	use HasMagicThings;
 
+	private array $blocks = [];
+
+	public function setAdBlocks(array $blocks): void
+	{
+		$this->blocks = $blocks;
+	}
+
+	public function getAdBlocks(): array
+	{
+		return $this->blocks;
+	}
+
 	public function init(): void
 	{
-		Utils::$context['lp_block_placements']['ads'] = __('lp_ads_block')['ads_type'];
+		Utils::$context['lp_block_placements']['ads'] = $this->txt['ads_type'];
 
 		$this->applyHook(ForumHook::menuButtons, MenuButtons::class);
 		$this->applyHook(ForumHook::prepareDisplayContext, PrepareDisplayContext::class);
@@ -174,7 +185,7 @@ class AdsBlock extends Block
 		if ($e->args->data['placement'] !== 'ads')
 			return;
 
-		Lang::setTxt('lp_post_error_no_ads_placement', $this->txt['no_ads_placement']);
+		$e->args->errorMessages['no_ads_placement'] = $this->txt['no_ads_placement'];
 
 		if (empty($e->args->data['options']['ads_placement'])) {
 			$e->args->errors[] = 'no_ads_placement';

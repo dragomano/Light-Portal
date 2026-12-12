@@ -7,7 +7,7 @@
  * @copyright 2019-2026 Bugo
  * @license https://spdx.org/licenses/GPL-3.0-or-later.html GPL-3.0-or-later
  *
- * @version 3.0
+ * @version 3.1
  */
 
 namespace LightPortal\Events;
@@ -57,6 +57,7 @@ class EventManager
 
 		if ($hook === PortalHook::prepareEditor) {
 			$this->dispatchToSingleEditor($hook, $args);
+
 			return;
 		}
 
@@ -99,7 +100,7 @@ class EventManager
 
 		foreach ($this->getAll($hook->name) as $listener) {
 			if (method_exists($listener, 'servesContent')) {
-				if ($listener->servesContent(isset($args->object) ? $args->object : [])) {
+				if ($listener->servesContent($args->object ?? [])) {
 					$candidates[] = $listener;
 				}
 			} else {
@@ -108,9 +109,13 @@ class EventManager
 		}
 
 		if ($candidates !== []) {
-			usort($candidates, static fn($a, $b) => count($a->getSupportedContentTypes()) <=> count($b->getSupportedContentTypes()));
+			usort(
+				$candidates,
+				static fn($a, $b) => count($a->getSupportedContentTypes()) <=> count($b->getSupportedContentTypes()),
+			);
 
 			$candidates[0]->prepareEditor(new Event($args));
+
 			return;
 		}
 

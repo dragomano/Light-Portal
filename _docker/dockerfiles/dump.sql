@@ -20,10 +20,10 @@ CREATE TABLE `smf_admin_info_files` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
 
 INSERT INTO `smf_admin_info_files` (`id_file`, `filename`, `path`, `parameters`, `data`, `filetype`) VALUES
-(1,	'current-version.js',	'/smf/',	'version=%3$s',	'window.smfVersion = \"SMF 2.1.7\";',	'text/javascript'),
+(1,	'current-version.js',	'/smf/',	'version=%3$s',	'window.smfVersion = \"SMF 2.1.8\";',	'text/javascript'),
 (2,	'detailed-version.js',	'/smf/',	'language=%1$s&version=%3$s',	'',	'text/javascript'),
 (3,	'latest-news.js',	'/smf/',	'language=%1$s&format=%2$s',	'',	'text/javascript'),
-(4,	'latest-versions.txt',	'/smf/',	'version=%3$s',	'[\"SMF 2.0 RC2\", \"SMF 2.0 RC3\", \"SMF 2.0 RC4\", \"SMF 2.0 RC5\", \"SMF 2.0\", \"SMF 2.0.1\", \"SMF 2.0.2\", \"SMF 2.0.3\", \"SMF 2.0.4\", \"SMF 2.0.5\", \"SMF 2.0.6\", \"SMF 2.0.7\", \"SMF 2.0.8\", \"SMF 2.0.9\", \"SMF 2.0.10\", \"SMF 2.0.11\", \"SMF 2.0.12\", \"SMF 2.0.13\", \"SMF 2.0.14\", \"SMF 2.0.15\", \"SMF 2.0.16\", \"SMF 2.0.17\", \"SMF 2.0.18\", \"SMF 2.0.19\", \"SMF 2.1 Beta 1\", \"SMF 2.1 Beta 2\", \"SMF 2.1 Beta 3\", \"SMF 2.1 RC1\", \"SMF 2.1 RC2\", \"SMF 2.1 RC3\", \"SMF 2.1 RC4\", \"SMF 2.1.0\", \"SMF 2.1.1\", \"SMF 2.1.2\", \"SMF 2.1.3\", \"SMF 2.1.4\", \"SMF 2.1.5\", \"SMF 2.1.6\"]',	'text/plain');
+(4,	'latest-versions.txt',	'/smf/',	'version=%3$s',	'[\"SMF 2.0 RC2\", \"SMF 2.0 RC3\", \"SMF 2.0 RC4\", \"SMF 2.0 RC5\", \"SMF 2.0\", \"SMF 2.0.1\", \"SMF 2.0.2\", \"SMF 2.0.3\", \"SMF 2.0.4\", \"SMF 2.0.5\", \"SMF 2.0.6\", \"SMF 2.0.7\", \"SMF 2.0.8\", \"SMF 2.0.9\", \"SMF 2.0.10\", \"SMF 2.0.11\", \"SMF 2.0.12\", \"SMF 2.0.13\", \"SMF 2.0.14\", \"SMF 2.0.15\", \"SMF 2.0.16\", \"SMF 2.0.17\", \"SMF 2.0.18\", \"SMF 2.0.19\", \"SMF 2.1 Beta 1\", \"SMF 2.1 Beta 2\", \"SMF 2.1 Beta 3\", \"SMF 2.1 RC1\", \"SMF 2.1 RC2\", \"SMF 2.1 RC3\", \"SMF 2.1 RC4\", \"SMF 2.1.0\", \"SMF 2.1.1\", \"SMF 2.1.2\", \"SMF 2.1.3\", \"SMF 2.1.4\", \"SMF 2.1.5\", \"SMF 2.1.6\", \"SMF 2.1.7\"]',	'text/plain');
 
 DROP TABLE IF EXISTS `smf_approval_queue`;
 CREATE TABLE `smf_approval_queue` (
@@ -774,8 +774,8 @@ CREATE TABLE `smf_log_actions` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
 
 INSERT INTO `smf_log_actions` (`id_action`, `id_log`, `log_time`, `id_member`, `ip`, `action`, `id_board`, `id_topic`, `id_msg`, `extra`) VALUES
-(1,	3,	1756827329,	1,	UNHEX('7F000001'),	'install',	0,	0,	0,	'{\"version\":\"SMF 2.1.7\"}'),
-(2,	3,	1756827506,	1,	UNHEX('7F000001'),	'install_package',	0,	0,	0,	'{\"package\":\"Light Portal\",\"version\":\"3.0.2\"}');
+(1,	3,	1756827329,	1,	UNHEX('7F000001'),	'install',	0,	0,	0,	'{\"version\":\"SMF 2.1.8\"}'),
+(2,	3,	1756827506,	1,	UNHEX('7F000001'),	'install_package',	0,	0,	0,	'{\"package\":\"Light Portal\",\"version\":\"3.1\"}');
 
 DROP TABLE IF EXISTS `smf_log_activity`;
 CREATE TABLE `smf_log_activity` (
@@ -959,7 +959,7 @@ CREATE TABLE `smf_log_packages` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
 
 INSERT INTO `smf_log_packages` (`id_install`, `filename`, `package_id`, `name`, `version`, `id_member_installed`, `member_installed`, `time_installed`, `id_member_removed`, `member_removed`, `time_removed`, `install_state`, `failed_steps`, `themes_installed`, `db_changes`, `credits`, `sha256_hash`) VALUES
-(1,	'light_portal.tgz',	'Bugo:LightPortal',	'Light Portal',	'3.0.2',	1,	'Test',	1764899268,	0,	'0',	0,	1,	'[]',	'1',	'',	'',	'aae2b9d7d3c2e088b01a23283fa3489d0d47a3b001363c5f90a45de14a2334d7');
+(1,	'light_portal.tgz',	'Bugo:LightPortal',	'Light Portal',	'3.1',	1,	'Test',	1764899268,	0,	'0',	0,	1,	'[]',	'1',	'',	'',	'aae2b9d7d3c2e088b01a23283fa3489d0d47a3b001363c5f90a45de14a2334d7');
 
 DROP TABLE IF EXISTS `smf_log_polls`;
 CREATE TABLE `smf_log_polls` (
@@ -1944,7 +1944,7 @@ INSERT INTO `smf_settings` (`variable`, `value`) VALUES
 ('show_profile_buttons',	'1'),
 ('show_user_images',	'1'),
 ('signature_settings',	'1,300,0,0,0,0,0,0:'),
-('smfVersion',	'2.1.7'),
+('smfVersion',	'2.1.8'),
 ('smileys_dir',	'/var/www/html/Smileys'),
 ('smileys_url',	'https://localhost/Smileys'),
 ('smiley_sets_default',	'fugue'),

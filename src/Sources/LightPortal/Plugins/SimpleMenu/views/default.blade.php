@@ -17,7 +17,7 @@
 									x-model="item.name"
 									name="item_name[]"
 									maxlength="255"
-									placeholder="{{ $txt['lp_simple_menu']['name_placeholder'] }}"
+									placeholder="{{ $pluginTxt['name_placeholder'] }}"
 									required
 								>
 							</td>
@@ -28,7 +28,7 @@
 									type="text"
 									x-model="item.link"
 									name="item_link[]"
-									placeholder="{{ $txt['lp_simple_menu']['link_placeholder'] }}"
+									placeholder="{{ $pluginTxt['link_placeholder'] }}"
 									required
 								>
 							</td>
@@ -41,7 +41,7 @@
 		</tbody>
 	</table>
 	<button type="button" class="button floatnone" @click="addItem()">
-		<span class="main_icons plus"></span> {{ $txt['lp_simple_menu']['item_add'] }}
+		<span class="main_icons plus"></span> {{ $pluginTxt['item_add'] }}
 	</button>
 </div>
 

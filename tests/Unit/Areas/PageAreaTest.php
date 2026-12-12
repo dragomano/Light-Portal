@@ -11,11 +11,13 @@ use LightPortal\Areas\AbstractArea;
 use LightPortal\Areas\AreaInterface;
 use LightPortal\Areas\PageArea;
 use LightPortal\Enums\EntryType;
+use LightPortal\Enums\PortalHook;
 use LightPortal\Enums\Tab;
 use LightPortal\Events\EventDispatcherInterface;
 use LightPortal\Lists\CategoryList;
 use LightPortal\Lists\IconList;
 use LightPortal\Models\PageFactory;
+use LightPortal\Plugins\Plugin;
 use LightPortal\Repositories\PageRepositoryInterface;
 use LightPortal\UI\Tables\PortalTableBuilderInterface;
 use LightPortal\Utils\CacheInterface;
@@ -117,8 +119,6 @@ it('buildTable returns PortalTableBuilder instance', function () {
         'user'             => ['is_admin' => false],
         'session_var'      => 'session_var',
         'session_id'       => 'session_id',
-        'lp_content_types' => ['bbc' => 'BBC'],
-        'lp_loaded_addons' => [],
         'lp_quantities'    => ['active_tags' => 0],
         'canonical_url'    => 'https://example.com',
         'lp_page_types'    => EntryType::all(),
@@ -190,8 +190,6 @@ it('keeps the search in the view tabs', function () {
 
 it('setupAdditionalAddContext prepares page list and sets context', function () {
     Utils::$context += [
-        'lp_content_types' => ['bbc' => 'BBC'],
-        'lp_loaded_addons' => [],
     ];
 
     $requestMock = mock();
@@ -464,30 +462,28 @@ it('getDefaultOptions returns correct default options', function () {
         ->and($result)->toHaveKey('allow_comments');
 });
 
-it('preparePageList prepares all pages list', function () {
-    Utils::$context += [
-        'lp_content_types' => [
-            'bbc'  => 'BBC',
-            'html' => 'HTML',
-        ],
-        'lp_loaded_addons' => [],
-    ];
-
-    Lang::$txt += [
-        'lp_bbc'  => ['title' => 'BBC Page'],
-        'lp_html' => ['title' => 'HTML Page'],
-    ];
+it('preparePageList includes built-in types and types registered by plugins', function () {
+    $dispatcher = mock(EventDispatcherInterface::class);
+    $dispatcher->shouldReceive('dispatch')
+        ->once()
+        ->with(PortalHook::contentTypes, Mockery::type('array'))
+        ->andReturnUsing(function (PortalHook $hook, array $params): void {
+            $hook->createArgs($params)->types['custom'] = 'Custom Page';
+        });
+    AppMockRegistry::set(EventDispatcherInterface::class, $dispatcher);
 
     $this->accessor->callMethod('preparePageList');
 
     expect(Utils::$context)->toHaveKey('lp_all_pages')
-        ->and(Utils::$context['lp_all_pages'])->toHaveKey('bbc')
-        ->and(Utils::$context['lp_all_pages'])->toHaveKey('html')
-        ->and(count(Utils::$context['lp_all_pages']))->toBe(2);
+        ->and(Utils::$context['lp_all_pages'])->toHaveKeys(['bbc', 'html', 'custom'])
+        ->and(Utils::$context['lp_all_pages']['custom']['title'])->toBe('Custom Page')
+        ->and(Utils::$context['lp_all_pages'])->toHaveCount(3);
 });
 
 it('getPageIcon returns icon for existing content type', function () {
-    Utils::$context['lp_loaded_addons'] = ['custom' => ['icon' => 'fas fa-star']];
+    $plugin = mock(Plugin::class);
+    $plugin->icon = 'fas fa-star';
+    AppMockRegistry::set('plugin.custom', $plugin);
 
     $result = $this->accessor->callMethod('getPageIcon', ['custom']);
 
@@ -642,8 +638,6 @@ describe('Datastar actions', function () {
         Utils::$context['search_params']    = '';
         Utils::$context['search']           = ['string' => ''];
         Utils::$context['user']['is_admin'] = true;
-        Utils::$context['lp_content_types'] = ['bbc' => 'BBC'];
-        Utils::$context['lp_loaded_addons'] = [];
         Utils::$context['lp_quantities']    = ['active_tags' => 0];
         Utils::$context['lp_page_types']    = EntryType::all();
 

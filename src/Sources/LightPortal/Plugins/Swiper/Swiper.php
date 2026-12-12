@@ -8,7 +8,7 @@
  * @license https://spdx.org/licenses/GPL-3.0-or-later.html GPL-3.0-or-later
  *
  * @category plugin
- * @version 05.10.26
+ * @version 03.12.26
  */
 
 namespace LightPortal\Plugins\Swiper;
@@ -93,7 +93,7 @@ class Swiper extends Block
 
 		CustomField::make('images', $this->txt['images'])
 			->setTab(Tab::CONTENT)
-			->setValue($this->view(params: ['options' => $options]));
+			->setValue($this->view(params: ['options' => $options, 'pluginTxt' => $this->txt]));
 
 		RadioField::make('direction', $this->txt['direction'])
 			->setOptions(array_combine(['vertical', 'horizontal'], __('lp_panel_direction_set')))

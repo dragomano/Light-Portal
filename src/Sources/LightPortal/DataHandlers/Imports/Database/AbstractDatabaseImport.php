@@ -6,7 +6,7 @@
  * @author Bugo <bugo@dragomano.ru>
  * @copyright 2019-2026 Bugo
  * @license https://spdx.org/licenses/GPL-3.0-or-later.html GPL-3.0-or-later
- * @version 3.0
+ * @version 3.1
  */
 
 namespace LightPortal\DataHandlers\Imports\Database;
@@ -16,10 +16,13 @@ use Bugo\Compat\Sapi;
 use Bugo\Compat\Utils;
 use LightPortal\DataHandlers\DataHandler;
 use LightPortal\Enums\Permission;
+use LightPortal\Plugins\LangHandler;
 use LightPortal\UI\Tables\ImportButtonsRow;
 use LightPortal\UI\Tables\PortalTableBuilder;
 use LightPortal\Utils\Traits\HasRequest;
 use LightPortal\Utils\Traits\HasTablePresenter;
+
+use function LightPortal\app;
 
 use const LP_NAME;
 
@@ -33,7 +36,7 @@ abstract class AbstractDatabaseImport extends DataHandler implements DatabaseImp
 
 	protected string $type = 'custom';
 
-	protected string $langKey;
+	protected string $pluginName;
 
 	protected string $formAction;
 
@@ -47,15 +50,17 @@ abstract class AbstractDatabaseImport extends DataHandler implements DatabaseImp
 
 	public function main(): void
 	{
-		Utils::$context['page_title']      = __('lp_portal') . ' - ' . __($this->langKey)['label_name'];
+		$texts = app(LangHandler::class)->get($this->pluginName);
+
 		Utils::$context['page_area_title'] = __('lp_' . $this->entity . '_import');
+		Utils::$context['page_title']      = __('lp_portal') . ' - ' . ($texts['label_name'] ?? Utils::$context['page_area_title']);
 
 		Utils::$context['form_action'] = Config::$scripturl
 			. '?action=admin;area=lp_' . $this->entity . ';sa=' . $this->formAction;
 
 		Utils::$context[Utils::$context['admin_menu_name']]['tab_data'] = [
 			'title'       => LP_NAME,
-			'description' => __($this->langKey)[$this->type . '_import_desc'],
+			'description' => $texts[$this->type . '_import_desc'] ?? '',
 		];
 
 		$this->run();

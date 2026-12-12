@@ -8,7 +8,7 @@
  * @license https://spdx.org/licenses/GPL-3.0-or-later.html GPL-3.0-or-later
  *
  * @category plugin
- * @version 05.10.26
+ * @version 03.12.26
  */
 
 namespace LightPortal\Plugins\Chart;
@@ -90,7 +90,7 @@ class Chart extends Block
 
 	public function prepareBlockFields(Event $e): void
 	{
-		Utils::$context['lp_chart_types'] = array_combine($this->chartTypes, $this->txt['type_set']);
+		$charts = array_combine($this->chartTypes, $this->txt['type_set']);
 
 		$options = $e->args->options;
 
@@ -101,7 +101,11 @@ class Chart extends Block
 
 		CustomField::make($this->name, $this->txt['datasets'])
 			->setTab(Tab::CONTENT)
-			->setValue($this->view(params: ['options' => $options]));
+			->setValue($this->view(params: [
+				'options'   => $options,
+				'charts'    => $charts,
+				'pluginTxt' => $this->txt,
+			]));
 
 		TextField::make('labels', $this->txt['labels'])
 			->setTab(Tab::CONTENT)

@@ -7,28 +7,35 @@
  * @copyright 2019-2026 Bugo
  * @license https://spdx.org/licenses/GPL-3.0-or-later.html GPL-3.0-or-later
  *
- * @version 3.0
+ * @version 3.1
  */
 
 namespace LightPortal\Plugins;
 
-use Bugo\Compat\Utils;
 use LightPortal\Repositories\PluginRepositoryInterface;
-
-use function LightPortal\app;
 
 if (! defined('LP_NAME'))
 	die('No direct access...');
 
 class ConfigHandler
 {
-	private static array $settings;
+	private ?array $settings = null;
 
-	public function handle(string $snakeName): void
+	public function __construct(private readonly PluginRepositoryInterface $repository) {}
+
+	public function get(string $name): array
 	{
-		self::$settings ??= app(PluginRepositoryInterface::class)->getSettings();
+		$this->settings ??= $this->repository->getSettings();
 
-		// @TODO These variables are still needed in some templates
-		Utils::$context['lp_' . $snakeName . '_plugin'] = self::$settings[$snakeName] ?? [];
+		return $this->settings[$name] ?? [];
+	}
+
+	public function save(string $name, array $values): void
+	{
+		$settings = $this->get($name);
+
+		$this->repository->changeSettings($name, $values);
+
+		$this->settings[$name] = array_replace($settings, $values);
 	}
 }

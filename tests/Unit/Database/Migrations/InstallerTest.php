@@ -45,11 +45,8 @@ describe('Installer', function () {
 
         $this->portalSqlMock->shouldReceive('select')->andReturn($selectMock);
 
-        $insertMock = mock(ExtendedInsert::class)->shouldAllowMockingProtectedMethods();
-        $insertMock->shouldReceive('columns')->andReturnSelf();
-        $insertMock->shouldReceive('values')->andReturnSelf();
-
-        $this->portalSqlMock->shouldReceive('insert')->andReturn($insertMock);
+        $this->portalSqlMock->shouldReceive('insert')
+            ->andReturnUsing(static fn($table) => new ExtendedInsert($table, 'smf_'));
 
         $deleteMock = mock(ExtendedDelete::class)->shouldAllowMockingProtectedMethods();
         $reflection = new ReflectionAccessor($deleteMock);

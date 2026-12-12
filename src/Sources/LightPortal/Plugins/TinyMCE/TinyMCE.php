@@ -8,7 +8,7 @@
  * @license https://opensource.org/licenses/MIT MIT
  *
  * @category plugin
- * @version 05.10.26
+ * @version 11.12.26
  */
 
 namespace LightPortal\Plugins\TinyMCE;
@@ -63,7 +63,8 @@ class TinyMCE extends Editor
 		));
 
 		Theme::addInlineJavaScript('
-		const useDarkMode = ' . ($this->isDarkTheme($this->context['dark_themes']) ? 'true' : 'false') . ';
+		const useDarkMode = ' . ($this->isDarkTheme($this->context['dark_themes'] ?? null) ? 'true' : 'false') . ';
+		const imageUpload = ' . $this->getImageUploadConfig() . ';
 		tinymce.init({
 			selector: "#content",
 			language: "' . __('lang_dictionary') . '",
@@ -82,6 +83,64 @@ class TinyMCE extends Editor
 			menubar: "favs file edit view insert format tools table help",
 			skin: useDarkMode ? "oxide-dark" : "oxide",
 			content_css: useDarkMode ? "dark" : "default",
+			...(imageUpload ? {
+				paste_data_images: true,
+				automatic_uploads: true,
+				images_upload_url: imageUpload.url,
+				images_upload_handler: async (blobInfo) => {
+					const data = new FormData();
+					data.append("image", blobInfo.blob(), blobInfo.filename());
+					data.append("page", imageUpload.page);
+					data.append("token", imageUpload.token);
+					data.append(imageUpload.sessionVar, imageUpload.sessionId);
+
+					let response, result;
+					try {
+						response = await fetch(imageUpload.url, { method: "POST", body: data });
+						result = await response.json();
+					} catch {
+						throw { message: imageUpload.error, remove: true };
+					}
+					if (!response.ok || !result?.url) {
+						throw { message: result?.error || imageUpload.error, remove: true };
+					}
+					return result.url;
+				},
+				setup: (editor) => {
+					const form = editor.getElement().form;
+					let uploadBeforeSubmit = false;
+					let resubmitting = false;
+					form.addEventListener("submit", async (event) => {
+						const submitter = event.submitter;
+						if (resubmitting || submitter?.name === "remove") {
+							return;
+						}
+						event.preventDefault();
+						event.stopImmediatePropagation();
+						if (uploadBeforeSubmit) {
+							return;
+						}
+
+						uploadBeforeSubmit = true;
+						try {
+							const results = await editor.uploadImages();
+							if (results.some((result) => !result.status)) {
+								return;
+							}
+							editor.save();
+							// Wait for the original submit event to finish before submitting again.
+							await new Promise((resolve) => setTimeout(resolve, 0));
+							resubmitting = true;
+							form.requestSubmit(submitter ?? undefined);
+						} catch {
+							editor.notificationManager.open({ text: imageUpload.error, type: "error" });
+						} finally {
+							resubmitting = false;
+							uploadBeforeSubmit = false;
+						}
+					}, true);
+				}
+			} : {})
 		});', true);
 	}
 

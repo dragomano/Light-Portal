@@ -9,23 +9,18 @@ Plugins are the extensions that expand the capabilities of the Light Portal. To 
 
 ## PluginType enum
 
-For better type safety and IDE support, you can use the `PluginType` enum instead of string values for the `type` parameter:
+Use `PluginType` cases in `PluginAttribute`. Pass one case or an array of cases to `type`. A plugin with no declared or inherited type defaults to `PluginType::OTHER`.
 
 ```php
 use LightPortal\Enums\PluginType;
+use LightPortal\Plugins\Plugin;
 use LightPortal\Plugins\PluginAttribute;
 
-// Instead of: #[PluginAttribute(type: 'editor')]
-#[PluginAttribute(type: PluginType::EDITOR)]
-
-// Instead of: #[PluginAttribute(type: 'block')]
-#[PluginAttribute(type: PluginType::BLOCK)]
-
-// Instead of: #[PluginAttribute(type: 'other')]
-#[PluginAttribute(type: PluginType::OTHER)]
-
-// Or simply omit the type parameter since OTHER is default:
-#[PluginAttribute]
+#[PluginAttribute(type: PluginType::PARSER)]
+class MyFormat extends Plugin
+{
+    // Implement the contentTypes and parseContent hooks here.
+}
 ```
 
 Available PluginType values:
@@ -47,9 +42,26 @@ Available PluginType values:
 
 For plugins extending `Block`, `Editor`, `GameBlock`, or `SSIBlock` classes, the type is automatically inherited and doesn't need to be specified explicitly.
 
+## Building the game blocks
+
+Light Portal installs the published `@dragomano/memory-game` and `@dragomano/chess-board` packages at the versions recorded in `pnpm-lock.yaml`. The game frontends are maintained in the [Memory](https://github.com/dragomano/memory-game) and [ChessBoard](https://github.com/dragomano/chess-board) repositories.
+
+Run these commands from the Light Portal repository root to install the dependencies and build the forum assets.
+
+```sh
+pnpm install --frozen-lockfile
+pnpm run build:apps
+```
+
+The build combines the portal adapters with the published games and writes the output to `src/Sources/LightPortal/Plugins/Memory` and `src/Sources/LightPortal/Plugins/ChessBoard`. The ChessBoard output includes its stylesheet, SVG sprites, and the Stockfish worker and WASM file.
+
+For a manual forum update, copy the generated assets and the corresponding PHP changes into the matching paths under the forum's `Sources/LightPortal` directory. The plugins register their bundled assets with [`addBundled()`](./all-hooks.md#prepareassets), which refreshes the copies in the default theme when the enabled plugins load.
+
+Edit the in-game text in the `locales/` JSON files in each game repository. Edit plugin names, descriptions, and block settings labels in the PHP plugins' `langs/` files. Light Portal passes the current language and block settings to the frontends when they mount.
+
 :::info Note
 
-You can use the **PluginMaker** as a helper to create your own plugins. Download and enable it on the page _Admin -> Portal settings -> Plugins_.
+Install and enable **PluginMaker**, then open **Portal → Plugins → Add plugin** to generate a plugin skeleton.
 
 ![Create a new plugin with PluginMaker](create_plugin.png)
 
@@ -117,6 +129,18 @@ class HelloWorld extends Plugin
 
 ```
 
+## Plugin settings and translations
+
+Read saved plugin settings from `$this->context`. Register configurable fields in the [addSettings hook](./all-hooks.md#addsettings) and use `$this->addDefaultValues()` to save defaults for missing settings.
+
+Each language file in `langs/` returns a translation array. The portal loads `langs/english.php` as a fallback, then overlays the translations for the current user's language. Read the resulting catalog through `$this->txt` inside the plugin.
+
+Override `getDisplayTexts()` to format labels or notes for display. Start with `parent::getDisplayTexts()` and return the updated array. A separate handler can read settings with `app(ConfigHandler::class)->get($pluginName)` and read the loaded translation catalog with `app(LangHandler::class)->get($pluginName)`. Both services are in `LightPortal\Plugins`, and `$pluginName` is the plugin's snake-case name.
+
+To use plugin settings or translations in a template, pass the values as view parameters. The Blade example below passes the translations as `$pluginTxt`.
+
+For a parser or a comment plugin, register it through the [contentTypes](./all-hooks.md#contenttypes) or [commentProviders](./all-hooks.md#commentproviders) hook.
+
 ## SSI
 
 If the plugin needs to retrieve any data using SSI functions, use the built-in `getFromSsi(string $function, ...$params)` method. As parameter `$function` you must pass the name of one of the functions contained in file **SSI.php**, without prefix `ssi_`. For example:
@@ -173,7 +197,7 @@ class Calculator extends Block
 
     public function prepareContent(Event $e): void
     {
-        echo $this->view(params: ['id' => $e->args->id]);
+        echo $this->view(params: ['id' => $e->args->id, 'pluginTxt' => $this->txt]);
     }
 }
 ```
@@ -181,11 +205,12 @@ class Calculator extends Block
 **Instructions:**
 
 1. Create the `views` subdirectory inside your plugin directory if it doesn't exist.
-2. Create the file `default.blade.php` with the following content:
+2. Define the `title` translation in `langs/english.php`.
+3. Create the file `views/default.blade.php` with the following content:
 
 ```blade
 <div class="some-class-{{ $id }}">
-    {{-- Your blade markup --}}
+    {{ $pluginTxt['title'] }}
 </div>
 
 <style>
@@ -235,7 +260,10 @@ class CarbonDate extends Plugin
       "nesbot/carbon": "^3.0"
     },
     "config": {
-      "optimize-autoloader": true
+      "optimize-autoloader": true,
+      "platform": {
+        "php": "8.2"
+      }
     }
 }
 ```

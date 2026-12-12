@@ -7,7 +7,7 @@
  * @copyright 2019-2026 Bugo
  * @license https://spdx.org/licenses/GPL-3.0-or-later.html GPL-3.0-or-later
  *
- * @version 3.0
+ * @version 3.1
  */
 
 namespace LightPortal\Areas;
@@ -24,6 +24,7 @@ use Bugo\Compat\Utils;
 use LightPortal\Areas\Traits\HasPageBrowseTypes;
 use LightPortal\Areas\Traits\HasPageFilters;
 use LightPortal\Enums\ContentType;
+use LightPortal\Plugins\PluginHandler;
 use LightPortal\Enums\EntryType;
 use LightPortal\Enums\FrontPageMode;
 use LightPortal\Enums\PortalHook;
@@ -284,6 +285,8 @@ final class PageArea extends AbstractArea
 		$params = empty(Utils::$context['search_params']) ? '' : ';params=' . Utils::$context['search_params'];
 		$action = Utils::$context['form_action'] . $this->type . $params;
 
+		$contentTypes = ContentType::available();
+
 		$builder = $this->createTableBuilder(__('lp_pages_extra'))
 			->withParams(
 				action: $action,
@@ -299,7 +302,7 @@ final class PageArea extends AbstractArea
 				TitleColumn::make()->setData(
 					fn($entry) => Str::html('i', [
 						'class' => $this->getPageIcon($entry['type']),
-						'title' => Utils::$context['lp_content_types'][$entry['type']]
+						'title' => $contentTypes[$entry['type']]
 							?? strtoupper((string) $entry['type']),
 					]) . ' ' . Str::html('a', [
 						'class' => 'bbc_link' . ($entry['is_front'] ? ' _highlight' : ''),
@@ -660,23 +663,27 @@ final class PageArea extends AbstractArea
 	private function preparePageList(): void
 	{
 		Utils::$context['lp_all_pages'] = [];
-		foreach (Utils::$context['lp_content_types'] as $type => $title) {
+
+		foreach (ContentType::available() as $type => $title) {
+			$txt = ContentType::getTexts($type);
+
 			Utils::$context['lp_all_pages'][$type] = [
 				'type'  => $type,
-				'icon'  => ContentType::icon($type) ?: Utils::$context['lp_loaded_addons'][$type]['icon'],
-				'title' => __('lp_' . $type)['title'] ?? $title,
-				'desc'  => __('lp_' . $type)['block_desc'] ?? __('lp_' . $type)['description'],
+				'icon'  => $this->getPageIcon($type),
+				'title' => $txt['title'] ?? $title,
+				'desc'  => $txt['block_desc'] ?? $txt['description'] ?? '',
 			];
 		}
 
 		$titles = array_column(Utils::$context['lp_all_pages'], 'title');
+
 		array_multisort($titles, SORT_ASC, Utils::$context['lp_all_pages']);
 	}
 
 	private function getPageIcon(string $type): string
 	{
 		return ContentType::icon($type)
-			?: Utils::$context['lp_loaded_addons'][$type]['icon']
+			?: PluginHandler::getLoadedPlugin($type)->icon
 			?? 'fas fa-question';
 	}
 

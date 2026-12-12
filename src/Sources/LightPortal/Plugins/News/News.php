@@ -8,7 +8,7 @@
  * @license https://spdx.org/licenses/GPL-3.0-or-later.html GPL-3.0-or-later
  *
  * @category plugin
- * @version 17.10.25
+ * @version 03.12.26
  */
 
 namespace LightPortal\Plugins\News;
@@ -40,13 +40,9 @@ class News extends SsiBlock
 
 	public function prepareBlockFields(Event $e): void
 	{
-		$this->getData();
+		Theme::setupContext();
 
-		$news = [$this->txt['random_news']];
-		if (isset(Utils::$context['news_lines'])) {
-			array_unshift(Utils::$context['news_lines'], $this->txt['random_news']);
-			$news = Utils::$context['news_lines'];
-		}
+		$news = array_merge([$this->txt['random_news']], Utils::$context['news_lines'] ?? []);
 
 		SelectField::make('selected_item', $this->txt['selected_item'])
 			->setTab(Tab::CONTENT)

@@ -7,7 +7,7 @@
  * @copyright 2019-2026 Bugo
  * @license https://spdx.org/licenses/GPL-3.0-or-later.html GPL-3.0-or-later
  *
- * @version 3.0
+ * @version 3.1
  */
 
 namespace LightPortal\Areas;
@@ -25,7 +25,9 @@ use LightPortal\Enums\Status;
 use LightPortal\Events\EventDispatcherInterface;
 use LightPortal\Lists\PluginList;
 use LightPortal\Repositories\BlockRepositoryInterface;
-use LightPortal\Repositories\PluginRepositoryInterface;
+use LightPortal\Plugins\ConfigHandler;
+use LightPortal\Plugins\LangHandler;
+use LightPortal\Plugins\PluginHandler;
 use LightPortal\UI\TemplateLoader;
 use LightPortal\Utils\DateTime;
 use LightPortal\Utils\Icon;
@@ -53,7 +55,7 @@ final readonly class PluginArea
 	use HasActions;
 
 	public function __construct(
-		private PluginRepositoryInterface $repository,
+		private ConfigHandler $configHandler,
 		private EventDispatcherInterface $dispatcher,
 		private InputFilter $inputFilter
 	) {}
@@ -148,7 +150,7 @@ final readonly class PluginArea
 		$this->cache()->flush();
 	}
 
-	protected function getFreshQuantity(): ?int
+	protected function getFreshQuantity(): int
 	{
 		return count(Setting::getEnabledPlugins());
 	}
@@ -168,7 +170,7 @@ final readonly class PluginArea
 			->withPlugins(Utils::$context['lp_plugins'])
 			->dispatch(PortalHook::saveSettings, ['settings' => &$settings]);
 
-		$this->repository->changeSettings($name, $settings);
+		$this->configHandler->save($name, $settings);
 
 		$this->response()->exit(['success' => true]);
 	}
@@ -176,8 +178,8 @@ final readonly class PluginArea
 	private function handleBlockPluginToggle(string $pluginName): void
 	{
 		$snakeName     = Str::getSnakeName($pluginName);
-		$pluginData    = Utils::$context['lp_loaded_addons'][$snakeName] ?? [];
-		$isBlockPlugin = ($pluginData['type'] ?? '') === PluginType::BLOCK->value;
+		$plugin        = PluginHandler::getLoadedPlugin($snakeName);
+		$isBlockPlugin = ($plugin->type ?? '') === PluginType::BLOCK->value;
 
 		if ($isBlockPlugin) {
 			app(BlockRepositoryInterface::class)->updateStatusByType($snakeName, Status::INACTIVE->value);
@@ -186,9 +188,12 @@ final readonly class PluginArea
 
 	private function prepareAddonList(array $configVars): void
 	{
-		Utils::$context['all_lp_plugins'] = array_map(function ($item) use ($configVars) {
+		$loadedPlugins = PluginHandler::getLoadedPlugins();
+		$catalogs      = app(LangHandler::class);
+
+		Utils::$context['all_lp_plugins'] = array_map(function ($item) use ($configVars, $loadedPlugins, $catalogs) {
 			$snakeName  = Str::getSnakeName($item);
-			$pluginData = Utils::$context['lp_loaded_addons'][$snakeName] ?? [];
+			$pluginData = $loadedPlugins[$snakeName] ?? [];
 
 			$version  = $this->getVersion($item);
 			$plugin   = Utils::$context['lp_download'][$item] ?? Utils::$context['lp_donate'][$item] ?? [];
@@ -199,14 +204,16 @@ final readonly class PluginArea
 				$configVars[$snakeName] = [];
 			}
 
+			$type = $pluginData['type'] ?? '';
+
 			if ($pluginData === []) {
 				if (isset(Utils::$context['lp_donate'][$item])) {
-					Utils::$context['lp_loaded_addons'][$snakeName]['type'] = Utils::$context['lp_donate'][$item]['type'];
+					$type    = Utils::$context['lp_donate'][$item]['type'] ?? '';
 					$special = 'can_donate';
 				}
 
 				if (isset(Utils::$context['lp_download'][$item])) {
-					Utils::$context['lp_loaded_addons'][$snakeName]['type'] = Utils::$context['lp_download'][$item]['type'];
+					$type    = Utils::$context['lp_download'][$item]['type'] ?? '';
 					$special = 'can_download';
 				}
 			}
@@ -216,9 +223,9 @@ final readonly class PluginArea
 				'version'        => $version,
 				'outdated'       => $outdated,
 				'snakeName'      => $snakeName,
-				'desc'           => $outdated ?? __('lp_' . $snakeName)['description'] ?? '',
+				'desc'           => $outdated ?? $catalogs->getForDisplay($snakeName)['description'] ?? '',
 				'status'         => in_array($item, Setting::getEnabledPlugins()) ? 'on' : 'off',
-				'types'          => $this->getTypes($snakeName),
+				'types'          => $this->getTypes($type),
 				'special'        => $special ?? '',
 				'settings'       => $configVars[$snakeName] ?? [],
 				'showSaveButton' => $pluginData['showSaveButton'] ?? false,
@@ -347,15 +354,16 @@ final readonly class PluginArea
 			'download' => Utils::$context['lp_download'] ?? [],
 		];
 
-		$allPlugins = array_keys(Utils::$context['lp_loaded_addons'] ?? []);
+		$catalogs = app(LangHandler::class);
 
-		foreach ($allPlugins as $plugin) {
-			if (Lang::txtExists('lp_' . $plugin)) {
-				$txtData['lp_' . $plugin] = __('lp_' . $plugin);
-			}
+		foreach (array_keys(PluginHandler::getLoadedPlugins()) as $plugin) {
+			$key = 'lp_' . $plugin;
 
-			if (! empty(Utils::$context['lp_' . $plugin . '_plugin'])) {
-				$contextData['lp_' . $plugin] = Utils::$context['lp_' . $plugin . '_plugin'];
+			$txtData[$key] = $catalogs->getForDisplay($plugin);
+
+			$settings = $this->configHandler->get($plugin);
+			if ($settings !== []) {
+				$contextData[$key] = $settings;
 			}
 		}
 
@@ -431,13 +439,14 @@ final readonly class PluginArea
 		sort(Utils::$context['lp_plugins']);
 	}
 
-	private function getTypes(string $snakeName): array
+	private function getTypes(string $type): array
 	{
-		if (empty($snakeName) || empty($type = Utils::$context['lp_loaded_addons'][$snakeName]['type'] ?? '')) {
+		if ($type === '') {
 			return [__('not_applicable') => ''];
 		}
 
-		$types = explode(' ', (string) $type);
+		$types = explode(' ', $type);
+
 		if (isset($types[1])) {
 			$allTypes = [];
 			foreach ($types as $t) {

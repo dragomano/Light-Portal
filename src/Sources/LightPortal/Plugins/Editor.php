@@ -7,11 +7,12 @@
  * @copyright 2019-2026 Bugo
  * @license https://spdx.org/licenses/GPL-3.0-or-later.html GPL-3.0-or-later
  *
- * @version 3.0
+ * @version 3.1
  */
 
 namespace LightPortal\Plugins;
 
+use Bugo\Compat\Utils;
 use LightPortal\Enums\PluginType;
 
 if (! defined('LP_NAME'))
@@ -34,7 +35,7 @@ abstract class Editor extends Plugin
 
 	protected function isContentSupported(array $object): bool
 	{
-		$type = $object['type'] ?? null;
+		$type        = $object['type'] ?? null;
 		$contentType = $object['options']['content'] ?? null;
 
 		foreach ($this->getSupportedContentTypes() as $supportedType) {
@@ -44,5 +45,13 @@ abstract class Editor extends Plugin
 		}
 
 		return false;
+	}
+
+	protected function getImageUploadConfig(): string
+	{
+		return json_encode(
+			Utils::$context['lp_editor_image_upload'] ?? null,
+			JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_THROW_ON_ERROR,
+		);
 	}
 }

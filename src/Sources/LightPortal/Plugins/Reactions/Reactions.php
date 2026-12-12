@@ -8,7 +8,7 @@
  * @license https://spdx.org/licenses/GPL-3.0-or-later.html GPL-3.0-or-later
  *
  * @category plugin
- * @version 30.10.25
+ * @version 03.12.26
  */
 
 namespace LightPortal\Plugins\Reactions;
@@ -54,12 +54,10 @@ class Reactions extends Plugin
 
 	public function preparePageData(Event $e): void
 	{
-		[$data, $isAuthor] = [$e->args->data, $e->args->isAuthor];
+		$data = $e->args->data;
 
 		if (empty($data['options'][self::PARAM]))
 			return;
-
-		Utils::$context['can_react'] = empty($isAuthor);
 
 		Theme::addInlineJavaScript('
 			document.addEventListener("addReaction", (event) => {
@@ -94,18 +92,14 @@ class Reactions extends Plugin
 
 		$reactions = json_decode($data['options'][$this->name] ?? '', true) ?? [];
 
-		Utils::$context['reaction_buttons'] = $this->getButtons();
-		Utils::$context['prepared_reactions'] = json_decode($this->getReactionsWithCount($reactions), true);
-
 		if ($this->request()->has('get_reactions')) {
 			$json = $this->request()->json();
 
 			if (isset($json['comment'])) {
-				$commentReactions = $this->getReactions($json['comment'], 'comment');
-				exit($this->getReactionsWithCount($commentReactions));
+				$reactions = $this->getReactions($json['comment'], 'comment');
 			}
 
-			exit($this->getReactionsWithCount($reactions));
+			exit($this->response()->json(array_count_values($reactions), JSON_FORCE_OBJECT));
 		}
 
 		if ($this->request()->has('add_reaction')) {
@@ -126,10 +120,18 @@ class Reactions extends Plugin
 
 	public function afterPageContent(): void
 	{
-		if (empty(Utils::$context['lp_page']['options'][self::PARAM]))
+		$page = Utils::$context['lp_page'] ?? [];
+
+		if (empty($page['options'][self::PARAM]))
 			return;
 
-		echo $this->view('page_reactions');
+		$reactions = json_decode($page['options'][$this->name] ?? '', true) ?? [];
+
+		echo $this->view('page_reactions', [
+			'canReact'  => empty($page['author_id']) || $page['author_id'] != User::$me->id,
+			'buttons'   => $this->getButtons(),
+			'reactions' => array_count_values($reactions),
+		]);
 	}
 
 	public function commentButtons(Event $e): void
@@ -140,16 +142,13 @@ class Reactions extends Plugin
 		$comment = $e->args->comment;
 
 		$comment['can_react'] = $comment['poster']['id'] !== User::$me->id;
-		$comment[$this->name] = json_decode($comment['params'][$this->name] ?? '', true) ?? [];
-		$comment['prepared_reactions'] = json_decode($this->getReactionsWithCount($comment[$this->name]), true);
-		$comment['prepared_buttons'] = $comment['prepared_reactions'];
+		$reactions = json_decode($comment['params'][$this->name] ?? '', true) ?? [];
 
-		$e->args->buttons[] = $this->view('comments_reactions', compact('comment'));
-	}
-
-	private function getReactionsWithCount(array $reactions): string
-	{
-		return $this->response()->json(array_count_values($reactions) ?? '', JSON_FORCE_OBJECT);
+		$e->args->buttons[] = $this->view('comments_reactions', [
+			'comment'   => $comment,
+			'buttons'   => $this->getButtons(),
+			'reactions' => array_count_values($reactions),
+		]);
 	}
 
 	private function getButtons(): array

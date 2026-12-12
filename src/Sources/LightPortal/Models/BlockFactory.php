@@ -7,12 +7,12 @@
  * @copyright 2019-2026 Bugo
  * @license https://spdx.org/licenses/GPL-3.0-or-later.html GPL-3.0-or-later
  *
- * @version 3.0
+ * @version 3.1
  */
 
 namespace LightPortal\Models;
 
-use Bugo\Compat\Utils;
+use LightPortal\Plugins\PluginHandler;
 use LightPortal\Enums\Action;
 use LightPortal\Enums\ContentClass;
 use LightPortal\Enums\Permission;
@@ -54,6 +54,6 @@ class BlockFactory extends AbstractFactory
 
 	private function shouldShowContentClass(string $type): bool
 	{
-		return Utils::$context['lp_loaded_addons'][$type]['showContentClass'] ?? true;
+		return PluginHandler::getLoadedPlugin($type)->showContentClass ?? true;
 	}
 }

@@ -9,7 +9,7 @@
 [![Demo](https://img.shields.io/badge/Demo-Forum-brightgreen.svg)](https://demo.dragomano.ru)
 [![Docs](https://img.shields.io/badge/Docs-Site-orange.svg)](https://dragomano.github.io/Light-Portal/)
 
-- **Tested on:** PHP 8.5.0 / MariaDB 12.0 / PostgreSQL 18.0
+- **Tested on:** PHP 8.3.37 / MariaDB 11.8.10 / PostgreSQL 18.0
 - **Translations:** Russian, Polish, Spanish, French, Turkish, Ukrainian, German, Italian, Portuguese, Greek, Czech, Danish, Dutch, Norwegian, Swedish, Arabic, Slovenian
 
 ## Description ([обзор на русском](https://dragomano.ru/mods/light-portal))

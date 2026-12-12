@@ -5,7 +5,7 @@ order: 2
 
 # Add block
 
-To add a block, simply click on it. Initially, you can create blocks of three types: PHP, HTML, and BBCode. If you need others, first [enable the necessary plugins](../plugins/manage) of type `block`.
+To add a block, click a type in the block creation menu. You can [enable plugins](../plugins/manage) that add block types or content formats.
 
 Depending on the type of block, various settings will be available, spread across different tabs.
 
@@ -53,7 +53,7 @@ Here you can configure:
 
 ## Appearance tab
 
-Here you can configure the block appearance options.
+Where the block type supports it, use **CSS title class** and **CSS content class** to style the header and body. Each selector includes accent and contrast styles.
 
 ![Appearance tab](appearance_tab.png)
 

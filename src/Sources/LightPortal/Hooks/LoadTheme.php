@@ -7,7 +7,7 @@
  * @copyright 2019-2026 Bugo
  * @license https://spdx.org/licenses/GPL-3.0-or-later.html GPL-3.0-or-later
  *
- * @version 3.0
+ * @version 3.1
  */
 
 namespace LightPortal\Hooks;
@@ -18,7 +18,6 @@ use Bugo\Compat\Theme;
 use Bugo\Compat\Utils;
 use LightPortal\Assets\ExternalCss;
 use LightPortal\Assets\ExternalJs;
-use LightPortal\Enums\ContentType;
 use LightPortal\Enums\EntryType;
 use LightPortal\Enums\Placement;
 use LightPortal\Enums\PluginType;
@@ -57,12 +56,14 @@ class LoadTheme extends AbstractHook
 
 		Utils::$context['lp_block_placements'] = Placement::all();
 		Utils::$context['lp_plugin_types']     = PluginType::all();
-		Utils::$context['lp_content_types']    = ContentType::all();
 		Utils::$context['lp_page_types']       = EntryType::all();
 	}
 
 	protected function loadAssets(): void
 	{
+		// Initialize the lazy dispatcher so the plugin bundles exist when SMF registers them
+		$this->dispatcher->getAll(PortalHook::init->name);
+
 		$this->loadFontAwesome();
 
 		Theme::loadCSSFile('light_portal/flexboxgrid.css');

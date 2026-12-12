@@ -8,7 +8,7 @@
  * @license https://spdx.org/licenses/GPL-3.0-or-later.html GPL-3.0-or-later
  *
  * @category plugin
- * @version 10.02.26
+ * @version 07.12.26
  */
 
 namespace LightPortal\Plugins\EzPortalMigration;
@@ -28,13 +28,13 @@ if (! defined('LP_NAME'))
 
 class BlockImport extends AbstractDatabaseBlockImport
 {
-	protected string $langKey = 'lp_ez_portal_migration';
+	protected string $pluginName = 'ez_portal_migration';
 
 	protected string $formAction = 'import_from_ez';
 
 	protected string $uiTableId = 'ez_blocks';
 
-	private array $supportedTypes = ['HTML', 'PHP'];
+	private array $supportedTypes = ['ezportal:html', 'ezportal:php', 'ezportal:parsebbc', 'ezportal:markdown'];
 
 	protected function defineUiColumns(): array
 	{
@@ -60,13 +60,13 @@ class BlockImport extends AbstractDatabaseBlockImport
 
 		$select = $this->sql->select()
 			->from(['b' => 'ezp_blocks'])
-			->columns(['id_block', 'type' => 'blocktype'])
+			->columns(['id_block', 'block_key'])
 			->join(
 				['bl' => 'ezp_block_layout'],
 				'b.id_block = bl.id_block',
 				['title' => 'customtitle', 'col' => 'id_column']
 			)
-			->where(['b.blocktype' => $this->supportedTypes])
+			->where(['b.block_key' => $this->supportedTypes])
 			->order($sort)
 			->limit($limit)
 			->offset($start);
@@ -77,7 +77,7 @@ class BlockImport extends AbstractDatabaseBlockImport
 		foreach ($result as $row) {
 			$items[$row['id_block']] = [
 				'id'        => $row['id_block'],
-				'type'      => __('lp_' . $this->getType($row['type']))['title'],
+				'type'      => $this->getTypeTitle($row['block_key']),
 				'title'     => $row['title'],
 				'placement' => Utils::$context['lp_block_placements'][$this->getPlacement($row['col'])],
 			];
@@ -95,7 +95,7 @@ class BlockImport extends AbstractDatabaseBlockImport
 		$select = $this->sql->select()
 			->from('ezp_blocks')
 			->columns(['count' => new Expression('COUNT(*)')])
-			->where(['blocktype' => $this->supportedTypes]);
+			->where(['block_key' => $this->supportedTypes]);
 
 		$result = $this->sql->execute($select)->current();
 
@@ -106,7 +106,7 @@ class BlockImport extends AbstractDatabaseBlockImport
 	{
 		$select = $this->sql->select()
 			->from(['b' => 'ezp_blocks'])
-			->columns(['id_block', 'type' => 'blocktype', 'blocktitle'])
+			->columns(['id_block', 'type' => 'blocktype', 'blocktitle', 'block_key'])
 			->join(
 				['bl' => 'ezp_block_layout'],
 				'b.id_block = bl.id_block',
@@ -118,7 +118,7 @@ class BlockImport extends AbstractDatabaseBlockImport
 					'content' => 'blockdata',
 				]
 			)
-			->where(['b.blocktype' => $this->supportedTypes]);
+			->where(['b.block_key' => $this->supportedTypes]);
 
 		if ($ids !== []) {
 			$select->where->in('b.id_block', $ids);
@@ -129,7 +129,7 @@ class BlockImport extends AbstractDatabaseBlockImport
 		$items = [];
 		foreach ($result as $row) {
 			$items[$row['id_block']] = [
-				'type'          => $this->getType($row['type']),
+				'type'          => $this->getType($row['block_key']),
 				'title'         => $row['title'],
 				'content'       => $this->decodeContent($this->decodeContent($row['content'])),
 				'placement'     => $this->getPlacement($row['col']),
@@ -145,7 +145,12 @@ class BlockImport extends AbstractDatabaseBlockImport
 
 	protected function getType(mixed $type): string
 	{
-		return strtolower($type);
+		return match ($type) {
+			'ezportal:php'      => 'php',
+			'ezportal:parsebbc' => 'bbc',
+			'ezportal:markdown' => 'markdown',
+			default             => 'html',
+		};
 	}
 
 	protected function decodeContent(string $content): string

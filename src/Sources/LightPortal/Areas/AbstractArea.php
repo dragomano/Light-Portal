@@ -7,7 +7,7 @@
  * @copyright 2019-2026 Bugo
  * @license https://spdx.org/licenses/GPL-3.0-or-later.html GPL-3.0-or-later
  *
- * @version 3.0
+ * @version 3.1
  */
 
 namespace LightPortal\Areas;
@@ -371,7 +371,7 @@ abstract class AbstractArea implements AreaInterface
 
 	protected function parseIds(string $value): array
 	{
-		return array_values(array_map('intval', array_filter(explode(',', $value))));
+		return array_values(array_map(intval(...), array_filter(explode(',', $value))));
 	}
 
 	protected function clearCache(): void

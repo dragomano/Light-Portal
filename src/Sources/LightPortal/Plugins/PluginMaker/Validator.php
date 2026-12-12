@@ -8,7 +8,7 @@
  * @license https://spdx.org/licenses/GPL-3.0-or-later.html GPL-3.0-or-later
  *
  * @category plugin
- * @version 07.11.26
+ * @version 03.12.26
  */
 
 namespace LightPortal\Plugins\PluginMaker;
@@ -18,6 +18,7 @@ use LightPortal\Database\PortalSqlInterface;
 use LightPortal\Events\EventDispatcherInterface;
 use LightPortal\Lists\PluginList;
 use LightPortal\Validators\AbstractValidator;
+use LightPortal\Plugins\LangHandler;
 
 use function LightPortal\app;
 
@@ -79,6 +80,8 @@ class Validator extends AbstractValidator
 
 	public function validate(): array
 	{
+		$this->errors = $this->errorMessages = [];
+
 		if ($this->request()->hasNot('save')) {
 			return [];
 		}
@@ -123,20 +126,22 @@ class Validator extends AbstractValidator
 		}
 	}
 
+	public function getErrorMessages(): array
+	{
+		return $this->errorMessages;
+	}
+
 	protected function handleErrors(): void
 	{
-		if ($this->errors === [])
-			return;
-
-		Utils::$context['post_errors'] = [];
+		$txt = app(LangHandler::class)->get('plugin_maker');
 
 		foreach ($this->errors as $error) {
 			// __() returns an empty string for a missing key, so the fallback needs a strict check
 			$message = __('lp_post_error_' . $error);
 
-			Utils::$context['post_errors'][] = $message !== ''
+			$this->errorMessages[] = $message !== ''
 				? $message
-				: __('lp_plugin_maker')[$error] ?? $error;
+				: $txt[$error] ?? $error;
 		}
 	}
 

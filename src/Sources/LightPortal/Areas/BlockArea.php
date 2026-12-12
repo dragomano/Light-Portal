@@ -7,7 +7,7 @@
  * @copyright 2019-2026 Bugo
  * @license https://spdx.org/licenses/GPL-3.0-or-later.html GPL-3.0-or-later
  *
- * @version 3.0
+ * @version 3.1
  */
 
 namespace LightPortal\Areas;
@@ -17,6 +17,7 @@ use Bugo\Compat\Lang;
 use Bugo\Compat\Utils;
 use LightPortal\Enums\BlockAreaType;
 use LightPortal\Enums\ContentType;
+use LightPortal\Plugins\PluginHandler;
 use LightPortal\Enums\PortalHook;
 use LightPortal\Enums\Tab;
 use LightPortal\Events\EventDispatcherInterface;
@@ -136,7 +137,7 @@ final class BlockArea extends AbstractArea
 			return;
 
 		Utils::$context['lp_current_block']['type'] = $type;
-		Utils::$context['lp_current_block']['icon'] ??= Utils::$context['lp_loaded_addons'][$type]['icon'] ?? '';
+		Utils::$context['lp_current_block']['icon'] ??= ContentType::icon($type) ?: (PluginHandler::getLoadedPlugin($type)->icon ?? '');
 	}
 
 	protected function prepareValidationContext(): void
@@ -441,7 +442,7 @@ final class BlockArea extends AbstractArea
 	{
 		$baseParams = ['hide_header' => false];
 
-		if (in_array(Utils::$context['lp_current_block']['type'], array_keys(Utils::$context['lp_content_types']))) {
+		if (in_array(Utils::$context['lp_current_block']['type'], array_keys(ContentType::available()))) {
 			$baseParams['content'] = true;
 		}
 
@@ -495,24 +496,23 @@ final class BlockArea extends AbstractArea
 	{
 		$plugins = array_merge(Setting::getEnabledPlugins(), array_keys(ContentType::all()));
 
-		Utils::$context['lp_loaded_addons'] = array_merge(
-			Utils::$context['lp_loaded_addons'] ?? [],
-			ContentType::default()
-		);
+		$types = ContentType::default() + PluginHandler::getLoadedPlugins();
 
 		Utils::$context['lp_all_blocks'] = [];
 
 		foreach ($plugins as $addon) {
 			$addon = Str::getSnakeName($addon);
 
-			if (! isset(__('lp_' . $addon)['title']) || isset(Utils::$context['lp_all_blocks'][$addon]))
+			$txt = ContentType::getTexts($addon);
+
+			if (! isset($types[$addon], $txt['title']) || isset(Utils::$context['lp_all_blocks'][$addon]))
 				continue;
 
 			Utils::$context['lp_all_blocks'][$addon] = [
 				'type'  => $addon,
-				'icon'  => Utils::$context['lp_loaded_addons'][$addon]['icon'],
-				'title' => __('lp_' . $addon)['title'],
-				'desc'  => __('lp_' . $addon)['block_desc'] ?? __('lp_' . $addon)['description'],
+				'icon'  => $types[$addon]['icon'],
+				'title' => $txt['title'],
+				'desc'  => $txt['block_desc'] ?? $txt['description'],
 			];
 		}
 
@@ -524,7 +524,7 @@ final class BlockArea extends AbstractArea
 	{
 		$type = Utils::$context['lp_block']['type'];
 
-		return ! empty(Utils::$context['lp_loaded_addons'][$type]['showContentClass']);
+		return isset(ContentType::default()[$type]) || ! empty(PluginHandler::getLoadedPlugin($type)->showContentClass);
 	}
 
 	private function getRepository(): BlockRepositoryInterface

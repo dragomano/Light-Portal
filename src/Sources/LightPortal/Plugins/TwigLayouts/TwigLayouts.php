@@ -8,7 +8,7 @@
  * @license https://opensource.org/licenses/MIT MIT
  *
  * @category plugin
- * @version 05.10.26
+ * @version 03.12.26
  */
 
 namespace LightPortal\Plugins\TwigLayouts;
@@ -32,14 +32,21 @@ class TwigLayouts extends Plugin
 {
 	private string $extension = '.twig';
 
-	public function addSettings(Event $e): void
+	public function getDisplayTexts(): array
 	{
-		$this->txt['note'] = sprintf(
-			$this->txt['note'],
+		$txt = parent::getDisplayTexts();
+
+		$txt['note'] = sprintf(
+			$txt['note'],
 			$this->extension,
 			Theme::$current->settings['default_theme_dir'] . DIRECTORY_SEPARATOR . 'portal_layouts'
 		);
 
+		return $txt;
+	}
+
+	public function addSettings(Event $e): void
+	{
 		$e->args->settings[$this->name] = SettingsFactory::make()
 			->desc('note')
 			->title('example')

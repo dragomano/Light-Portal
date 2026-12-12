@@ -8,7 +8,7 @@
  * @license https://spdx.org/licenses/GPL-3.0-or-later.html GPL-3.0-or-later
  *
  * @category plugin
- * @version 05.10.26
+ * @version 11.12.26
  */
 
 namespace LightPortal\Plugins\EasyMarkdownEditor;
@@ -55,13 +55,52 @@ class EasyMarkdownEditor extends Editor
 		}');
 
 		Theme::addInlineJavaScript('
+		const imageUpload = ' . $this->getImageUploadConfig() . ';
+		const editorInput = document.getElementById("content");
+		let imagePicker;
+		let pendingImageUploads = 0;
+		if (imageUpload) {
+			editorInput.form.addEventListener("submit", (event) => {
+				if (pendingImageUploads) {
+					event.preventDefault();
+					event.stopImmediatePropagation();
+					easymde.updateStatusBar("upload-image", imageUpload.uploading);
+				}
+			}, true);
+		}
 		let easymde = new EasyMDE({
-			element: document.getElementById("content"),
+			element: editorInput,
 			autoDownloadFontAwesome: false,
 			autofocus: true,
 			spellChecker: false,
 			placeholder: "' . __('lp_post_error_no_content') . '",
 			forceSync: true,
+			uploadImage: Boolean(imageUpload),
+			previewImagesInEditor: Boolean(imageUpload),
+			imageAccept: imageUpload?.accept,
+			imagePathAbsolute: true,
+			errorCallback: imageUpload ? () => {} : undefined,
+			imageUploadFunction: imageUpload ? async (file, onSuccess, onError) => {
+				const data = new FormData();
+				data.append("image", file, file.name);
+				data.append("page", imageUpload.page);
+				data.append("token", imageUpload.token);
+				data.append(imageUpload.sessionVar, imageUpload.sessionId);
+				pendingImageUploads++;
+				try {
+					const response = await fetch(imageUpload.url, { method: "POST", body: data });
+					const result = await response.json();
+					if (response.ok && result.url) {
+						onSuccess(result.url);
+					} else {
+						onError(result.error || imageUpload.error);
+					}
+				} catch {
+					onError(imageUpload.error);
+				} finally {
+					pendingImageUploads--;
+				}
+			} : undefined,
 			direction: "' . (Utils::$context['right_to_left'] ? 'rtl' : 'ltr') . '",
 			toolbar: [
 				{
@@ -99,6 +138,12 @@ class EasyMarkdownEditor extends Editor
 					className: "fas fa-image",
 					title: "' . __('insert_image', var: 'editortxt') . '"
 				},
+				...(imageUpload ? [{
+					name: "upload-image",
+					action: () => imagePicker.click(),
+					className: "fas fa-cloud-upload-alt",
+					title: imageUpload.title
+				}] : []),
 				{
 					name: "link",
 					action: EasyMDE.drawLink,
@@ -160,7 +205,17 @@ class EasyMarkdownEditor extends Editor
 					title: "' . $this->txt['guide'] . '"
 				}
 			]
-		});', true);
+		});
+		if (imageUpload) {
+			const status = editorInput.parentElement.querySelector(".editor-statusbar .upload-image");
+			status?.setAttribute("role", "status");
+			imagePicker = editorInput.parentElement.querySelector(".editor-toolbar input[type=file]");
+			imagePicker.removeAttribute("name");
+			imagePicker.addEventListener("change", () => {
+				easymde.uploadImagesUsingCustomFunction(easymde.options.imageUploadFunction, imagePicker.files);
+				imagePicker.value = "";
+			});
+		}', true);
 	}
 
 	public function credits(Event $e): void

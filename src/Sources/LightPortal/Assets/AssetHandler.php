@@ -7,7 +7,7 @@
  * @copyright 2019-2026 Bugo
  * @license https://spdx.org/licenses/GPL-3.0-or-later.html GPL-3.0-or-later
  *
- * @version 3.0
+ * @version 3.1
  */
 
 namespace LightPortal\Assets;
@@ -58,7 +58,11 @@ class AssetHandler
 				$this->makeDir($directory);
 
 				foreach ($links as $link) {
-					$this->downloadAsset($directory, $link);
+					if (is_array($link)) {
+						$this->publishBundledAsset($directory, $link['source']);
+					} else {
+						$this->downloadAsset($directory, $link);
+					}
 				}
 			}
 		}
@@ -114,6 +118,34 @@ class AssetHandler
 			return;
 
 		file_put_contents($filename, WebFetchApi::fetch($link), LOCK_EX);
+	}
+
+	private function publishBundledAsset(string $directory, string $source): void
+	{
+		$modified = is_file($source) ? filemtime($source) : false;
+
+		if ($modified === false || ! is_dir($directory))
+			return;
+
+		$filename = $directory . DIRECTORY_SEPARATOR . basename($source);
+
+		if (is_file($filename) && filemtime($filename) === $modified && filesize($filename) === filesize($source))
+			return;
+
+		$temp = tempnam($directory, '.lp-');
+
+		if ($temp === false)
+			return;
+
+		try {
+			if (copy($source, $temp) && chmod($temp, 0644) && touch($temp, $modified)) {
+				rename($temp, $filename);
+			}
+		} finally {
+			if (is_file($temp)) {
+				unlink($temp);
+			}
+		}
 	}
 
 	private function updateMaxFilemtime(string $type, string $file): void

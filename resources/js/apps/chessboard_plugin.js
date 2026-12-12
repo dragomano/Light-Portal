@@ -1,23 +1,15 @@
-import { mount } from 'svelte'
-import './../i18n.js'
-import ChessGame from '../../components/apps/ChessBoard/Wrapper.svelte'
+import { mount } from '@dragomano/chess-board'
 
 /** @type {NodeListOf<HTMLElement>} */
 const chessBlocks = document.querySelectorAll('.chess_board')
 
 chessBlocks.forEach((element) => {
   if (!element.dataset.mounted) {
-    let componentData = window.portalJson
+    const data = element.dataset.apiData ? JSON.parse(element.dataset.apiData) : window.portalJson
 
-    if (element.dataset.apiData) {
-      const apiData = JSON.parse(element.dataset.apiData)
-      componentData = { ...apiData.context, txt: apiData.txt }
-    }
+    if (!data?.context?.engineUrl) return
 
-    mount(ChessGame, {
-      target: element,
-      props: { props: componentData },
-    })
+    mount(element, data.context)
 
     element.dataset.mounted = 'true'
   }

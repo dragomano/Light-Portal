@@ -1,3 +1,5 @@
+@use 'variables';
+
 #lp_layout {
   h3,
   h4 {
@@ -81,4 +83,104 @@
       }
     }
   }
+}
+
+$block-accent-colors: (
+  text: #173d35,
+  surface: #eff8f4,
+  border: #b5d3c7,
+  link: #206b56,
+  accent: #327a64,
+);
+$block-accent-colors-dark: (
+  text: #d6f1e7,
+  surface: #1d312c,
+  border: #406358,
+  link: #9be0c9,
+  accent: #72c6aa,
+);
+$block-contrast-colors: (
+  text: #273047,
+  surface: #f0f2fa,
+  border: #bcc4df,
+  link: #394ea2,
+);
+$block-contrast-colors-dark: (
+  text: #eceaf8,
+  surface: #292e42,
+  border: #545d82,
+  link: #c0cbff,
+);
+$block-contrast-title-background-color: #293764;
+
+@mixin block-colors($light, $dark) {
+  @each $name, $color in $light {
+    --lp-frame-#{$name}: #{$color};
+  }
+
+  html.scheme-dark & {
+    @each $name, $color in $dark {
+      --lp-frame-#{$name}: #{$color};
+    }
+  }
+}
+
+/* Optional titles and content frames for portal blocks. */
+:is(.title_accent, .content_accent) {
+  @include block-colors($block-accent-colors, $block-accent-colors-dark);
+}
+
+:is(.title_contrast, .content_contrast) {
+  @include block-colors($block-contrast-colors, $block-contrast-colors-dark);
+}
+
+:is(.title_accent, .title_contrast) > h3 {
+  display: flow-root;
+  margin: 0;
+  padding: 0.6em 0.75em;
+  color: inherit;
+  font-size: 1.05em;
+  font-weight: 700;
+  line-height: 1.35;
+  overflow-wrap: break-word;
+
+  a:not(.button) {
+    color: inherit;
+  }
+}
+
+:is(.content_accent, .content_contrast) {
+  box-sizing: border-box;
+  min-inline-size: 0;
+  padding: 0.75em;
+  color: var(--lp-frame-text);
+  background-color: var(--lp-frame-surface);
+  overflow-wrap: break-word;
+
+  a:not(.button) {
+    color: var(--lp-frame-link);
+  }
+}
+
+.title_accent,
+.content_accent {
+  border: 1px solid var(--lp-frame-border);
+  border-inline-start: 3px solid var(--lp-frame-accent);
+  border-radius: 0.35em;
+}
+
+.title_accent {
+  color: var(--lp-frame-text);
+  background-color: var(--lp-frame-surface);
+}
+
+.title_contrast {
+  border-radius: 0.4em;
+  color: variables.$color-white;
+  background-color: $block-contrast-title-background-color;
+}
+
+.content_contrast {
+  border: 1px solid var(--lp-frame-border);
+  border-radius: 0.4em;
 }

@@ -1,6 +1,10 @@
 services:
   db:
-    image: mariadb:12
+    build:
+      context: .
+      dockerfile: dockerfiles/mariadb/Dockerfile
+      args:
+        SMF_VERSION: ${SMF_VERSION:?Set SMF_VERSION in _docker/.env (copy .env.example first)}
     environment:
       MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
       MYSQL_DATABASE: ${DB_NAME}
@@ -8,7 +12,6 @@ services:
       MYSQL_PASSWORD: ${DB_PASSWORD}
     volumes:
       - data:/var/lib/mysql
-      - ./dockerfiles/dump.sql:/docker-entrypoint-initdb.d/dump.sql
     healthcheck:
       test: ["CMD-SHELL", "bash -c '</dev/tcp/127.0.0.1/3306' || exit 1"]
       interval: 3s
@@ -20,8 +23,8 @@ services:
       context: .
       dockerfile: dockerfiles/php/Dockerfile
       args:
-        PHP_VERSION: ${PHP_VERSION}
-        SMF_VERSION: ${SMF_VERSION}
+        PHP_VERSION: ${PHP_VERSION:?Set PHP_VERSION in _docker/.env (copy .env.example first)}
+        SMF_VERSION: ${SMF_VERSION:?Set SMF_VERSION in _docker/.env (copy .env.example first)}
     command: sh -c "sleep 2 && php-fpm"
     volumes:
       - web:/var/www/html

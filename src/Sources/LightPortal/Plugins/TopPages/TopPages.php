@@ -8,7 +8,7 @@
  * @license https://spdx.org/licenses/GPL-3.0-or-later.html GPL-3.0-or-later
  *
  * @category plugin
- * @version 10.10.26
+ * @version 03.12.26
  */
 
 namespace LightPortal\Plugins\TopPages;
@@ -71,7 +71,7 @@ class TopPages extends Block
 
 	public function getData(Params $parameters): array
 	{
-		$type = $parameters->get('popularity_type', 'comments');
+		$type     = $parameters->get('popularity_type', 'comments');
 		$numPages = $parameters->get('num_pages', 10);
 
 		$subQuery = $this->sql->select()
@@ -129,8 +129,8 @@ class TopPages extends Block
 			->setFallback(fn() => $this->getData($parameters));
 
 		if ($topPages) {
-			$type = Str::typed('string',$parameters['popularity_type'], default: 'comments');
-			$max = $topPages[array_key_first($topPages)]['num_' . $type];
+			$type = Str::typed('string', $parameters['popularity_type'], default: 'comments');
+			$max  = $topPages[array_key_first($topPages)]['num_' . $type];
 
 			if (empty($max)) {
 				echo $this->txt['no_items'];
@@ -146,7 +146,7 @@ class TopPages extends Block
 					$dt = Str::html('dt')
 						->addHtml(Str::html('a', $title)->href($page['href']));
 
-					$dd = Str::html('dd', ['class' => 'statsbar generic_bar righttext']);
+					$dd       = Str::html('dd', ['class' => 'statsbar generic_bar righttext']);
 					$barClass = empty($page['num_' . $type]) ? 'bar empty' : 'bar';
 					$barStyle = empty($page['num_' . $type]) ? null : 'width: ' . $width . '%';
 

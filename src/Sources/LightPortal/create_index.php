@@ -5,7 +5,7 @@ if (! getenv('COMPOSER_BINARY')) {
 }
 
 $directory = new RecursiveDirectoryIterator(__DIR__);
-$iterator = new RecursiveIteratorIterator($directory);
+$iterator  = new RecursiveIteratorIterator($directory);
 
 foreach ($iterator as $directory) {
 	if ($directory->isDir() && ! file_exists($directory . '/index.php')) {

@@ -8,12 +8,11 @@
  * @license https://spdx.org/licenses/GPL-3.0-or-later.html GPL-3.0-or-later
  *
  * @category plugin
- * @version 05.10.26
+ * @version 04.12.26
  */
 
 namespace LightPortal\Plugins\MaterialDesignIcons;
 
-use LightPortal\Assets\ExternalCss;
 use LightPortal\Enums\License;
 use LightPortal\Enums\PluginType;
 use LightPortal\Plugins\CreditsFactory;
@@ -32,18 +31,16 @@ class MaterialDesignIcons extends Plugin
 {
 	private string $prefix = 'mdi mdi-';
 
-	public function init(): void
+	public function preloadStyles(Event $e): void
 	{
-		$this->loadExternalResources(new ExternalCss(
-			'https://cdn.jsdelivr.net/npm/@mdi/font@7/css/materialdesignicons.min.css'
-		));
+		$e->args->styles[] = 'https://cdn.jsdelivr.net/npm/@mdi/font@7/css/materialdesignicons.min.css';
 	}
 
 	public function prepareIconList(Event $e): void
 	{
 		$mdIcons = $this->cache()->remember('all_md_icons', function () {
 			$content = file_get_contents('https://raw.githubusercontent.com/Templarian/MaterialDesign/master/meta.json');
-			$json = json_decode($content);
+			$json    = json_decode($content);
 
 			$icons = [];
 			foreach ($json as $icon) {

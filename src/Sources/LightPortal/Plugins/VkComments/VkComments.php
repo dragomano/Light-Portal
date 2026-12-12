@@ -8,12 +8,11 @@
  * @license https://spdx.org/licenses/GPL-3.0-or-later.html GPL-3.0-or-later
  *
  * @category plugin
- * @version 10.02.26
+ * @version 03.12.26
  */
 
 namespace LightPortal\Plugins\VkComments;
 
-use Bugo\Compat\Lang;
 use Bugo\Compat\Utils;
 use LightPortal\Enums\PluginType;
 use LightPortal\Plugins\Event;
@@ -28,9 +27,9 @@ if (! defined('LP_NAME'))
 #[PluginAttribute(type: PluginType::COMMENT)]
 class VkComments extends Plugin
 {
-	public function init(): void
+	public function commentProviders(Event $e): void
 	{
-		Lang::setTxt(['lp_comment_block_set', 'vk'], 'VKontakte');
+		$e->args->providers['vk'] = 'VKontakte';
 	}
 
 	public function addSettings(Event $e): void
@@ -48,7 +47,7 @@ class VkComments extends Plugin
 			->toArray();
 	}
 
-	public function comments(): void
+	public function comments(Event $e): void
 	{
 		if (Setting::getCommentBlock() !== 'vk' || empty($this->context['api_id']))
 			return;
@@ -57,7 +56,7 @@ class VkComments extends Plugin
 		$allowAttachments = $this->context['allow_attachments'] ?? true;
 		$autoPublish      = $this->context['auto_publish'] ?? false;
 
-		Utils::$context['lp_vk_comment_block'] = /** @lang text */ '
+		$e->args->html = /** @lang text */ '
 			<script src="https://vk.com/js/api/openapi.js?167"></script>
 			<script>
 				VK.init({

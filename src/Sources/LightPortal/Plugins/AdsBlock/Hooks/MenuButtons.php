@@ -8,15 +8,18 @@
  * @license https://spdx.org/licenses/GPL-3.0-or-later.html GPL-3.0-or-later
  *
  * @category plugin
- * @version 01.11.25
+ * @version 03.12.26
  */
 
 namespace LightPortal\Plugins\AdsBlock\Hooks;
 
 use Bugo\Compat\Utils;
+use LightPortal\Plugins\AdsBlock\AdsBlock;
 use LightPortal\Plugins\AdsBlock\Placement;
 use LightPortal\Utils\Traits\HasPortalSql;
 use LightPortal\Utils\Traits\HasRequest;
+
+use function LightPortal\app;
 
 class MenuButtons
 {
@@ -33,10 +36,12 @@ class MenuButtons
 		if ($this->request()->is('xml'))
 			return;
 
-		Utils::$context['lp_ads_blocks'] = $this->getData();
+		$blocks = $this->getData();
 
-		if (Utils::$context['lp_ads_blocks']) {
-			Utils::$context['lp_blocks'] = array_merge(Utils::$context['lp_blocks'], Utils::$context['lp_ads_blocks']);
+		app(AdsBlock::class)->setAdBlocks($blocks);
+
+		if ($blocks) {
+			Utils::$context['lp_blocks'] = array_merge(Utils::$context['lp_blocks'], $blocks);
 		}
 
 		$this->handleBlocks();

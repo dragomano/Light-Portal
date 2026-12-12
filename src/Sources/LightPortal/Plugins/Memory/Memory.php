@@ -8,7 +8,7 @@
  * @license https://opensource.org/licenses/MIT MIT
  *
  * @category plugin
- * @version 05.10.26
+ * @version 09.12.26
  */
 
 namespace LightPortal\Plugins\Memory;
@@ -22,40 +22,43 @@ use LightPortal\Plugins\PluginAttribute;
 if (! defined('LP_NAME'))
 	die('No direct access...');
 
-/**
- * https://svelte.dev/playground/9786b11205ee4bd49834e85ea288204e?version=5.25.2
- */
 #[PluginAttribute(icon: 'fas fa-memory')]
 class Memory extends GameBlock
 {
 	public function prepareAssets(Event $e): void
 	{
-		$e->args->builder->scripts()->add('memory.js');
+		$e->args->builder->scripts()->addBundled('memory.js');
 	}
 
 	public function prepareContent(Event $e): void
 	{
 		$this->handleApiRequest($e);
 
+		$apiData = $this->getApiData($e);
+
 		echo /** @lang text */ '
-		<div class="memory_game" id="memory_game_' . $e->args->id . '"></div>
+		<div
+			class="memory_game"
+			id="memory_game_' . $e->args->id . '"
+			data-api-data="' . htmlspecialchars(json_encode($apiData), ENT_QUOTES) . '"
+		></div>
 		<script type="module">
-			usePortalApi("' . $this->buildApiUrl($e) . '", "memory/memory.js")
+			loadPortalScript("' . $this->getGameScript('memory.js') . '", true)
 		</script>';
 	}
 
 	public function credits(Event $e): void
 	{
 		$e->args->links[$this->name] = CreditsFactory::make()
-			->title('Emoji One (v1)')
-			->link('https://icon-sets.iconify.design/emojione-v1')
-			->author('Emoji One')
-			->license(License::CcBySa4)
+			->title('@dragomano/memory-game')
+			->link('https://github.com/dragomano/memory-game')
+			->author('Bugo')
+			->license(License::Mit)
 			->toArray();
 	}
 
 	protected function getApiData(Event $e): array
 	{
-		return ['txt' => $this->txt, 'context' => ['locale' => __('lang_dictionary')]];
+		return ['context' => ['locale' => $this->getGameLocale()]];
 	}
 }

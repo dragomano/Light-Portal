@@ -1,13 +1,11 @@
 @php
 	use Bugo\Compat\Utils;
-
-	$chatData = $context['lp_chats'][$id] ?? '[]';
-	$messages = json_decode($chatData, true) ?: [];
 @endphp
 
 <div
 	class="column{{ $parameters['form_position'] === 'top' ? ' reverse' : '' }}"
 	id="chat-container-{{ $id }}"
+	hx-headers='{"X-Requested-With": "XMLHttpRequest"}'
 	hx-get="{{ $baseUrl }};chat=get_messages;id={{ $id }}"
 	hx-trigger="{{ isset($_REQUEST['preview']) ? '' : 'every ' . ($parameters['refresh_interval'] ?? 2) . 's, ' }}updateChat{{ $id }} from:body"
 	hx-swap-oob="innerHTML"
@@ -34,7 +32,7 @@
 		<a
 			href="{{ $scripturl }}?action=login"
 			onclick="return reqOverlayDiv(this.href, '{{ Utils::escapeJavaScript($txt['login']) }}')"
-		>{{ $txt['lp_simple_chat']['login'] }}</a>
+		>{{ $pluginTxt['login'] }}</a>
 	@else
 		<form
 			id="chat-form-{{ $id }}"

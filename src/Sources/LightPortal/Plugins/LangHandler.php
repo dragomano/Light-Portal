@@ -7,12 +7,11 @@
  * @copyright 2019-2026 Bugo
  * @license https://spdx.org/licenses/GPL-3.0-or-later.html GPL-3.0-or-later
  *
- * @version 3.0
+ * @version 3.1
  */
 
 namespace LightPortal\Plugins;
 
-use Bugo\Compat\Lang;
 use Bugo\Compat\User;
 use LightPortal\Utils\Language;
 
@@ -21,30 +20,39 @@ if (! defined('LP_NAME'))
 
 class LangHandler
 {
-	private const PREFIX = 'lp_';
+	private array $catalogs = [];
 
-	public function handle(string $path, string $snakeName): void
+	public function get(string $name): array
 	{
-		if (Lang::txtExists(self::PREFIX . $snakeName))
-			return;
+		return $this->catalogs[$name] ?? [];
+	}
 
-		if (! isset(User::$me)) {
-			User::load();
+	public function getForDisplay(string $name): array
+	{
+		$plugin = PluginHandler::getLoadedPlugin($name);
+
+		return $plugin instanceof Plugin ? $plugin->getDisplayTexts() : $this->get($name);
+	}
+
+	public function load(string $path, string $name): array
+	{
+		if (! isset($this->catalogs[$name])) {
+			if (! isset(User::$me)) {
+				User::load();
+			}
+
+			$language  = Language::getNameFromLocale(User::$me->language);
+			$languages = array_unique([Language::FALLBACK, $language]);
+
+			$this->catalogs[$name] = array_merge(
+				...array_map(static function (string $language) use ($path): array {
+					$file = $path . 'langs' . DIRECTORY_SEPARATOR . $language . '.php';
+
+					return is_file($file) ? require $file : [];
+				}, $languages)
+			);
 		}
 
-		$userLang  = Language::getNameFromLocale(User::$me->language);
-		$languages = array_unique([Language::FALLBACK, $userLang]);
-
-		// @TODO This txt variable is still needed in some templates
-		Lang::setTxt(
-			self::PREFIX . $snakeName,
-			array_merge(
-				...array_map(function ($lang) use ($path) {
-					$langFile = $path . 'langs' . DIRECTORY_SEPARATOR . $lang . '.php';
-
-					return is_file($langFile) ? require $langFile : [];
-				}, $languages)
-			)
-		);
+		return $this->catalogs[$name];
 	}
 }

@@ -8,7 +8,7 @@
  * @license https://spdx.org/licenses/GPL-3.0-or-later.html GPL-3.0-or-later
  *
  * @category plugin
- * @version 26.10.25
+ * @version 03.12.26
  */
 
 namespace LightPortal\Plugins\SiteList;
@@ -17,6 +17,9 @@ use Bugo\Compat\Config;
 use Bugo\Compat\User;
 use Bugo\Compat\Utils;
 use LightPortal\Articles\ArticleInterface;
+use LightPortal\Plugins\ConfigHandler;
+
+use function LightPortal\app;
 
 if (! defined('LP_NAME'))
 	die('No direct access...');
@@ -27,7 +30,9 @@ class SiteArticle implements ArticleInterface
 
 	public function init(): void
 	{
-		$this->sites = Utils::jsonDecode(Utils::$context['lp_site_list_plugin']['urls'] ?? '', true);
+		$sites = Utils::jsonDecode(app(ConfigHandler::class)->get('site_list')['urls'] ?? '', true);
+
+		$this->sites = is_array($sites) ? $sites : [];
 	}
 
 	public function getSortingOptions(): array

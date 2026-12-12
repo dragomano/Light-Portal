@@ -8,13 +8,16 @@
  * @license https://spdx.org/licenses/GPL-3.0-or-later.html GPL-3.0-or-later
  *
  * @category plugin
- * @version 10.02.26
+ * @version 03.12.26
  */
 
 namespace LightPortal\Plugins\GalleryBlock;
 
 use LightPortal\UI\Partials\AbstractSelect;
 use LightPortal\Utils\Traits\HasCache;
+use LightPortal\Plugins\LangHandler;
+
+use function LightPortal\app;
 
 if (! defined('LP_NAME'))
 	die('No direct access...');
@@ -41,7 +44,7 @@ final class CategorySelect extends AbstractSelect
 		return [
 			'id'       => 'categories',
 			'multiple' => true,
-			'hint'     =>__('lp_gallery_block')['categories_select'],
+			'hint'     => app(LangHandler::class)->get('gallery_block')['categories_select'],
 			'data'     => $this->getGalleryCategories(),
 			'value'    => $this->normalizeValue($this->params['categories']),
 		];

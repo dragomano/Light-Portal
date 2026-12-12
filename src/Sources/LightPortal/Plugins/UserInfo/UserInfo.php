@@ -8,7 +8,7 @@
  * @license https://spdx.org/licenses/GPL-3.0-or-later.html GPL-3.0-or-later
  *
  * @category plugin
- * @version 10.06.26
+ * @version 03.12.26
  */
 
 namespace LightPortal\Plugins\UserInfo;
@@ -67,6 +67,7 @@ class UserInfo extends Block
 
 		echo $this->view(params: [
 			'user'        => $userData,
+			'pluginTxt'   => $this->txt,
 			'zodiac'      => $this->getZodiac($userData['birth_date']),
 			'show_zodiac' => $e->args->parameters['show_zodiac'] ?? 1,
 		]);

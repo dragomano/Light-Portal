@@ -55,4 +55,7 @@ src/Sources/LightPortal/Plugins/Memory/memory.js
 *.zip
 *.tgz
 
+_docker/dockerfiles/nginx/certs/*
+!_docker/dockerfiles/nginx/certs/.gitkeep
+
 .env

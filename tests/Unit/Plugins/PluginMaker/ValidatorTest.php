@@ -3,10 +3,11 @@
 declare(strict_types=1);
 
 use Bugo\Compat\Lang;
-use Bugo\Compat\Utils;
 use LightPortal\Database\PortalSqlInterface;
 use LightPortal\Events\EventDispatcherInterface;
+use LightPortal\Plugins\LangHandler;
 use LightPortal\Plugins\PluginMaker\Validator;
+use Tests\AppMockRegistry;
 use Tests\ReflectionAccessor;
 
 beforeEach(function () {
@@ -17,12 +18,12 @@ beforeEach(function () {
     $this->accessor = new ReflectionAccessor($this->validator);
 
     Lang::$txt['lp_post_error_no_name'] ??= 'The <strong>name</strong> field was not filled out. It is required.';
-    Lang::$txt['lp_plugin_maker'] ??= [];
-    Lang::$txt['lp_plugin_maker'] += [
+    $catalog = mock(LangHandler::class);
+    $catalog->shouldReceive('get')->with('plugin_maker')->andReturn([
+        'no_name'        => 'Plugin message for an empty name',
         'no_unique_name' => 'A plugin with this name already exists!',
-    ];
-
-    unset(Utils::$context['post_errors']);
+    ]);
+    AppMockRegistry::set(LangHandler::class, $catalog);
 });
 
 describe('handleErrors', function () {
@@ -31,7 +32,7 @@ describe('handleErrors', function () {
 
         $this->accessor->callMethod('handleErrors');
 
-        expect(Utils::$context['post_errors'])->toBe([Lang::$txt['lp_post_error_no_name']]);
+        expect($this->validator->getErrorMessages())->toBe([Lang::$txt['lp_post_error_no_name']]);
     });
 
     it('falls back to the plugin lang when the core key is missing', function () {
@@ -39,7 +40,7 @@ describe('handleErrors', function () {
 
         $this->accessor->callMethod('handleErrors');
 
-        expect(Utils::$context['post_errors'])->toBe([Lang::$txt['lp_plugin_maker']['no_unique_name']]);
+        expect($this->validator->getErrorMessages())->toBe(['A plugin with this name already exists!']);
     });
 
     it('uses the raw error key as the last resort', function () {
@@ -47,12 +48,12 @@ describe('handleErrors', function () {
 
         $this->accessor->callMethod('handleErrors');
 
-        expect(Utils::$context['post_errors'])->toBe(['unknown_error']);
+        expect($this->validator->getErrorMessages())->toBe(['unknown_error']);
     });
 
     it('sets nothing when there are no errors', function () {
         $this->accessor->callMethod('handleErrors');
 
-        expect(Utils::$context['post_errors'] ?? null)->toBeNull();
+        expect($this->validator->getErrorMessages())->toBe([]);
     });
 });

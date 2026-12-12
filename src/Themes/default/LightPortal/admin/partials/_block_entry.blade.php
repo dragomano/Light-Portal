@@ -1,10 +1,12 @@
-@php use LightPortal\Utils\Icon; @endphp
+@php use LightPortal\Enums\ContentType; use LightPortal\Utils\Icon; @endphp
 
 @unless (empty($id) || empty($data))
 	@php
 		$title         = ($data['description'] ?: $data['title']) ?: '';
 		$status        = empty($data['status']) ? 'false' : 'true';
-		$isMissingType = ! isset($txt['lp_' . $data['type']]['title']);
+		$typeTitle     = ContentType::getTexts($data['type'])['title'] ?? null;
+		$isMissingType = $typeTitle === null;
+		$typeLabel     = $typeTitle ?? $context['lp_missing_block_types'][$data['type']] ?? htmlspecialchars($data['type'], ENT_QUOTES);
 		$workUrl       = $scripturl . '?action=admin&area=lp_blocks&actions&' . $context['session_var'] . '=' . $context['session_id'];
 	@endphp
 
@@ -28,7 +30,7 @@
 						</tr>
 					@endif
 					<tr class="windowbg">
-						<td>{!! $txt['lp_' . $data['type']]['title'] ?? $context['lp_missing_block_types'][$data['type']] !!}</td>
+						<td>{!! $typeLabel !!}</td>
 						<td class="hidden-md">{{ $data['areas'] }}</td>
 					</tr>
 					</tbody>
@@ -36,7 +38,7 @@
 			</div>
 		</td>
 		<td class="type hidden-xs hidden-sm hidden-md">
-			{!! $txt['lp_' . $data['type']]['title'] ?? $context['lp_missing_block_types'][$data['type']] !!}
+			{!! $typeLabel !!}
 		</td>
 		<td class="areas hidden-xs hidden-sm">
 			{{ $data['areas'] }}
@@ -71,13 +73,13 @@
 							</a>
 						</li>
 
-						@isset ($txt['lp_' . $data['type']]['title'])
+						@if (!$isMissingType)
 							<li>
 								<a href="{{ $scripturl }}?action=admin;area=lp_blocks;sa=edit;id={{ $id }}" class="button">
 									{{ $txt['modify'] }}
 								</a>
 							</li>
-						@endisset
+						@endif
 
 						<li>
 							<a data-on:click="if (!confirm(smf_you_sure)) return; @post('{{ $workUrl }}', {payload: {delete_item: {{ $id }}}})" class="button error">

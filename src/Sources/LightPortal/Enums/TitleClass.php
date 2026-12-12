@@ -7,7 +7,7 @@
  * @copyright 2019-2026 Bugo
  * @license https://spdx.org/licenses/GPL-3.0-or-later.html GPL-3.0-or-later
  *
- * @version 3.0
+ * @version 3.1
  */
 
 namespace LightPortal\Enums;
@@ -28,6 +28,8 @@ enum TitleClass: string
 	case GENERIC_LIST_WRAPPER = 'generic_list_wrapper';
 	case PROGRESS_BAR         = 'progress_bar';
 	case POPUP_CONTENT        = 'popup_content';
+	case TITLE_ACCENT         = 'title_accent';
+	case TITLE_CONTRAST       = 'title_contrast';
 	case EMPTY                = '';
 
 	public function getList(): string

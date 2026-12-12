@@ -1,14 +1,14 @@
 @php use LightPortal\Enums\Tab; @endphp
 
-@unless (empty($context['lp_addon_dir_is_not_writable']))
-	<div class="errorbox">{!! $context['lp_addon_dir_is_not_writable'] !!}</div>
+@unless (empty($directoryError))
+	<div class="errorbox">{!! $directoryError !!}</div>
 @endunless
 
 <div class="cat_bar">
-	<h3 class="catbg">{{ $context['page_area_title'] }}</h3>
+	<h3 class="catbg">{{ $pluginTxt['add_title'] }}</h3>
 </div>
 
-<div id="lp_post_errors">@postErrors()</div>
+<div id="lp_post_errors">{!! $postErrors !!}</div>
 
 @php $fields = $context['posting_fields']; @endphp
 
@@ -25,16 +25,16 @@
 		<div class="lp_tabs">
 			<div data-navigation>
 				<div class="bg odd active_navigation" data-tab="common">
-					@icon('content') {{ $txt['lp_plugin_maker']['tab_content'] }}
+					@icon('content') {{ $pluginTxt['tab_content'] }}
 				</div>
 				<div class="bg odd" data-tab="copyright">
-					@icon('copyright') {{ $txt['lp_plugin_maker']['tab_copyrights'] }}
+					@icon('copyright') {{ $pluginTxt['tab_copyrights'] }}
 				</div>
 				<div class="bg odd" data-tab="settings">
 					@icon('cog_spin') {{ $txt['settings'] }}
 				</div>
 				<div class="bg odd" data-tab="tuning">
-					@icon('tools') {{ $txt['lp_plugin_maker']['tab_tuning'] }}
+					@icon('tools') {{ $pluginTxt['tab_tuning'] }}
 				</div>
 			</div>
 			<div data-content>
@@ -55,7 +55,7 @@
 											<tr class="title_bar">
 												<th style="width: 20%"></th>
 												<th colspan="3">
-													<span>{{ $txt['lp_plugin_maker']['option'] }}</span>
+													<span>{{ $pluginTxt['option'] }}</span>
 													<button type="button" class="button" @click="removeOption(index)">
 														<span class="main_icons delete"></span> <span class="remove_label">{{ $txt['remove'] }}</span>
 													</button>
@@ -65,13 +65,13 @@
 											<tbody>
 											<tr class="windowbg">
 												<td colspan="4">
-													<div class="infobox">{{ $txt['lp_plugin_maker']['option_desc'] }}</div>
+													<div class="infobox">{{ $pluginTxt['option_desc'] }}</div>
 												</td>
 											</tr>
 											<tr class="windowbg" x-data="{ option_name: $id('option-name') }">
 												<td>
 													<label :for="option_name">
-														<strong>{{ $txt['lp_plugin_maker']['option_name'] }}</strong>
+														<strong>{{ $pluginTxt['option_name'] }}</strong>
 													</label>
 												</td>
 												<td colspan="3">
@@ -93,7 +93,7 @@
 											>
 												<td>
 													<label :for="type_id">
-														<strong>{{ $txt['lp_plugin_maker']['option_type'] }}</strong>
+														<strong>{{ $pluginTxt['option_type'] }}</strong>
 													</label>
 												</td>
 												<td>
@@ -102,14 +102,14 @@
 														name="option_type[]"
 														:id="type_id"
 													>
-														@foreach ($context['lp_plugin_option_types'] as $type => $name)
+														@foreach ($optionTypes as $type => $name)
 															<option value="{{ $type }}">{{ $name }}</option>
 														@endforeach
 													</select>
 												</td>
 												<td>
 													<label :for="default_id">
-														<strong>{{ $txt['lp_plugin_maker']['option_default_value'] }}</strong>
+														<strong>{{ $pluginTxt['option_default_value'] }}</strong>
 													</label>
 												</td>
 												<td>
@@ -185,22 +185,22 @@
 											</template>
 											<template x-if="['multiselect', 'select'].includes(option.type)">
 												<tr class="windowbg">
-													<td><strong>{{ $txt['lp_plugin_maker']['option_variants'] }}</strong></td>
+													<td><strong>{{ $pluginTxt['option_variants'] }}</strong></td>
 													<td colspan="3">
 														<input
 															x-model="option.variants"
 															name="option_variants[]"
-															placeholder="{{ $txt['lp_plugin_maker']['option_variants_placeholder'] }}"
+															placeholder="{{ $pluginTxt['option_variants_placeholder'] }}"
 														>
 													</td>
 												</tr>
 											</template>
 											<tr class="windowbg">
-												<td><strong>{{ $txt['lp_plugin_maker']['option_translations'] }}</strong></td>
+												<td><strong>{{ $pluginTxt['option_translations'] }}</strong></td>
 												<td colspan="3">
 													<table class="table_grid">
 														<tbody>
-															@foreach ($context['lp_languages'] as $key => $lang)
+															@foreach ($languages as $key => $lang)
 																<tr class="windowbg">
 																	<td>
 																		<input
@@ -227,7 +227,7 @@
 						<tr>
 							<td colspan="4">
 								<button type="button" class="button" @click="addNewOption()">
-									<span class="main_icons plus"></span> {{ $txt['lp_plugin_maker']['option_new'] }}
+									<span class="main_icons plus"></span> {{ $pluginTxt['option_new'] }}
 								</button>
 							</td>
 						</tr>
@@ -241,7 +241,7 @@
 		</div>
 		<br class="clear">
 		<div class="centertext">
-			<div class="noticebox">{!! $txt['lp_plugin_maker']['add_info'] !!}</div>
+			<div class="noticebox">{!! $pluginTxt['add_info'] !!}</div>
 			<input type="hidden" name="{{ $context['session_var'] }}" value="{{ $context['session_id'] }}">
 			<input type="hidden" name="seqnum" value="{{ $context['form_sequence_number'] }}">
 			<button type="submit" class="button" name="save" @click="plugin.post($root)">
@@ -256,13 +256,13 @@
 		if (! ["block", "ssi", "games"].some(type => this.value.includes(type))) {
 			document.querySelector("dt.pf_icon").style.display = "none";
 			document.querySelector("dd.pf_icon").style.display = "none";
-			@foreach (array_keys($context['lp_languages']) as $lang)
+			@foreach (array_keys($languages) as $lang)
 			document.querySelector("input[name=\"titles[{{ $lang }}]\"]").style.display = "none";
 			@endforeach
 		} else {
 			document.querySelector("dt.pf_icon").style.display = "block";
 			document.querySelector("dd.pf_icon").style.display = "block";
-			@foreach (array_keys($context['lp_languages']) as $lang)
+			@foreach (array_keys($languages) as $lang)
 			document.querySelector("input[name=\"titles[{{ $lang }}]\"]").style.display = "inline-block";
 			@endforeach
 		}
@@ -271,7 +271,7 @@
 	class PluginMaker extends PortalEntity {
 		handleOptions() {
 			return {
-				options: @json($context['lp_plugin']['options']),
+				options: @json($options),
 				addNewOption() {
 					this.options.push({
 						name: "",

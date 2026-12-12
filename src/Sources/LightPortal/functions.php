@@ -7,12 +7,13 @@
  * @copyright 2019-2026 Bugo
  * @license https://spdx.org/licenses/GPL-3.0-or-later.html GPL-3.0-or-later
  *
- * @version 3.0
+ * @version 3.1
  */
 
 use Bugo\Compat\Config;
 use Bugo\Compat\Lang;
 use Bugo\Compat\Utils;
+use LightPortal\Enums\ContentType;
 use LightPortal\Enums\PortalHook;
 use LightPortal\Events\EventManagerFactory;
 use LightPortal\UI\TemplateLoader;
@@ -30,16 +31,18 @@ function template_lp_blade_wrapper(): void
 function template_lp_portal_above(): void
 {
 	echo TemplateLoader::fromFile('block_view', [
-		'layout' => 'above',
-		'blocks' => Utils::$context['lp_blocks'] ?? [],
+		'layout'       => 'above',
+		'blocks'       => Utils::$context['lp_blocks'] ?? [],
+		'contentTypes' => ContentType::available(),
 	], false);
 }
 
 function template_lp_portal_below(): void
 {
 	echo TemplateLoader::fromFile('block_view', [
-		'layout' => 'below',
-		'blocks' => Utils::$context['lp_blocks'] ?? [],
+		'layout'       => 'below',
+		'blocks'       => Utils::$context['lp_blocks'] ?? [],
+		'contentTypes' => ContentType::available(),
 	], false);
 
 	echo TemplateLoader::fromFile('debug', useSubTemplate: false);

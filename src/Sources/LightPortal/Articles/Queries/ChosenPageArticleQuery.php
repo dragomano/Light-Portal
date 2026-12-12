@@ -7,7 +7,7 @@
  * @copyright 2019-2026 Bugo
  * @license https://spdx.org/licenses/GPL-3.0-or-later.html GPL-3.0-or-later
  *
- * @version 3.0
+ * @version 3.1
  */
 
 namespace LightPortal\Articles\Queries;
@@ -26,6 +26,15 @@ class ChosenPageArticleQuery extends PageArticleQuery
 		$params['selected_pages'] = Setting::get('lp_frontpage_pages', 'array', []);
 
 		parent::init($params);
+	}
+
+	public function getAdjacentPages(int $pageId): array
+	{
+		if (empty($this->params['selected_pages'])) {
+			return [];
+		}
+
+		return parent::getAdjacentPages($pageId);
 	}
 
 	public function getRawData(): iterable

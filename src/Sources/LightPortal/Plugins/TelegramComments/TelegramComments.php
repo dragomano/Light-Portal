@@ -8,13 +8,11 @@
  * @license https://spdx.org/licenses/GPL-3.0-or-later.html GPL-3.0-or-later
  *
  * @category plugin
- * @version 10.02.26
+ * @version 03.12.26
  */
 
 namespace LightPortal\Plugins\TelegramComments;
 
-use Bugo\Compat\Lang;
-use Bugo\Compat\Utils;
 use LightPortal\Enums\PluginType;
 use LightPortal\Plugins\Event;
 use LightPortal\Plugins\Plugin;
@@ -34,9 +32,9 @@ class TelegramComments extends Plugin
 
 	private string $url = 'https://comments.app';
 
-	public function init(): void
+	public function commentProviders(Event $e): void
 	{
-		Lang::setTxt(['lp_comment_block_set', 'telegram'], 'Telegram');
+		$e->args->providers['telegram'] = 'Telegram';
 	}
 
 	public function addSettings(Event $e): void
@@ -65,7 +63,7 @@ class TelegramComments extends Plugin
 			->toArray();
 	}
 
-	public function comments(): void
+	public function comments(Event $e): void
 	{
 		if (Setting::getCommentBlock() !== 'telegram')
 			return;
@@ -73,7 +71,7 @@ class TelegramComments extends Plugin
 		if (empty($this->context['site_id']))
 			return;
 
-		Utils::$context['lp_telegram_comment_block'] = /** @lang text */ '
+		$e->args->html = /** @lang text */ '
 			<div class="telegram_comments windowbg"></div>
 			<script src="https://comments.app/js/widget.js?3"
 				data-comments-app-website="' . $this->context['site_id'] . '"

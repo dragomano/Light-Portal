@@ -64,6 +64,30 @@ it('does not overwrite already downloaded assets', function () {
     expect(file_get_contents($target))->toBe('custom content');
 });
 
+it('publishes bundled assets and refreshes a stale copy in the theme', function () {
+    $source = $this->themeDir . '/plugin/memory.js';
+    $target = $this->themeDir . '/scripts/light_portal/memory/memory.js';
+
+    mkdir(dirname($source), 0755, true);
+    file_put_contents($source, 'built bundle');
+    touch($source, 1200000000);
+
+    $assets = ['scripts' => ['memory' => [['source' => $source]]]];
+
+    $this->handler->prepare($assets);
+
+    expect(file_get_contents($target))->toBe('built bundle')
+        ->and(filemtime($target))->toBe(filemtime($source));
+
+    file_put_contents($source, 'fixed bundle');
+    touch($source, 1100000000);
+
+    $this->handler->prepare($assets);
+
+    expect(file_get_contents($target))->toBe('fixed bundle')
+        ->and(filemtime($target))->toBe(filemtime($source));
+});
+
 it('skips empty asset groups', function () {
     $this->handler->prepare(['css' => [], 'scripts' => [], 'images' => []]);
 
@@ -72,6 +96,7 @@ it('skips empty asset groups', function () {
 
 it('handles existing plugin files for enabled plugins', function () {
     $pluginDir = sys_get_temp_dir() . '/lp_plugin_' . uniqid();
+
     mkdir($pluginDir);
     file_put_contents($pluginDir . '/style.css', 'body { color: red; }');
     file_put_contents($pluginDir . '/script.js', 'console.log(1);');
@@ -91,6 +116,7 @@ it('tracks filemtime for disabled plugins as well', function () {
     Config::$modSettings['lp_enabled_plugins'] = 'OtherPlugin';
 
     $pluginDir = sys_get_temp_dir() . '/lp_plugin_' . uniqid();
+
     mkdir($pluginDir);
     file_put_contents($pluginDir . '/style.css', 'body { color: red; }');
 

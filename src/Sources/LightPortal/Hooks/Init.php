@@ -7,7 +7,7 @@
  * @copyright 2019-2026 Bugo
  * @license https://spdx.org/licenses/GPL-3.0-or-later.html GPL-3.0-or-later
  *
- * @version 3.0
+ * @version 3.1
  */
 
 namespace LightPortal\Hooks;
@@ -31,8 +31,8 @@ class Init
 		Utils::$context['lp_load_time'] ??= microtime(true);
 
 		define('LP_NAME', DateTime::getValueForDate());
-		define('LP_VERSION', '3.0.2');
-		define('LP_PLUGIN_LIST', 'https://github.com/dragomano/Light-Portal/releases/download/v3.0.2/addons.json');
+		define('LP_VERSION', '3.1');
+		define('LP_PLUGIN_LIST', 'https://github.com/dragomano/Light-Portal/releases/download/v3.1/addons.json');
 		define('LP_ADDON_DIR', dirname(__DIR__) . '/Plugins');
 		define('LP_ADDON_URL', Config::$boardurl . '/Sources/LightPortal/Plugins');
 		define('LP_CACHE_TIME', Setting::get('lp_cache_interval', 'int', 72000));

@@ -7,7 +7,7 @@
  * @copyright 2019-2026 Bugo
  * @license https://spdx.org/licenses/GPL-3.0-or-later.html GPL-3.0-or-later
  *
- * @version 3.0
+ * @version 3.1
  */
 
 namespace LightPortal\Validators;
@@ -80,8 +80,9 @@ class PageValidator extends AbstractValidator
 		$this->dispatcher->dispatch(
 			PortalHook::findPageErrors,
 			[
-				'errors' => &$this->errors,
-				'data'   => $this->filteredData,
+				'errors'        => &$this->errors,
+				'errorMessages' => &$this->errorMessages,
+				'data'          => $this->filteredData,
 			]
 		);
 	}

@@ -6,10 +6,12 @@
  * @author Bugo <bugo@dragomano.ru>
  * @copyright 2019-2026 Bugo
  * @license https://spdx.org/licenses/GPL-3.0-or-later.html GPL-3.0-or-later
- * @version 3.0
+ * @version 3.1
  */
 
 namespace LightPortal\DataHandlers\Imports\Database;
+
+use LightPortal\Enums\ContentType;
 
 if (! defined('SMF'))
 	die('No direct access...');
@@ -21,6 +23,13 @@ abstract class AbstractDatabaseBlockImport extends AbstractDatabaseImport
 	protected string $entity = 'blocks';
 
 	abstract protected function getType(mixed $type): string;
+
+	protected function getTypeTitle(mixed $sourceType): string
+	{
+		$type = $this->getType($sourceType);
+
+		return ContentType::getTexts($type)['title'] ?? $type;
+	}
 
 	abstract protected function getPlacement(int $col): string;
 

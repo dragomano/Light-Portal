@@ -100,10 +100,10 @@ it('can get all pages data with real database', function () {
         ->and($data)->toHaveCount(2)
         ->and($data)->toHaveKey(0)
         ->and($data)->toHaveKey(1)
-        ->and($data[0]['title'])->toBe('Test Page 1')
-        ->and($data[1]['title'])->toBe('Test Page 2')
-        ->and($data[0]['num_views'])->toBe(10)
-        ->and($data[1]['num_views'])->toBe(20);
+        ->and($data[0]['title'])->toBe('Test Page 2')
+        ->and($data[1]['title'])->toBe('Test Page 1')
+        ->and($data[0]['num_views'])->toBe(20)
+        ->and($data[1]['num_views'])->toBe(10);
 });
 
 it('can get total count with real database', function () {
@@ -403,8 +403,8 @@ it('filters pages by selected categories', function () {
     expect($data)->toHaveCount(2)
         ->and($data)->toHaveKey(0)
         ->and($data)->toHaveKey(1)
-        ->and($data[0]['title'])->toBe('Page in Category 1')
-        ->and($data[1]['title'])->toBe('Page in Category 2');
+        ->and($data[0]['title'])->toBe('Page in Category 2')
+        ->and($data[1]['title'])->toBe('Page in Category 1');
 });
 
 it('applies base conditions correctly', function () {

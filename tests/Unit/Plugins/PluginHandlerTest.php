@@ -3,12 +3,9 @@
 declare(strict_types=1);
 
 use Bugo\Compat\Config;
-use Bugo\Compat\Lang;
-use Bugo\Compat\Utils;
 use LightPortal\Assets\AssetHandler;
 use LightPortal\Enums\PortalHook;
 use LightPortal\Events\EventManager;
-use LightPortal\Plugins\ConfigHandler;
 use LightPortal\Plugins\Event;
 use LightPortal\Plugins\LangHandler;
 use LightPortal\Plugins\Plugin;
@@ -29,6 +26,12 @@ class TestPluginHandlerContainer
     public function get(string $id): mixed
     {
         return $this->services[$id] ?? null;
+    }
+
+    public function set(string $id, mixed $service): void
+    {
+        $this->services[$id] = $service;
+        AppMockRegistry::set($id, $service);
     }
 
     public function add(string $id): static
@@ -57,17 +60,12 @@ class TestHandlerPlugin extends Plugin
 beforeEach(function () {
     $GLOBALS['prepare_assets_calls'] = 0;
 
-    Lang::$txt['lp_test_handler_plugin'] = [];
-    Utils::$context['lp_test_handler_plugin_plugin'] = [];
-
     Config::$boardurl = 'https://example.com';
 
     $this->plugin = new TestHandlerPlugin();
-    $this->pluginClass = TestHandlerPlugin::class;
 
     $this->manager = mock(EventManager::class);
     $this->assetHandler = mock(AssetHandler::class);
-    $this->configHandler = mock(ConfigHandler::class);
     $this->langHandler = mock(LangHandler::class);
 
     $this->assetHandler->shouldReceive('minify')->byDefault();
@@ -87,13 +85,12 @@ it('does nothing when no plugins are enabled', function () {
     AppMockRegistry::set('', $container);
 
     $this->assetHandler->shouldNotReceive('handle');
-    $this->configHandler->shouldNotReceive('handle');
-    $this->langHandler->shouldNotReceive('handle');
+    $this->langHandler->shouldNotReceive('load');
 
-    $handler = new PluginHandler($this->manager, $this->assetHandler, $this->configHandler, $this->langHandler);
+    new PluginHandler($this->manager, $this->assetHandler, $this->langHandler);
 
-    expect($handler->getLoadedPlugins())->toBe([])
-        ->and(Utils::$context['lp_loaded_addons'])->toBe([])
+    expect(PluginHandler::getLoadedPlugins())->toBe([])
+        ->and(PluginHandler::getLoadedPlugin('test_handler_plugin'))->toBeNull()
         ->and($container->registered)->toBeEmpty();
 });
 
@@ -113,8 +110,7 @@ it('loads enabled plugins and their assets', function () {
         ->with(Mockery::on(
             fn($path) => str_ends_with($path, 'Plugins' . DIRECTORY_SEPARATOR . 'HelloPortal' . DIRECTORY_SEPARATOR)
         ), 'HelloPortal');
-    $this->configHandler->shouldReceive('handle')->once()->with('hello_portal');
-    $this->langHandler->shouldReceive('handle')->once();
+    $this->langHandler->shouldReceive('load')->once()->with(Mockery::type('string'), 'hello_portal')->andReturn([]);
 
     $this->assetHandler->shouldReceive('prepare')
         ->once()
@@ -132,12 +128,12 @@ it('loads enabled plugins and their assets', function () {
     AppMockRegistry::set('', $container);
     AppMockRegistry::set($listenerClass, $this->plugin);
 
-    $handler = new PluginHandler($this->manager, $this->assetHandler, $this->configHandler, $this->langHandler);
+    $handler = new PluginHandler($this->manager, $this->assetHandler, $this->langHandler);
 
     expect($container->registered)->toBe([$listenerClass])
         ->and($GLOBALS['prepare_assets_calls'])->toBe(1)
-        ->and(Utils::$context['lp_loaded_addons'])->toHaveKey('test_handler_plugin')
-        ->and($handler->getLoadedPlugins()['test_handler_plugin']['name'])->toBe('TestHandlerPlugin')
+        ->and(PluginHandler::getLoadedPlugin('test_handler_plugin'))->toBe($this->plugin)
+        ->and(PluginHandler::getLoadedPlugins()['test_handler_plugin']['name'])->toBe('TestHandlerPlugin')
         ->and($handler->getManager())->toBe($this->manager);
 });
 
@@ -152,11 +148,10 @@ it('skips already registered plugins', function () {
     AppMockRegistry::set('', $container);
 
     $this->assetHandler->shouldNotReceive('handle');
-    $this->configHandler->shouldNotReceive('handle');
-    $this->langHandler->shouldNotReceive('handle');
+    $this->langHandler->shouldNotReceive('load');
     $this->manager->shouldNotReceive('addHookListener');
 
-    new PluginHandler($this->manager, $this->assetHandler, $this->configHandler, $this->langHandler);
+    new PluginHandler($this->manager, $this->assetHandler, $this->langHandler);
 
     expect($container->registered)->toBeEmpty()
         ->and($GLOBALS['prepare_assets_calls'])->toBe(0);

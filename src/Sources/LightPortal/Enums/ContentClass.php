@@ -7,7 +7,7 @@
  * @copyright 2019-2026 Bugo
  * @license https://spdx.org/licenses/GPL-3.0-or-later.html GPL-3.0-or-later
  *
- * @version 3.0
+ * @version 3.1
  */
 
 namespace LightPortal\Enums;
@@ -30,6 +30,8 @@ enum ContentClass: string
 	case DESCBOX              = 'descbox';
 	case BBC_CODE             = 'bbc_code';
 	case GENERIC_LIST_WRAPPER = 'generic_list_wrapper';
+	case CONTENT_ACCENT       = 'content_accent';
+	case CONTENT_CONTRAST     = 'content_contrast';
 	case EMPTY                = '';
 
 	public function getList(): string

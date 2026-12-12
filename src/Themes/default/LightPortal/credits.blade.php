@@ -68,7 +68,7 @@
 		@foreach ($context['lp_components'] as $item)
 			<div class="windowbg row center-xs between-md">
 				<div>
-					@empty($item['link']))
+					@empty($item['link'])
 						<span>{{ $item['title'] }}</span>
 					@else
 						<a class="bbc_link" href="{{ $item['link'] }}" target="_blank" rel="noopener">
@@ -80,7 +80,7 @@
 					{{ empty($item['author']) ? '' : '&copy; ' . $item['author'] }}
 
 					@unless (empty($item['license']))
-						@isset ($item['author']))
+						@isset ($item['author'])
 							|
 						@endisset
 						<a href="{{ $item['license']['link'] }}" target="_blank" rel="noopener">

@@ -7,13 +7,17 @@
  * @copyright 2019-2026 Bugo
  * @license https://spdx.org/licenses/GPL-3.0-or-later.html GPL-3.0-or-later
  *
- * @version 3.0
+ * @version 3.1
  */
 
 namespace LightPortal\Enums;
 
 use Bugo\Compat\User;
 use LightPortal\Enums\Traits\HasValues;
+use LightPortal\Events\EventDispatcherInterface;
+use LightPortal\Plugins\LangHandler;
+
+use function LightPortal\app;
 
 enum ContentType: string
 {
@@ -32,6 +36,25 @@ enum ContentType: string
 		];
 
 		return User::$me->is_admin ? $types : array_slice($types, 0, 2);
+	}
+
+	public static function available(): array
+	{
+		$types = self::all();
+
+		app(EventDispatcherInterface::class)->dispatch(
+			PortalHook::contentTypes,
+			['types' => &$types],
+		);
+
+		return $types;
+	}
+
+	public static function getTexts(string $type): array
+	{
+		return self::tryFrom($type) !== null
+			? (array) __('lp_' . $type)
+			: app(LangHandler::class)->getForDisplay($type);
 	}
 
 	public static function icon(string $type): string

@@ -8,7 +8,7 @@
  * @license https://spdx.org/licenses/GPL-3.0-or-later.html GPL-3.0-or-later
  *
  * @category plugin
- * @version 10.02.26
+ * @version 03.12.26
  */
 
 namespace LightPortal\Plugins\TinyPortalMigration;
@@ -29,7 +29,7 @@ if (! defined('LP_NAME'))
 
 class BlockImport extends AbstractDatabaseBlockImport
 {
-	protected string $langKey    = 'lp_tiny_portal_migration';
+	protected string $pluginName = 'tiny_portal_migration';
 
 	protected string $formAction = 'import_from_tp';
 
@@ -72,7 +72,7 @@ class BlockImport extends AbstractDatabaseBlockImport
 		foreach ($result as $row) {
 			$items[$row['id']] = [
 				'id'        => $row['id'],
-				'type'      => __('lp_' . $this->getType($row['type']))['title'],
+				'type'      => $this->getTypeTitle($row['type']),
 				'title'     => $row['title'],
 				'placement' => Utils::$context['lp_block_placements'][$this->getPlacement($row['bar'])],
 			];

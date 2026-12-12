@@ -7,7 +7,7 @@
  * @copyright 2019-2026 Bugo
  * @license https://spdx.org/licenses/GPL-3.0-or-later.html GPL-3.0-or-later
  *
- * @version 3.0
+ * @version 3.1
  */
 
 namespace LightPortal\Assets;
@@ -37,6 +37,15 @@ abstract class AssetCollection
 	{
 		foreach ($filenames as $filename) {
 			$this->add($filename);
+		}
+
+		return $this;
+	}
+
+	public function addBundled(string ...$filenames): static
+	{
+		foreach ($filenames as $filename) {
+			$this->items[] = ['source' => dirname(__DIR__) . '/Plugins/' . $this->pluginName . '/' . $filename];
 		}
 
 		return $this;

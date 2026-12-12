@@ -8,7 +8,7 @@
  * @license https://opensource.org/licenses/MIT MIT
  *
  * @category plugin
- * @version 10.10.26
+ * @version 04.12.26
  */
 
 namespace LightPortal\Plugins\Carve;
@@ -21,22 +21,21 @@ use LightPortal\Plugins\CreditsFactory;
 use LightPortal\Plugins\Event;
 use LightPortal\Plugins\Plugin;
 use LightPortal\Plugins\PluginAttribute;
-use MarkupCarve\Carve\CarveConverter;
-use MarkupCarve\Carve\Event\RenderEvent;
-use MarkupCarve\Carve\Extension\AutolinkExtension;
-use MarkupCarve\Carve\Extension\CodeGroupExtension;
-use MarkupCarve\Carve\Extension\ColorSwatchExtension;
-use MarkupCarve\Carve\Extension\DetailsExtension;
-use MarkupCarve\Carve\Extension\ExternalLinksExtension;
-use MarkupCarve\Carve\Extension\FencedRenderExtension;
-use MarkupCarve\Carve\Extension\GlossaryExtension;
-use MarkupCarve\Carve\Extension\InlineFootnotesExtension;
-use MarkupCarve\Carve\Extension\MathBlockExtension;
-use MarkupCarve\Carve\Extension\SemanticSpanExtension;
-use MarkupCarve\Carve\Extension\SpoilerExtension;
-use MarkupCarve\Carve\Extension\TabNormalizeExtension;
-use MarkupCarve\Carve\Extension\TabsExtension;
-use MarkupCarve\Carve\Node\Inline\Link;
+use MarkupCarve\Carve\Attrs;
+use MarkupCarve\Carve\Carve as CarveEngine;
+use MarkupCarve\Carve\Extension\CodeGroup;
+use MarkupCarve\Carve\Extension\ColorSwatch;
+use MarkupCarve\Carve\Extension\Details;
+use MarkupCarve\Carve\Extension\DocumentTransform;
+use MarkupCarve\Carve\Extension\FencedRender;
+use MarkupCarve\Carve\Extension\Glossary;
+use MarkupCarve\Carve\Extension\MathBlock;
+use MarkupCarve\Carve\Extension\Navigation;
+use MarkupCarve\Carve\Extension\SemanticSpan;
+use MarkupCarve\Carve\Extension\Spoiler;
+use MarkupCarve\Carve\Extension\Tabs;
+use MarkupCarve\Carve\Extension\Transforms;
+use MarkupCarve\Carve\Node;
 
 if (! defined('LP_NAME'))
 	die('No direct access...');
@@ -47,9 +46,19 @@ if (! defined('LP_NAME'))
 #[PluginAttribute(type: PluginType::PARSER)]
 class Carve extends Plugin
 {
-	public function init(): void
+	private const SMF_CLASSES = [
+		'block_quote'     => 'bbc_standard_quote',
+		'code_block'      => 'bbc_code',
+		'heading'         => 'titlebg',
+		'list'            => 'bbc_list',
+		'table'           => 'table_grid',
+		'definition_list' => 'descbox',
+		'image'           => 'bbc_img',
+	];
+
+	public function contentTypes(Event $e): void
 	{
-		Utils::$context['lp_content_types'][$this->name] = $this->getCamelName();
+		$e->args->types[$this->name] = $this->getCamelName();
 	}
 
 	public function parseContent(Event $e): void
@@ -71,109 +80,81 @@ class Carve extends Plugin
 	{
 		require_once __DIR__ . '/vendor/autoload.php';
 
-		$converter = new CarveConverter();
+		$glossary    = Glossary::bundle();
+		$titles      = $this->txt['admonition_titles'] ?? [];
+		$admonitions = new AdmonitionExtension(titles: is_array($titles) ? $titles : []);
 
-		$this->registerExtensions($converter);
-		$this->registerRenderListeners($converter);
-		$this->addOutputTransformers($converter);
+		$smf = new DocumentTransform('lightPortal.smf', function (Node $document) use ($admonitions): Node {
+			$this->applySmfStyles($document, $admonitions);
 
-		return $converter->convert(Utils::htmlspecialcharsDecode($text));
+			return $document;
+		});
+
+		$result = CarveEngine::renderWithDocumentTransforms(
+			Utils::htmlspecialcharsDecode($text),
+			[...$glossary->transforms(), ...Transforms::tabNormalize()->transforms(), $smf],
+			['extensions' => [
+				Navigation::autolink(),
+				Navigation::externalLinks(),
+				$glossary,
+				SemanticSpan::bundle(),
+				ColorSwatch::bundle(),
+				Details::bundle(),
+				Spoiler::bundle(),
+				...Tabs::extensions(true),
+				CodeGroup::bundle(),
+				MathBlock::bundle(),
+				FencedRender::mermaid(),
+				FencedRender::chart(),
+			]],
+		);
+
+		return rtrim($result->html, "\n");
 	}
 
-	private function registerExtensions(CarveConverter $converter): void
+	private function applySmfStyles(Node $node, AdmonitionExtension $admonitions): void
 	{
-		$converter->addExtension(new AutolinkExtension());
-		$converter->addExtension(new ExternalLinksExtension());
-		$converter->addExtension(new InlineFootnotesExtension());
-		$converter->addExtension(new GlossaryExtension());
-		$converter->addExtension(new SemanticSpanExtension());
-		$converter->addExtension(new TabNormalizeExtension());
-		$converter->addExtension(new ColorSwatchExtension());
-		$converter->addExtension(new AdmonitionExtension(titles: $this->admonitionTitles()));
-		$converter->addExtension(new DetailsExtension());
-		$converter->addExtension(new SpoilerExtension());
-		$converter->addExtension(new TabsExtension());
-		$converter->addExtension(new CodeGroupExtension());
-		$converter->addExtension(new MathBlockExtension());
-		$converter->addExtension(FencedRenderExtension::mermaid());
-		$converter->addExtension(FencedRenderExtension::chart());
-	}
+		$class = match ($node->type) {
+			'link',
+			'autolink' => str_starts_with(strtolower($node->f['href'] ?? ''), 'mailto:')
+				? 'bbc_email'
+				: 'bbc_link',
+			default    => self::SMF_CLASSES[$node->type] ?? null,
+		};
 
-	private function registerRenderListeners(CarveConverter $converter): void
-	{
-		$converter->on('render.block_quote', function (RenderEvent $event): void {
-			$event->getNode()->addClass('bbc_standard_quote');
-		});
+		if ($class !== null) {
+			$this->addClass($node, $class);
+		}
 
-		$converter->on('render.code_block', function (RenderEvent $event): void {
-			$node     = $event->getNode();
-			$existing = $node->getAttribute('class') ?? '';
+		$admonitions->format($node);
 
-			$node->setAttribute('class', trim('bbc_code ' . $existing));
-		});
+		$rowClass = match ($node->type) {
+			'table_head' => 'title_bar',
+			'table_body' => 'windowbg',
+			default      => null,
+		};
+		foreach ($node->children ?? [] as $child) {
+			if ($rowClass !== null && $child->type === 'table_row') {
+				$this->addClass($child, $rowClass);
+			}
 
-		$converter->on('render.heading', function (RenderEvent $event): void {
-			$event->getNode()->addClass('titlebg');
-		});
+			$this->applySmfStyles($child, $admonitions);
+		}
 
-		$converter->on('render.list', function (RenderEvent $event): void {
-			$event->getNode()->addClass('bbc_list');
-		});
-
-		$converter->on('render.table', function (RenderEvent $event): void {
-			$event->getNode()->addClass('table_grid');
-		});
-
-		$converter->on('render.definition_list', function (RenderEvent $event): void {
-			$event->getNode()->addClass('descbox');
-		});
-
-		$converter->on('render.image', function (RenderEvent $event): void {
-			$event->getNode()->addClass('bbc_img');
-		});
-
-		$converter->on('render.link', function (RenderEvent $event): void {
-			/** @var Link $node */
-			$node = $event->getNode();
-			$dest = $node->getDestination() ?? '';
-
-			$node->addClass(str_contains($dest, 'mailto:') ? 'bbc_email' : 'bbc_link');
+		// Titles, captions and extension slots can also contain nodes.
+		$fields = $node->f;
+		array_walk_recursive($fields, function (mixed $value) use ($admonitions): void {
+			if ($value instanceof Node) {
+				$this->applySmfStyles($value, $admonitions);
+			}
 		});
 	}
 
-	private function admonitionTitles(): array
+	private function addClass(Node $node, string $class): void
 	{
-		$titles = $this->txt['admonition_titles'] ?? [];
-
-		return is_array($titles) ? $titles : [];
-	}
-
-	private function addOutputTransformers(CarveConverter $converter): void
-	{
-		$converter->addOutputTransformer(function (string $html): string {
-			return preg_replace(
-				'/<li>((?:(?!<\/li>).)*<input type="checkbox"[^>]*>)/',
-				'<li style="list-style: none; margin-left: -20px">$1',
-				$html
-			);
-		});
-
-		$converter->addOutputTransformer(function (string $html): string {
-			$html = preg_replace_callback(
-				'/<thead>(.*?)<\/thead>/s',
-				function (array $m) {
-					return '<thead>' . preg_replace('/<tr>/', '<tr class="title_bar">', $m[1]) . '</thead>';
-				},
-				$html
-			);
-
-			return preg_replace_callback(
-				'/<tbody>(.*?)<\/tbody>/s',
-				function (array $m) {
-					return '<tbody>' . preg_replace('/<tr>/', '<tr class="windowbg">', $m[1]) . '</tbody>';
-				},
-				$html
-			);
-		});
+		$attrs = $node->f['attrs'] ??= new Attrs();
+		if (! in_array($class, $attrs->classes, true)) {
+			array_unshift($attrs->classes, $class);
+		}
 	}
 }

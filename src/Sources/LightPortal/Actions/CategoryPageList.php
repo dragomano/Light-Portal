@@ -7,7 +7,7 @@
  * @copyright 2019-2026 Bugo
  * @license https://spdx.org/licenses/GPL-3.0-or-later.html GPL-3.0-or-later
  *
- * @version 3.0
+ * @version 3.1
  */
 
 namespace LightPortal\Actions;
@@ -22,6 +22,8 @@ use LightPortal\Lists\CategoryList;
 use LightPortal\Utils\Str;
 
 use function LightPortal\app;
+
+use const LP_ACTION;
 
 if (! defined('SMF'))
 	die('No direct access...');
@@ -64,6 +66,15 @@ class CategoryPageList extends AbstractPageList
 			. '?action=admin;area=lp_categories;sa=edit;id=' . $category['id'];
 
 		Utils::$context['canonical_url'] = PortalSubAction::CATEGORIES->url() . ';id=' . $category['id'];
+
+		Utils::$context['lp_category_sort_form'] = [
+			'url'    => Config::$scripturl,
+			'params' => [
+				'action' => LP_ACTION,
+				'sa'     => PortalSubAction::CATEGORIES->value,
+				'id'     => $category['id'],
+			],
+		];
 
 		Utils::$context['robot_no_index'] = true;
 

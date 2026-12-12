@@ -7,7 +7,7 @@
  * @copyright 2019-2026 Bugo
  * @license https://spdx.org/licenses/GPL-3.0-or-later.html GPL-3.0-or-later
  *
- * @version 3.0
+ * @version 3.1
  */
 
 namespace LightPortal\Repositories;
@@ -29,7 +29,7 @@ final class PluginRepository implements PluginRepositoryInterface
 		if ($settings === [])
 			return;
 
-		$replace = $this->sql->replace('lp_plugins')->batch($settings);
+		$replace = $this->sql->replace('lp_plugins')->setConflictKeys(['name', 'config'])->batch($settings);
 
 		$this->sql->execute($replace);
 

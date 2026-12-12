@@ -1,8 +1,8 @@
 @if (empty($comment['can_react']))
-	@foreach ($context['reaction_buttons'] as $button)
-		@isset ($comment['prepared_buttons'][$button['name']])
+	@foreach ($buttons as $button)
+		@isset ($reactions[$button['name']])
 			<span class="reaction_button" title="{{ $button['title'] }}">
-				{{ $button['emoji'] }} {{ $comment['prepared_buttons'][$button['name']] }}
+				{{ $button['emoji'] }} {{ $reactions[$button['name']] }}
 			</span>
 		@endisset
 	@endforeach
@@ -12,8 +12,8 @@
 		buttons: [],
 		reactions: [],
 		init() {
-			this.buttons = @json($context['reaction_buttons']);
-			this.reactions = @json($comment['prepared_reactions']);
+			this.buttons = @json($buttons);
+			this.reactions = @json($reactions);
 			window.commentReactions = window.commentReactions || [];
 			window.commentReactions[{{ $comment['id'] }}] = this;
 		}

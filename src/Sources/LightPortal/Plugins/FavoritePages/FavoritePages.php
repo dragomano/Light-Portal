@@ -192,7 +192,7 @@ class FavoritePages extends Plugin
 
 		$row = $result->current();
 
-		return array_map('intval', json_decode($row['value'] ?? '', true) ?? []);
+		return array_map(intval(...), json_decode($row['value'] ?? '', true) ?? []);
 	}
 
 	private function toggleFavoritePage(int $pageId): void

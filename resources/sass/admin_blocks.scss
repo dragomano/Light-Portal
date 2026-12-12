@@ -1,6 +1,42 @@
 @use 'functions';
 
 #lp_blocks {
+  // Size the page and block type pickers by the space between the portal panels.
+  > form {
+    container: lp-type-picker / inline-size;
+
+    > .row {
+      display: grid;
+      grid-template-columns: repeat(var(--lp-type-picker-columns, 4), minmax(0, 1fr));
+      gap: 1rem;
+      margin-inline: 0;
+
+      @container lp-type-picker (width < 760px) {
+        --lp-type-picker-columns: 3;
+      }
+
+      @container lp-type-picker (width < 570px) {
+        --lp-type-picker-columns: 2;
+      }
+
+      @container lp-type-picker (width < 380px) {
+        --lp-type-picker-columns: 1;
+      }
+
+      > .col-xs-12 {
+        max-inline-size: none;
+        padding-inline: 0;
+      }
+    }
+
+    .item {
+      box-sizing: border-box;
+      block-size: 100%;
+      margin: 0;
+      overflow-wrap: anywhere;
+    }
+  }
+
   .item {
     @include functions.pointer;
     block-size: 96%;

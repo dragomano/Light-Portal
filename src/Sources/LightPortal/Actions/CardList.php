@@ -7,7 +7,7 @@
  * @copyright 2019-2026 Bugo
  * @license https://spdx.org/licenses/GPL-3.0-or-later.html GPL-3.0-or-later
  *
- * @version 3.0
+ * @version 3.1
  */
 
 namespace LightPortal\Actions;
@@ -33,7 +33,18 @@ class CardList implements CardListInterface
 	public function show(PageListInterface $entity): void
 	{
 		$this->prepareSortingOptions($this->article);
-		$this->prepareSorting('card_list_sorting');
+
+		$pageIndexUrl = Utils::$context['canonical_url'];
+
+		if ($entity instanceof CategoryPageList) {
+			Utils::$context['lp_current_sorting'] = $this->resolveSorting(
+				$this->request()->get('sort'), Utils::$context['lp_sorting_options']
+			);
+
+			$pageIndexUrl .= ';sort=' . rawurlencode(Utils::$context['lp_current_sorting']);
+		} else {
+			$this->prepareSorting('card_list_sorting');
+		}
 
 		$start = Str::typed('int', $this->request()->get('start'));
 		$limit = Setting::get('lp_num_items_per_page', 'int', 12);
@@ -44,11 +55,8 @@ class CardList implements CardListInterface
 
 		$articles = $entity->getPages($start, $limit, Utils::$context['lp_current_sorting']);
 
-		Utils::$context['page_index'] = new PageIndex(
-			Utils::$context['canonical_url'], $start, $itemsCount, $limit
-		);
-
-		Utils::$context['start'] = $this->request()->get('start');
+		Utils::$context['page_index'] = new PageIndex($pageIndexUrl, $start, $itemsCount, $limit);
+		Utils::$context['start']      = $this->request()->get('start');
 
 		Utils::$context['lp_frontpage_articles']    = $articles;
 		Utils::$context['lp_frontpage_num_columns'] = $this->front->getNumColumns();

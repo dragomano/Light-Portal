@@ -11,7 +11,8 @@ use LightPortal\Areas\Traits\HasActions;
 use LightPortal\Enums\PluginType;
 use LightPortal\Enums\PortalHook;
 use LightPortal\Events\EventDispatcherInterface;
-use LightPortal\Repositories\PluginRepositoryInterface;
+use LightPortal\Plugins\ConfigHandler;
+use LightPortal\Plugins\Plugin;
 use LightPortal\Utils\FilesystemInterface;
 use LightPortal\Utils\InputFilter;
 use LightPortal\Utils\Language;
@@ -29,15 +30,15 @@ arch()
     ->toUseTraits([HasActions::class, HasCache::class, HasRequest::class, HasResponse::class]);
 
 beforeEach(function () {
-    $this->repository  = mock(PluginRepositoryInterface::class);
-    $this->dispatcher  = mock(EventDispatcherInterface::class);
-    $this->inputFilter = mock(InputFilter::class);
-    $this->requestMock = mock(RequestInterface::class);
+    $this->configHandler = mock(ConfigHandler::class);
+    $this->dispatcher    = mock(EventDispatcherInterface::class);
+    $this->inputFilter   = mock(InputFilter::class);
+    $this->requestMock   = mock(RequestInterface::class);
 
     AppMockRegistry::set(RequestInterface::class, $this->requestMock);
 
     $this->pluginArea = new PluginArea(
-        $this->repository,
+        $this->configHandler,
         $this->dispatcher,
         $this->inputFilter
     );
@@ -204,7 +205,7 @@ describe('PluginArea::performActions()', function () {
 });
 
 describe('PluginArea::getTypes()', function () {
-    it('returns not applicable when snake name is empty', function () {
+    it('returns not applicable when the type is empty', function () {
         Lang::$txt['not_applicable'] = 'N/A';
 
         $types = $this->accessor->callMethod('getTypes', ['']);
@@ -213,31 +214,23 @@ describe('PluginArea::getTypes()', function () {
     });
 
     it('returns single type correctly', function () {
-        Utils::$context['lp_loaded_addons'] = [
-            'test_plugin' => ['type' => 'block'],
-        ];
-
         Utils::$context['lp_plugin_types'] = [
             'block' => 'Block',
         ];
 
-        $types = $this->accessor->callMethod('getTypes', ['test_plugin']);
+        $types = $this->accessor->callMethod('getTypes', ['block']);
 
         expect($types)->toHaveKey('Block')
             ->and($types['Block'])->toBe(' lp_type_block');
     });
 
     it('returns multiple types correctly', function () {
-        Utils::$context['lp_loaded_addons'] = [
-            'test_plugin' => ['type' => 'block article'],
-        ];
-
         Utils::$context['lp_plugin_types'] = [
             'block'   => 'Block',
             'article' => 'Article',
         ];
 
-        $types = $this->accessor->callMethod('getTypes', ['test_plugin']);
+        $types = $this->accessor->callMethod('getTypes', ['block article']);
 
         expect($types)->toHaveKeys(['Block', 'Article'])
             ->and($types['Block'])->toBe(' lp_type_block')
@@ -248,19 +241,18 @@ describe('PluginArea::getTypes()', function () {
 describe('PluginArea::prepareAddonList()', function () {
     it('prepares addon list with correct structure', function () {
         Utils::$context['lp_plugins'] = ['TestPlugin'];
-        Utils::$context['lp_loaded_addons'] = [
-            'test_plugin' => [
-                'type'     => 'block',
-                'saveable' => true,
-            ]
-        ];
+
+        $plugin = mock(Plugin::class);
+        $plugin->type = 'block';
+        $plugin->showSaveButton = true;
+        $plugin->shouldReceive('getCamelName')->andReturn('TestPlugin');
+        $plugin->shouldReceive('getSnakeName')->andReturn('test_plugin');
+        $plugin->shouldReceive('getDisplayTexts')->andReturn(['description' => 'Test plugin description']);
+        AppMockRegistry::set('plugins', [$plugin]);
+        AppMockRegistry::set('plugin.test_plugin', $plugin);
 
         Utils::$context['lp_plugin_types'] = [
             'block' => 'Block',
-        ];
-
-        Lang::$txt['lp_test_plugin'] = [
-            'description' => 'Test plugin description',
         ];
 
         $configVars = [
@@ -286,7 +278,9 @@ describe('PluginArea::prepareAddonList()', function () {
                 'special',
                 'settings',
                 'showSaveButton',
-            ]);
+            ])
+            ->and(Utils::$context['all_lp_plugins'][0]['desc'])->toBe('Test plugin description')
+            ->and(Utils::$context['all_lp_plugins'][0]['types'])->toBe(['Block' => ' lp_type_block']);
     });
 
     it('marks plugin as outdated when version is older', function () {

@@ -8,7 +8,7 @@
  * @license https://opensource.org/licenses/BSD-3-Clause BSD-3-Clause
  *
  * @category plugin
- * @version 05.10.26
+ * @version 03.12.26
  */
 
 namespace LightPortal\Plugins\Markdown;
@@ -53,9 +53,9 @@ if (! defined('LP_NAME'))
 #[PluginAttribute(type: PluginType::PARSER, icon: 'fab fa-markdown')]
 class Markdown extends Plugin
 {
-	public function init(): void
+	public function contentTypes(Event $e): void
 	{
-		Utils::$context['lp_content_types'][$this->name] = 'Markdown';
+		$e->args->types[$this->name] = 'Markdown';
 	}
 
 	public function addSettings(Event $e): void

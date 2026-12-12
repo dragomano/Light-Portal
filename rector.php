@@ -2,6 +2,11 @@
 
 use Rector\Config\RectorConfig;
 use Rector\DeadCode\Rector\If_\UnwrapFutureCompatibleIfPhpVersionRector;
+use Rector\Php71\Rector\BinaryOp\BinaryOpBetweenNumberAndStringRector;
+
+if (! defined('LP_NAME')) {
+	define('LP_NAME', 1);
+}
 
 return RectorConfig::configure()
 	->withPaths([
@@ -12,6 +17,7 @@ return RectorConfig::configure()
 		__DIR__ . '**/Libs/*',
 		__DIR__ . '**/vendor/*',
 		UnwrapFutureCompatibleIfPhpVersionRector::class,
+		BinaryOpBetweenNumberAndStringRector::class,
 	])
 	->withParallel(360)
 	->withIndent(indentChar: "\t")

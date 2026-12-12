@@ -1,3 +1,5 @@
+@php use LightPortal\Enums\ContentType; @endphp
+
 <form action="{{ $context['form_action'] }}" method="post" accept-charset="{{ $context['character_set'] }}">
 	<div class="cat_bar">
 		<h3 class="catbg">{{ $context['page_area_title'] }}</h3>
@@ -37,7 +39,7 @@
 								{{ $data['description'] ?: ($data['titles'][$context['user']['language']] ?? $data['titles'][$language] ?? '') }}
 							</td>
 							<td class="type hidden-xs centertext">
-								{!! $txt['lp_' . $data['type']]['title'] ?? $context['lp_missing_block_types'][$data['type']] !!}
+								{!! ContentType::getTexts($data['type'])['title'] ?? $context['lp_missing_block_types'][$data['type']] ?? htmlspecialchars($data['type'], ENT_QUOTES) !!}
 							</td>
 							<td class="placement centertext">
 								{{ $context['lp_block_placements'][$placement] ?? ($txt['unknown'] . ' (' . $placement . ')') }}
