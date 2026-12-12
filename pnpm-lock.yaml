@@ -42,8 +42,8 @@ importers:
         specifier: ^1.15.7
         version: 1.15.7
       svelecte:
-        specifier: ^5.4.0
-        version: 5.4.0(svelte@5.60.2)
+        specifier: ^5.4.1
+        version: 5.4.1(svelte@5.60.2)
       svelte:
         specifier: ^5.60.2
         version: 5.60.2
@@ -1831,8 +1831,8 @@ packages:
     resolution: {integrity: sha512-uCC2VHvQRYu+lMh4My/sFNmF2klFymLX1wHJeXnbEJERpV/ZsVuonzerjfrGpIGF7LBVa1O7i9kjiWvJiFck8g==}
     engines: {node: '>=0.10.0'}
 
-  svelecte@5.4.0:
-    resolution: {integrity: sha512-on7GHoXkov+7kJSmiAcfK99R0OhXrWoGGyMZStUT/d3RSu9aqckqL/3uzJ4aHX72koEgSSwcX9s7GnQYiCiTwA==}
+  svelecte@5.4.1:
+    resolution: {integrity: sha512-7KPJqjw3OOHvXCHYxf499vCOP9siyFGxzDMTLFqT++cLSy4NiWc9MSBls4z3qmc1F7/9SJFnkBS3aNztUSLYjg==}
     peerDependencies:
       svelte: ^5.2.7
 
@@ -3425,7 +3425,7 @@ snapshots:
 
   strip-bom-string@1.0.0: {}
 
-  svelecte@5.4.0(svelte@5.60.2):
+  svelecte@5.4.1(svelte@5.60.2):
     dependencies:
       svelte: 5.60.2
 

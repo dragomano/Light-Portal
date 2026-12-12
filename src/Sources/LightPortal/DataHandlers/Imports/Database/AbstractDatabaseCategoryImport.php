@@ -6,7 +6,7 @@
  * @author Bugo <bugo@dragomano.ru>
  * @copyright 2019-2026 Bugo
  * @license https://spdx.org/licenses/GPL-3.0-or-later.html GPL-3.0-or-later
- * @version 3.0
+ * @version 3.1
  */
 
 namespace LightPortal\DataHandlers\Imports\Database;

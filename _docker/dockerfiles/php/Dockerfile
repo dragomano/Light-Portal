@@ -38,7 +38,7 @@ RUN set -eux; \
     sh /usr/local/bin/install-smf-languages.sh "$SMF_VERSION_DASH" /var/www/html
 
 RUN curl --fail --show-error -L --retry 5 --retry-delay 5 --max-time 300 \
-    -o /tmp/light_portal.tgz "https://github.com/dragomano/Light-Portal/releases/download/v3.0.2/light_portal_3.0.2_dev_edition.tgz" \
+    -o /tmp/light_portal.tgz "https://github.com/dragomano/Light-Portal/releases/download/v3.1/light_portal_3.1_dev_edition.tgz" \
     && cp /tmp/light_portal.tgz /var/www/html/Packages/light_portal.tgz \
     && tar -xzf /tmp/light_portal.tgz -C /var/www/html --wildcards "Sources/*" "Themes/*" "portal.php" \
     && ls -l /var/www/html \
