@@ -11,12 +11,12 @@ Eklentileri 1 sütun (varsayılan) veya 2 sütun halinde görüntülemek arasın
 
 Eklenti ayarlarını değiştirmek istiyorsanız, eklentinin geçiş düğmesinin yanındaki dişli simgesine tıklayın.
 
-![Manage plugins](manage_plugins.png)
+![Eklentileri yönetme](manage_plugins.png)
 
-## Ek eklentilerin kurulumu
+## Ek eklentilerin kurulumu {#installing-additional-plugins}
 
 Bazı eklentiler portal ile birlikte gelmez, ayrı olarak kurulmaları gerekir. Bu tür eklentiler, indirilebilir ve proje sponsorlarına sunulan bonus eklentiler olarak ikiye ayrılır.
 
-![Download additional plugins](download_plugins.png)
+![Ek eklentileri indirme](download_plugins.png)
 
 Eklenti İçe Aktarma bölümünde ayrı eklenti paketi kurulabilir. Ancak, indirilen arşivden eklenti klasörünü çıkartıp `Sources/LightPortal/Plugins` dizinine de taşıyabilirsiniz.

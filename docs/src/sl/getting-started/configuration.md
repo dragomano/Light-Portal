@@ -14,7 +14,7 @@ Vsake razpoložljive nastavitve ne bomo podrobno opisali, omenili bomo samo najp
 
 V tem razdelku lahko popolnoma prilagodiš začetno stran portala, omogočiš samostojni način in spremeniš dovoljenja uporabnikov za dostop do elementov portala.
 
-### Nastavitve za začetno stran in članke
+### Nastavitve za začetno stran in članke {#settings-for-the-front-page-and-articles}
 
 Za spremembo vsebine začetne strani portala izberi ustrezen način "začetna stran portala":
 
@@ -28,11 +28,11 @@ Za spremembo vsebine začetne strani portala izberi ustrezen način "začetna st
 
 ### Samostojni način
 
-To je način, kjer lahko določiš svojo lastno začetno stran in odstraniš nepotrebne elemente iz glavnega menija (seznam uporabnikov, koledar itd.). Poglej portal.php v korenski mapi foruma za primer.
+V tem načinu lahko določiš lastno začetno stran in iz glavnega menija odstraniš nepotrebne možnosti, na primer seznam članov ali koledar. Za primer si oglej `portal.php` v korenski mapi foruma.
 
 ### Dovoljenja
 
-Tukaj preprosto opredeliš, KDO lahko in KAJ lahko počne z različnimi elementi (bloki in stranmi) portala.
+Določi, kdo lahko dostopa do blokov in strani portala ter kaj lahko z njimi počne.
 
 ## Strani in bloki
 
@@ -42,7 +42,7 @@ V tem razdelku lahko spremeniš splošne nastavitve strani in blokov, ki se upor
 
 V tem razdelku lahko spremeniš nekatere nastavitve obstoječih portalnih plošč in prilagodiš smer blokov v teh ploščah.
 
-![Panels](panels.png)
+![Plošče portala](panels.png)
 
 ## Razno
 
@@ -50,8 +50,8 @@ V tem delu lahko spremeniš različne dodatne nastavitve portala, ki so lahko ko
 
 ### Združljivostni način
 
-- Vrednost parametra **dejanje** portala - to nastavitev lahko spremeniš, da uporabiš Light Portal v kombinaciji z drugimi podobnimi modifikacijami. Potem se bo začetna stran odprla na določenem naslovu.
-- Parameter \*\*stran \*\* za strani portala - glej zgoraj. Podobno za strani portala - spremeni parameter in odpirale se bodo z različnimi URL-ji.
+- Spremeni parameter `action`, če želiš Light Portal uporabljati skupaj s podobnimi razširitvami. Začetna stran se bo odprla na navedenem naslovu.
+- Tako kot pri parametru `action` lahko spremeniš parameter `page`, da se strani portala odpirajo na drugih naslovih URL.
 
 ### Vzdrževanje
 

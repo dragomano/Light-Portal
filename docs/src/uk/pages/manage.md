@@ -5,11 +5,11 @@ order: 1
 
 # Керування сторінками
 
-This section shows all the pages you've created that you can edit. You can search for them by their title or slug.
+Тут показано створені вами сторінки, які ви можете редагувати. Шукайте за заголовком або слагом. Список фільтрується під час введення без перезавантаження й показує кількість збігів. `*` відповідає довільному тексту, а `?` — одному символу. Наприклад, `col*r` знайде `color-conversion`. Решта символів, зокрема `%` і `_`, шукаються буквально.
 
-Each page shows its ID, creation or last updated date, view count, comment count, page type, slug, and title. You also see a list of actions you can do with it.
+Для кожної сторінки показано ID, дату створення або останнього оновлення, кількість переглядів і коментарів, тип, слаг і заголовок, а також доступні дії.
 
-![Manage pages](manage_pages.png)
+![Керування сторінками](manage_pages.png)
 
 Наступні дії доступні для кожної сторінки:
 
@@ -17,4 +17,4 @@ Each page shows its ID, creation or last updated date, view count, comment count
 - Редагувати - змінити вибрану сторінку
 - Видалити
 
-Масові дії з сторінками також доступні.
+Доступні масові дії зі сторінками. Позначте потрібні сторінки прапорцями, виберіть зміну стану або видалення й застосуйте дію. Список оновиться одразу без перезавантаження.

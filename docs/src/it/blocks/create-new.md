@@ -1,11 +1,11 @@
 ---
-description: Breve descrizione dell'interfaccia di creazione del plugin
+description: Breve descrizione dell’interfaccia di creazione dei blocchi
 order: 2
 ---
 
 # Aggiungi blocco
 
-Per aggiungere un blocco, fai clic su di esso. Inizialmente, è possibile creare blocchi di tre tipi: PHP, HTML e BBCode. Se hai vuoi altri, [abilita i plugin necessari] (../plugins/manage) di tipo `blocco`.
+Per aggiungere un blocco, selezionane il tipo nel menu di creazione. Puoi [abilitare plugin](../plugins/manage) che aggiungono tipi di blocco o formati di contenuto.
 
 A seconda del tipo di blocco saranno disponibili diverse impostazioni, suddivise in diverse schede.
 
@@ -35,11 +35,11 @@ I blocchi dei plugin estendono la funzionalità. Esempi:
 
 Qui puoi configurare:
 
-- title
-- note
+- titolo
+- nota
 - contenuto (solo per alcuni blocchi)
 
-![Content tab](content_tab.png)
+![Scheda contenuto](content_tab.png)
 
 ## Scheda accesso e posizionamento
 
@@ -49,18 +49,18 @@ Qui puoi configurare:
 - permessi
 - aree di visualizzazione
 
-![Access tab](access_tab.png)
+![Scheda accesso e posizionamento](access_tab.png)
 
 ## Scheda Aspetto
 
-Qui è possibile configurare le opzioni di aspetto del blocco.
+Se il tipo di blocco lo consente, usa **Classe CSS del titolo** e **Classe CSS del contenuto** per formattare intestazione e corpo. Entrambi i selettori includono stili di accento e contrasto.
 
-![Appearance tab](appearance_tab.png)
+![Scheda aspetto](appearance_tab.png)
 
 ## Messa a punto
 
 Miglioramenti specifici del blocco sono generalmente disponibili nella scheda **Messa a punto**.
 
-![Tuning tab](tuning_tab.png)
+![Scheda di configurazione](tuning_tab.png)
 
 I plugin possono aggiungere le proprie personalizzazioni a ciascuna di queste sezioni, a seconda delle intenzioni degli sviluppatori.

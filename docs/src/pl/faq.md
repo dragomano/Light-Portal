@@ -125,9 +125,8 @@ Sprawdź:
 
 ### Błędy po aktualizacji
 
-1. Wyczyść pamięć podręczną forum i pamięć podręczną przeglądarki
-2. Włącz cotygodniową optymalizację tabeli w zakładce **Różne** w ustawieniach portalu
-3. W razie potrzeby zainstaluj ponownie lub zaktualizuj wtyczki
+1. Sprawdź, czy Light Portal i zainstalowane wtyczki zostały [zaktualizowane razem](./getting-started/updating.md).
+2. Wyczyść pamięć podręczną forum i przeglądarki.
 
 ### Gdzie mogę znaleźć dzienniki błędów?
 

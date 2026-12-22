@@ -1,20 +1,20 @@
 ---
-description: Beschrijving van het plugin beheer gebied
+description: Beschrijving van het scherm voor blokbeheer
 order: 1
 ---
 
 # Beheer blokken
 
-This section shows all the portal blocks that are set up, whether they're enabled or disabled. The blocks are sorted by panel.
+Dit onderdeel toont alle ingestelde blokken, actief en inactief, gegroepeerd per paneel.
 
-For each block, we see its icon, title or description, type, output panel, priority, and a list of available actions.
+Per blok zie je het pictogram, de titel of beschrijving, het type, het paneel, de prioriteit en de beschikbare acties.
 
-![Manage blocks](manage_blocks.png)
+![Blokken beheren](manage_blocks.png)
 
-De volgende acties zijn voor elke pagina beschikbaar:
+De volgende acties zijn voor elk blok beschikbaar:
 
 - Wijziging van prioriteit - binnen elk paneel kunt u een individuele volgorde van blokken instellen
 - Status in-/uitschakelen (inschakelen of uitschakelen)
-- Kopieer - maak een nieuw blok aan dat de huidige
+- Kopiëren — maak een kopie van het huidige blok
 - Bewerken - wijzig de instellingen van een specifiek blok
 - Verwijderen

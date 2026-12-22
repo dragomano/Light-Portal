@@ -1,66 +1,66 @@
 ---
-description: Brève description de l'interface de création de plugin
+description: Présentation de l’interface de création des blocs
 order: 2
 ---
 
 # Ajouter un plugin
 
-Pour ajouter un bloc, il suffit de cliquer dessus. Au départ, vous pouvez créer des blocs de trois types : PHP, HTML et BBCode. Si vous avez besoin d'autres, activez d'abord [les plugins nécessaires](../plugins/manage) de type `block`.
+Pour ajouter un bloc, sélectionnez son type dans le menu de création. Vous pouvez [activer des plugins](../plugins/manage) qui ajoutent des types de blocs ou des formats de contenu.
 
 Selon le type de bloc, divers paramètres seront disponibles, répartis entre différents onglets.
 
-## Block types
+## Types de blocs
 
-### Built-in content types
+### Formats de contenu intégrés
 
-- **BBC**: Allows BBCode markup for content
-- **HTML**: Raw HTML content
-- **PHP**: Executable PHP code (admin only)
+- **BBC** — Contenu avec balisage BBCode
+- **HTML** — Contenu HTML brut
+- **PHP** — Code PHP exécutable (administrateurs uniquement)
 
-### Plugin-based blocks
+### Blocs ajoutés par les plugins
 
-Blocks from plugins extend functionality. Examples:
+Les blocs fournis par les plugins enrichissent le portail. Quelques exemples.
 
-- **Markdown**: Enables Markdown syntax for content
-- **ArticleList**: Displays articles from topics/pages with customizable display options
-- **Calculator**: Interactive calculator widget
-- **BoardStats**: Forum board statistics
-- **News**: Latest announcements
-- **Polls**: Active forum polls
-- **RecentPosts**: Recent forum activity
-- **UserInfo**: Current user details
-- **WhosOnline**: Online users list
+- **Markdown** — Prend en charge la syntaxe Markdown
+- **ArticleList** — Affiche des articles issus de sujets ou de pages avec des options de présentation
+- **Calculator** — Calculatrice interactive
+- **BoardStats** — Statistiques des sections du forum
+- **News** — Dernières annonces
+- **Polls** — Sondages actifs du forum
+- **RecentPosts** — Activité récente du forum
+- **UserInfo** — Informations sur l’utilisateur actuel
+- **WhosOnline** — Liste des utilisateurs en ligne
 
-## Content tab
+## Contenu
 
-Ici, vous pouvez configurer :
+Vous pouvez configurer les éléments suivants.
 
 - titre
-- note
+- remarque
 - contenu (pour certains blocs seulement)
 
-![Content tab](content_tab.png)
+![Onglet Contenu](content_tab.png)
 
-## Onglet d'accès et de placement
+## Accès et placement
 
-Ici, vous pouvez configurer :
+Vous pouvez configurer les éléments suivants.
 
-- placement
+- emplacement
 - Permissions
 - Zones
 
-![Access tab](access_tab.png)
+![Onglet Accès et placement](access_tab.png)
 
-## Onglet Apparence
+## Apparence
 
-Here you can configure the block appearance options.
+Si le type de bloc le permet, utilisez **Classe CSS du titre** et **Classe CSS du contenu** pour mettre en forme l’en-tête et le corps. Chaque liste propose des styles d’accent et de contraste.
 
-![Appearance tab](appearance_tab.png)
+![Onglet Apparence](appearance_tab.png)
 
-## Tuning tab
+## Réglages
 
 Les tuners spécifiques aux blocs sont généralement disponibles sur l'onglet **Réglage**.
 
-![Tuning tab](tuning_tab.png)
+![Onglet Réglages](tuning_tab.png)
 
 Les plugins peuvent ajouter leurs propres personnalisations à chacune de ces sections, selon les intentions des développeurs.

@@ -14,9 +14,9 @@ Non verranno descritte nel dettaglio ciascuna delle impostazioni disponibili, ve
 
 In questa sezione è possibile personalizzare completamente il frontpage, abilitare la modalità standalone e modificare le autorizzazioni utenti per accedere agli elementi del portale.
 
-### Impostazioni per frontpage e articoli
+### Impostazioni per frontpage e articoli {#settings-for-the-front-page-and-articles}
 
-Per modificare il contenuto della home page del portale, selezionare la modalità desiderata per il "frontage":
+Per cambiare il contenuto della pagina iniziale, seleziona la modalità desiderata nell’impostazione della pagina iniziale del portale.
 
 - Disabilitato
 - Pagina specifica (verrà visualizzata solo la pagina selezionata)
@@ -32,7 +32,7 @@ Questa è una modalità in cui puoi specificare la tua home page e rimuovere voc
 
 ### Permessi
 
-Qui riporti semplicemente CHI può e COSA può fare con i vari elementi (blocchi e pagine) del portale.
+Definisci chi può accedere ai blocchi e alle pagine del portale e quali azioni può eseguire.
 
 ## Pagine e blocchi
 
@@ -42,7 +42,7 @@ In questa sezione puoi modificare le impostazioni generali delle pagine e dei bl
 
 In questa sezione puoi modificare alcune impostazioni per i pannelli del portale e personalizzare la direzione dei blocchi.
 
-![Panels](panels.png)
+![Pannelli del portale](panels.png)
 
 ## Varie
 
@@ -50,8 +50,8 @@ In questa sezione puoi modificare varie impostazioni ausiliarie del portale, che
 
 ### Modalità di compatibilità
 
-- Il valore del parametro **action** del portale - ​puoi modificare questo valore per utilizzare Light Portal insieme ad altre modifiche simili e non avere conflitti. ​ Quindi si aprirà la home page all'indirizzo specificato.
-- Il valore del parametro **page** per le pagine del portale - vedi sopra. Allo stesso modo, per le pagine del portale - modifica il valore e si apriranno con URL differenti.
+- Modifica il parametro `action` per usare Light Portal insieme ad altre modifiche simili. La pagina iniziale si aprirà all’indirizzo indicato.
+- Come per `action`, modifica il parametro `page` per aprire le pagine del portale a URL diversi.
 
 ### Manutenzione
 

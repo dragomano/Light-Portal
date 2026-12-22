@@ -7,51 +7,65 @@ order: 2
 
 Les plugins sont les extensions qui étendent les capacités du portail Lumière. Pour créer votre propre plugin, suivez les instructions ci-dessous.
 
-## PluginType enum
+## Énumération PluginType
 
-For better type safety and IDE support, you can use the `PluginType` enum instead of string values for the `type` parameter:
+Utilisez des valeurs de `PluginType` dans `PluginAttribute`. Passez une valeur ou un tableau à `type`. Sans type déclaré ou hérité, le plugin utilise `PluginType::OTHER`.
 
 ```php
 use LightPortal\Enums\PluginType;
+use LightPortal\Plugins\Plugin;
 use LightPortal\Plugins\PluginAttribute;
 
-// Instead of: #[PluginAttribute(type: 'editor')]
-#[PluginAttribute(type: PluginType::EDITOR)]
-
-// Instead of: #[PluginAttribute(type: 'block')]
-#[PluginAttribute(type: PluginType::BLOCK)]
-
-// Instead of: #[PluginAttribute(type: 'other')]
-#[PluginAttribute(type: PluginType::OTHER)]
-
-// Or simply omit the type parameter since OTHER is default:
-#[PluginAttribute]
+#[PluginAttribute(type: PluginType::PARSER)]
+class MyFormat extends Plugin
+{
+    // Implémentez ici les hooks contentTypes et parseContent.
+}
 ```
 
-Available PluginType values:
+Valeurs disponibles de PluginType
 
-- `PluginType::ARTICLE` - For processing article content
-- `PluginType::BLOCK` - For blocks
-- `PluginType::BLOCK_OPTIONS` - For block options
-- `PluginType::COMMENT` - For comment systems
-- `PluginType::EDITOR` - For editors
-- `PluginType::FRONTPAGE` - For frontpage modifications
-- `PluginType::GAMES` - For games
-- `PluginType::ICONS` - For icon libraries
-- `PluginType::IMPEX` - For import/export
-- `PluginType::OTHER` - Default type (can be omitted)
-- `PluginType::PAGE_OPTIONS` - For page options
-- `PluginType::PARSER` - For parsers
-- `PluginType::SEO` - For SEO
-- `PluginType::SSI` - For blocks with SSI functions
+- `PluginType::ARTICLE` — Traitement du contenu des articles
+- `PluginType::BLOCK` — Blocs
+- `PluginType::BLOCK_OPTIONS` — Options des blocs
+- `PluginType::COMMENT` — Systèmes de commentaires
+- `PluginType::EDITOR` — Éditeurs
+- `PluginType::FRONTPAGE` — Modifications de l’accueil
+- `PluginType::GAMES` — Jeux
+- `PluginType::ICONS` — Bibliothèques d’icônes
+- `PluginType::IMPEX` — Importation et exportation
+- `PluginType::OTHER` — Type par défaut, facultatif
+- `PluginType::PAGE_OPTIONS` — Options des pages
+- `PluginType::PARSER` — Analyseurs de contenu
+- `PluginType::SEO` — Référencement
+- `PluginType::SSI` — Blocs utilisant des fonctions SSI
 
-For plugins extending `Block`, `Editor`, `GameBlock`, or `SSIBlock` classes, the type is automatically inherited and doesn't need to be specified explicitly.
+Les plugins qui étendent `Block`, `Editor`, `GameBlock` ou `SSIBlock` héritent automatiquement du type. Il est donc inutile de déclarer le type explicitement.
+
+## Compiler les blocs de jeux
+
+Light Portal installe les paquets publiés `@dragomano/memory-game` et `@dragomano/chess-board` aux versions fixées dans `pnpm-lock.yaml`. Leurs interfaces sont maintenues dans les dépôts [Memory](https://github.com/dragomano/memory-game) et [ChessBoard](https://github.com/dragomano/chess-board).
+
+Depuis la racine du dépôt Light Portal, exécutez ces commandes pour installer les dépendances et compiler les fichiers destinés au forum.
+
+```sh
+pnpm install --frozen-lockfile
+pnpm run build:apps
+```
+
+La compilation assemble les adaptateurs et les jeux dans `src/Sources/LightPortal/Plugins/Memory` et `src/Sources/LightPortal/Plugins/ChessBoard`. ChessBoard comprend les styles, les sprites SVG, le worker Stockfish et le fichier WASM.
+
+Pour une mise à jour manuelle, copiez les fichiers générés et les changements PHP aux chemins correspondants sous `Sources/LightPortal` sur le forum. Les plugins enregistrent les fichiers intégrés via [`addBundled()`](./all-hooks.md#prepareassets), qui actualise les copies du thème par défaut au chargement des plugins actifs.
+
+Modifiez les textes en jeu dans les JSON de `locales/` du dépôt de chaque jeu. Les noms, les descriptions et les libellés de réglages des blocs se trouvent dans `langs/` des plugins PHP. Le portail fournit la langue et les réglages des blocs au montage des interfaces.
 
 :::info Note
 
-Tu peux utiliser le **PluginMaker** comme aide pour créer tes propres plugins. Téléchargez et activez-le sur la page _Admin -> Paramètres du portail -> Plugins_.
+Installez et activez **PluginMaker**, puis ouvrez **Portail → Plugins → Ajouter un plugin** pour créer un squelette.
 
-![Create a new plugin with PluginMaker](create_plugin.png)
+![Créer un plugin avec PluginMaker](create_plugin.png)
+
+Les erreurs du formulaire, comme un nom vide ou déjà utilisé, s’affichent juste au-dessus sans recharger la page.
 
 :::
 
@@ -73,7 +87,7 @@ Actuellement, les types de plugins suivants sont disponibles :
 | `icons`                         |                    Plugins qui ajoutent de nouvelles bibliothèques d'icônes pour remplacer les éléments de l'interface ou pour les en-têtes de blocs |
 | `seo`                           |                                             Plugins qui affectent d'une manière ou d'une autre la visibilité du forum sur le réseau. |
 | `other`                         |                                                                      Les plugins qui ne sont liés à aucune des catégories ci-dessus. |
-| `games`                         |                                                                           Plugins that typically add a block with some kind of game. |
+| `games` | Plugins qui ajoutent généralement un bloc de jeu. |
 
 ## Création d'un répertoire de plugins
 
@@ -110,10 +124,22 @@ class HelloWorld extends Plugin
         echo 'Hello world!';
     }
 
-    // Other hooks and custom methods
+    // Autres hooks et méthodes personnalisées
 }
 
 ```
+
+## Paramètres et traductions du plugin
+
+Lisez les paramètres enregistrés dans `$this->context`. Déclarez les champs dans [addSettings](./all-hooks.md#addsettings) et utilisez `$this->addDefaultValues()` pour enregistrer les valeurs par défaut manquantes.
+
+Chaque fichier dans `langs/` renvoie un tableau de traductions. Le portail charge `langs/english.php` comme base et applique les traductions de l’utilisateur par-dessus. Le catalogue obtenu se lit via `$this->txt`.
+
+Redéfinissez `getDisplayTexts()` pour mettre en forme libellés ou notes. Partez de `parent::getDisplayTexts()` et retournez le tableau mis à jour. Un gestionnaire distinct peut lire les paramètres avec `app(ConfigHandler::class)->get($pluginName)` et les traductions avec `app(LangHandler::class)->get($pluginName)`. Ces services appartiennent à `LightPortal\Plugins` et `$pluginName` est le nom en snake_case.
+
+Passez les paramètres et les traductions aux modèles comme paramètres de vue. L’exemple Blade ci-dessous utilise `$pluginTxt` pour les traductions.
+
+Enregistrez un analyseur via [contentTypes](./all-hooks.md#contenttypes) et un fournisseur de commentaires via [commentProviders](./all-hooks.md#commentproviders).
 
 ## SSI
 
@@ -147,9 +173,9 @@ class TopTopics extends SsiBlock
 }
 ```
 
-## Blade templates
+## Modèles Blade {#blade-templates}
 
-Your plugin can use a template with Blade markup. Par exemple :
+Le plugin peut utiliser un modèle écrit en syntaxe Blade. En voici un exemple.
 
 ```php:line-numbers {16,20}
 <?php declare(strict_types=1);
@@ -171,27 +197,28 @@ class Calculator extends Block
 
     public function prepareContent(Event $e): void
     {
-        echo $this->view(params: ['id' => $e->args->id]);
+        echo $this->view(params: ['id' => $e->args->id, 'pluginTxt' => $this->txt]);
     }
 }
 ```
 
-**Instructions:**
+**Instructions**
 
-1. Create the `views` subdirectory inside your plugin directory if it doesn't exist.
-2. Create the file `default.blade.php` with the following content:
+1. Créez le sous-dossier `views` dans le dossier du plugin si nécessaire.
+2. Définissez la traduction `title` dans `langs/english.php`.
+3. Créez `views/default.blade.php` avec le contenu suivant.
 
 ```blade
 <div class="some-class-{{ $id }}">
-    {{-- Your blade markup --}}
+    {{ $pluginTxt['title'] }}
 </div>
 
 <style>
-// Your CSS
+/* Votre code CSS */
 </style>
 
 <script>
-// Your JS
+// Votre code JavaScript
 </script>
 ```
 
@@ -233,9 +260,11 @@ class CarbonDate extends Plugin
       "nesbot/carbon": "^3.0"
     },
     "config": {
-      "optimize-autoloader": true
+      "optimize-autoloader": true,
+      "platform": {
+        "php": "8.2"
+      }
     }
 }
 ```
-
 :::

@@ -34,7 +34,7 @@ Light Portal hakkında çok sorulan soruların cevapları burada.
 Evet, iki portalı birleştirmeyi deneyebilirsiniz.
 
 1. Önceki portalı kaldırmadan Light Portal'ı kurun
-2. **Ayarlar** → **Diğer/çeşitli** bölümüne gidin ve `action`/`sayfa` parametrelerini diğer portaldan farklı olacak şekilde ayarlayın.
+2. **Ayarlar** → **Diğer/çeşitli** bölümüne gidin ve `action`/`page` parametrelerini diğer portaldan farklı olacak şekilde ayarlayın.
 
 ---
 
@@ -125,9 +125,8 @@ Kontrol Edin:
 
 ### Güncellemeden sonra oluşan hatalar
 
-1. Forum önbelleği ve tarayıcı öncelleğini temizleyin
-2. Portal ayarlarında **Çeşitli/diğer** sekmesinde haftalık tablo iyileştirmelerini etkinleştirin
-3. Gerekiyorsa eklentileri yeniden kurun/güncelleyin
+1. Light Portal ile yüklü eklentilerin [birlikte güncellendiğini](./getting-started/updating.md) doğrulayın.
+2. Forum ve tarayıcı önbelleğini temizleyin.
 
 ### Hata günlüklerini nerede bulabilirim?
 

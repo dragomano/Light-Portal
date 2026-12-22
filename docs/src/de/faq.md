@@ -1,78 +1,78 @@
 ---
-title: FAQ
-description: Frequently Asked Questions about Light Portal
+title: Häufig gestellte Fragen
+description: Häufig gestellte Fragen — Light Portal
 ---
 
-# Frequently Asked Questions
+# Häufig gestellte Fragen
 
-Here are answers to the most popular questions about Light Portal.
+Hier finden Sie Antworten auf häufige Fragen zu Light Portal.
 
-## General questions
+## Allgemeine Fragen
 
-### Which versions of SMF are supported?
+### Welche SMF-Versionen werden unterstützt?
 
-See [Installation](./getting-started/installation.md).
+Siehe [Installation](./getting-started/installation.md).
 
-### Where can I download Light Portal?
+### Wo kann ich Light Portal herunterladen?
 
-See [Installation](./getting-started/installation.md).
+Siehe [Installation](./getting-started/installation.md).
 
 ---
 
-## Installation and Setup
+## Installation und Einrichtung
 
-### How do I install Light Portal?
+### Wie installiere ich Light Portal?
 
-See [Installation](./getting-started/installation.md).
+Siehe [Installation](./getting-started/installation.md).
 
-### How do I make the portal the front page?
+### Wie mache ich das Portal zur Startseite?
 
-See [Portal Settings](./getting-started/configuration#settings-for-the-front-page-and-articles).
+Siehe [Portaleinstellungen](./getting-started/configuration.md#settings-for-the-front-page-and-articles).
 
-### Can I use Light Portal alongside another portal?
+### Kann ich Light Portal zusammen mit einem anderen Portal verwenden?
 
-Yes, you can try combining two portals.
+Sie können den Betrieb beider Portale ausprobieren.
 
-1. Install Light Portal without removing the previous portal
-2. Go to **Settings** → **Miscellaneous** and change the `action`/`page` parameters to differ from the other portal
+1. Installieren Sie Light Portal zusätzlich zum bisherigen Portal.
+2. Öffnen Sie **Einstellungen → Sonstiges** und wählen Sie für `action` und `page` andere Werte als im bisherigen Portal.
 
 ---
 
 ## Seiten
 
-### How do I create a new page?
+### Wie erstelle ich eine Seite?
 
-See [Add Page](./pages/create-new.md).
+Siehe [Seite hinzufügen](./pages/create-new.md).
 
-### How do I configure SEO for pages?
+### Wie richte ich SEO für Seiten ein?
 
-See [SEO Tab](./pages/create-new#seo-tab).
+Siehe [SEO-Reiter](./pages/create-new.md#seo-tab).
 
-### What are categories and tags?
+### Was sind Kategorien und Tags?
 
-See [Glossary](./glossary.md)
+Siehe [Glossar](./glossary.md).
 
-You can create categories in **Portal** → **Categories** and tags in **Portal** → **Tags**.
+Erstellen Sie Kategorien unter **Portal → Kategorien** und Tags unter **Portal → Tags**.
 
 ---
 
 ## Blöcke
 
-### How do I add a block?
+### Wie füge ich einen Block hinzu?
 
-See [Add Block](./blocks/create-new.md).
+Siehe [Block hinzufügen](./blocks/create-new.md).
 
-### How do I reorder blocks?
+### Wie ordne ich Blöcke neu an?
 
-In the block management section, drag blocks to the desired order.
+Ziehen Sie die Blöcke in der Blockverwaltung an die gewünschte Stelle.
 
-### Can I use JavaScript in blocks?
+### Kann ich JavaScript in Blöcken verwenden?
 
-Yes, use an HTML-type block for this.
+Ja, verwenden Sie einen HTML-Block.
 
-:::warning Warning
+:::warning Warnung
 
-Be careful with external scripts — they can slow down page loading or create security vulnerabilities.
+Externe Skripte können das Laden verlangsamen oder Sicherheitslücken verursachen.
 
 :::
 
@@ -80,79 +80,78 @@ Be careful with external scripts — they can slow down page loading or create s
 
 ## Plugins
 
-### What are plugins?
+### Was sind Plugins?
 
-Plugins extend Light Portal functionality. They can add new block types, integrate with other modifications, and provide additional features.
+Plugins erweitern Light Portal um Blocktypen, Anbindungen an andere Modifikationen und zusätzliche Funktionen.
 
-See [Manage Plugins](./plugins/manage.md) for details.
+Siehe [Plugins verwalten](./plugins/manage.md).
 
-### How do I install an additional plugin?
+### Wie installiere ich weitere Plugins?
 
-See [Installing additional plugins](./plugins/manage#installing-additional-plugins).
-
----
-
-## Design and Themes
-
-### How do I change the portal appearance?
-
-Light Portal uses the same theme as the rest of the forum. However, you can change the front page layout.
-
-1. **CSS**: Create a file `portal_custom.css` in the `Themes/default/css` folder
-2. **Layouts**: Create a custom front page layout in the `Themes/default/portal_layouts` folder
-
-See [Create Custom Layouts](./how-to/create-layout.md) for details.
+Siehe [Weitere Plugins installieren](./plugins/manage.md#installing-additional-plugins).
 
 ---
 
-## Troubleshooting
+## Design und Themes
 
-### Page isn't displaying
+### Wie ändere ich das Aussehen des Portals?
 
-Check:
+Light Portal verwendet das Forum-Theme. Das Layout der Startseite lässt sich anpassen.
 
-1. Page status (enabled/disabled)
-2. Correct URL (slug)
-3. Visibility settings (Access and placement tab in page settings)
+1. Erstellen Sie `portal_custom.css` in `Themes/default/css`.
+2. Erstellen Sie ein eigenes Startseitenlayout in `Themes/default/portal_layouts`.
 
-### Block isn't displaying
-
-Check:
-
-1. Whether the block is enabled
-2. Which panel it is assigned to
-3. Visibility settings (Access and placement tab in block settings)
-
-### Errors after update
-
-1. Clear the forum cache and browser cache
-2. Enable weekly table optimization in the **Miscellaneous** tab in portal settings
-3. Reinstall/update plugins if necessary
-
-### Where can I find error logs?
-
-Light Portal logs are in the standard SMF logs. You can also enable debug mode in the portal settings.
+Siehe [Eigene Layouts erstellen](./how-to/create-layout.md).
 
 ---
 
-## Development
+## Fehlerbehebung
 
-### How do I create my own plugin?
+### Eine Seite wird nicht angezeigt
 
-See [Add Plugin](./plugins/create-new.md).
+Prüfen Sie Folgendes.
 
-### Where can I find documentation on hooks?
+1. Seitenstatus (aktiviert oder deaktiviert)
+2. Korrekte URL und Slug
+3. Sichtbarkeit im Reiter für Zugriff und Platzierung
 
-See [Portal Hooks](./plugins/all-hooks.md).
+### Ein Block wird nicht angezeigt
+
+Prüfen Sie Folgendes.
+
+1. Ist der Block aktiviert?
+2. Welchem Panel ist er zugeordnet?
+3. Sichtbarkeit im Reiter für Zugriff und Platzierung des Blocks
+
+### Fehler nach der Aktualisierung
+
+1. Prüfen Sie, ob Light Portal und die installierten Plugins [gemeinsam aktualisiert wurden](./getting-started/updating.md).
+2. Leeren Sie den Cache des Forums und des Browsers.
+
+### Wo sind die Fehlerprotokolle?
+
+Light Portal verwendet die regulären SMF-Protokolle. Den Debugmodus können Sie in den Portaleinstellungen aktivieren.
 
 ---
 
-## Need Help?
+## Entwicklung
 
-If you didn't find the answer to your question:
+### Wie erstelle ich ein eigenes Plugin?
 
-1. Search the [support forum](https://www.simplemachines.org/community/index.php?topic=572393.0)
-2. Create a new post describing your problem
-3. Attach screenshots and error logs
+Siehe [Plugin hinzufügen](./plugins/create-new.md).
 
-Or use the comment section right on this page.
+### Wo sind die Hooks dokumentiert?
+
+Siehe [Portal-Hooks](./plugins/all-hooks.md).
+
+---
+
+## Brauchen Sie Hilfe?
+
+Wenn hier keine Antwort steht, gehen Sie wie folgt vor.
+
+1. Suchen Sie im [Supportforum](https://www.simplemachines.org/community/index.php?topic=572393.0) nach einer Lösung.
+2. Erstellen Sie einen Beitrag, in dem Sie das Problem beschreiben.
+3. Fügen Sie Bildschirmfotos und Fehlerprotokolle bei.
+
+Alternativ können Sie direkt auf dieser Seite kommentieren.

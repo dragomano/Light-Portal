@@ -49,12 +49,12 @@ export default defineConfig({
     ...Object.fromEntries(
       [
         { code: 'ru', label: 'Русский', config: ru },
-        { code: 'el', label: 'Αγγλικά', config: el },
+        { code: 'el', label: 'Ελληνικά', config: el },
         { code: 'it', label: 'Italiano', config: it },
         { code: 'ar', label: 'العربية', config: ar, dir: 'rtl' },
         { code: 'es', label: 'Español', config: es },
         { code: 'de', label: 'Deutsch', config: de },
-        { code: 'nl', label: 'Dutch', config: nl },
+        { code: 'nl', label: 'Nederlands', config: nl },
         { code: 'pl', label: 'Polski', config: pl },
         { code: 'uk', label: 'Українська', config: uk },
         { code: 'fr', label: 'Français', config: fr },

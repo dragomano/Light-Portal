@@ -7,51 +7,65 @@ order: 2
 
 Плагіни - це розширення, які розширюють можливості Світлового порталу. Щоб створити свій власний плагін, дотримуйтесь інструкцій нижче.
 
-## PluginType enum
+## Перелік PluginType
 
-For better type safety and IDE support, you can use the `PluginType` enum instead of string values for the `type` parameter:
+Використовуйте значення `PluginType` в `PluginAttribute`. Передайте в `type` одне значення або масив. Якщо тип не оголошено й не успадковано, використовується `PluginType::OTHER`.
 
 ```php
 use LightPortal\Enums\PluginType;
+use LightPortal\Plugins\Plugin;
 use LightPortal\Plugins\PluginAttribute;
 
-// Instead of: #[PluginAttribute(type: 'editor')]
-#[PluginAttribute(type: PluginType::EDITOR)]
-
-// Instead of: #[PluginAttribute(type: 'block')]
-#[PluginAttribute(type: PluginType::BLOCK)]
-
-// Instead of: #[PluginAttribute(type: 'other')]
-#[PluginAttribute(type: PluginType::OTHER)]
-
-// Or simply omit the type parameter since OTHER is default:
-#[PluginAttribute]
+#[PluginAttribute(type: PluginType::PARSER)]
+class MyFormat extends Plugin
+{
+    // Реалізуйте тут хуки contentTypes і parseContent.
+}
 ```
 
-Available PluginType values:
+Доступні значення PluginType
 
-- `PluginType::ARTICLE` - For processing article content
-- `PluginType::BLOCK` - For blocks
-- `PluginType::BLOCK_OPTIONS` - For block options
-- `PluginType::COMMENT` - For comment systems
-- `PluginType::EDITOR` - For editors
-- `PluginType::FRONTPAGE` - For frontpage modifications
-- `PluginType::GAMES` - For games
-- `PluginType::ICONS` - For icon libraries
-- `PluginType::IMPEX` - For import/export
-- `PluginType::OTHER` - Default type (can be omitted)
-- `PluginType::PAGE_OPTIONS` - For page options
-- `PluginType::PARSER` - For parsers
-- `PluginType::SEO` - For SEO
-- `PluginType::SSI` - For blocks with SSI functions
+- `PluginType::ARTICLE` — Обробка вмісту статей
+- `PluginType::BLOCK` — Блоки
+- `PluginType::BLOCK_OPTIONS` — Параметри блоків
+- `PluginType::COMMENT` — Системи коментарів
+- `PluginType::EDITOR` — Редактори
+- `PluginType::FRONTPAGE` — Зміни головної сторінки
+- `PluginType::GAMES` — Ігри
+- `PluginType::ICONS` — Бібліотеки іконок
+- `PluginType::IMPEX` — Імпорт та експорт
+- `PluginType::OTHER` — Типове значення, можна пропустити
+- `PluginType::PAGE_OPTIONS` — Параметри сторінок
+- `PluginType::PARSER` — Парсери вмісту
+- `PluginType::SEO` — Оптимізація для пошукових систем
+- `PluginType::SSI` — Блоки з функціями SSI
 
-For plugins extending `Block`, `Editor`, `GameBlock`, or `SSIBlock` classes, the type is automatically inherited and doesn't need to be specified explicitly.
+Плагіни, що розширюють `Block`, `Editor`, `GameBlock` або `SSIBlock`, успадковують тип автоматично. Тому явно вказувати тип не потрібно.
+
+## Збирання ігрових блоків
+
+Light Portal встановлює опубліковані пакунки `@dragomano/memory-game` та `@dragomano/chess-board` версій із `pnpm-lock.yaml`. Інтерфейси ігор підтримуються в репозиторіях [Memory](https://github.com/dragomano/memory-game) і [ChessBoard](https://github.com/dragomano/chess-board).
+
+Виконайте команди з кореня репозиторію Light Portal, щоб установити залежності й зібрати ресурси для форуму.
+
+```sh
+pnpm install --frozen-lockfile
+pnpm run build:apps
+```
+
+Збірка поєднує адаптери порталу з іграми й записує файли в `src/Sources/LightPortal/Plugins/Memory` та `src/Sources/LightPortal/Plugins/ChessBoard`. ChessBoard містить таблицю стилів, SVG-спрайти, воркер Stockfish і файл WASM.
+
+Для ручного оновлення скопіюйте зібрані файли й зміни PHP у відповідні каталоги під `Sources/LightPortal` на форумі. Плагіни реєструють вбудовані ресурси через [`addBundled()`](./all-hooks.md#prepareassets), який оновлює копії в типовій темі під час завантаження увімкнених плагінів.
+
+Тексти ігор редагуйте в JSON-файлах у `locales/` відповідних репозиторіїв. Назви, описи й підписи налаштувань блоків розміщено в `langs/` PHP-плагінів. Під час запуску інтерфейсів портал передає їм поточну мову та налаштування блоків.
 
 :::info Примітка
 
-Ви можете використовувати **PluginMaker** в якості помічника для створення своїх власних плагін. Завантажте та увімкніть їх на сторінці _Admin -> Налаштування порталу -> Plugins_.
+Установіть і ввімкніть **PluginMaker**, тоді відкрийте **Портал → Плагіни → Додати плагін**, щоб згенерувати заготовку.
 
-![Create a new plugin with PluginMaker](create_plugin.png)
+![Створення нового плагіна за допомогою PluginMaker](create_plugin.png)
+
+Помилки перевірки, наприклад порожня або зайнята назва, з’являються над формою без перезавантаження.
 
 :::
 
@@ -73,11 +87,11 @@ For plugins extending `Block`, `Editor`, `GameBlock`, or `SSIBlock` classes, the
 | `icons`                         |                   Плагіни, що додають нові бібліотеки іконок, щоб замінити елементи інтерфейсу або використовувати в заголовках блоків |
 | `seo`                           |                                                      Плагіни які якимось чином впливають на видимість форуму в мережі. |
 | `other`                         |                                                                   Плагіни, які не пов'язані з жодною з категорій вище. |
-| `games`                         |                                                             Plugins that typically add a block with some kind of game. |
+| `games` | Плагіни, які зазвичай додають блок гри. |
 
 ## Створення каталогу плагінів
 
-Створіть окрему папку для файлів плагінів всередині `/Sources/LightPortal/Plugins`. Наприклад, якщо ваш плагін називається "HelloWorld", структура папки повинна виглядати наступним чином:
+Створіть окрему папку для файлів плагінів всередині `/Sources/LightPortal/Plugins`. Наприклад, якщо ваш плагін називається `HelloWorld`, структура папки повинна виглядати наступним чином:
 
 ```
 ...(Plugins)
@@ -110,10 +124,22 @@ class HelloWorld extends Plugin
         echo 'Hello world!';
     }
 
-    // Other hooks and custom methods
+    // Інші хуки та власні методи
 }
 
 ```
+
+## Налаштування та переклади плагінів
+
+Читайте збережені налаштування з `$this->context`. Реєструйте поля через [addSettings](./all-hooks.md#addsettings), а відсутні типові значення зберігайте за допомогою `$this->addDefaultValues()`.
+
+Кожен мовний файл у `langs/` повертає масив перекладів. Портал завантажує `langs/english.php` як основу й застосовує переклади мовою користувача. У плагіні результат доступний через `$this->txt`.
+
+Перевизначте `getDisplayTexts()` для форматування підписів або приміток. Почніть із `parent::getDisplayTexts()` і поверніть оновлений масив. Інший обробник може читати налаштування через `app(ConfigHandler::class)->get($pluginName)`, а переклади через `app(LangHandler::class)->get($pluginName)`. Обидва сервіси в `LightPortal\Plugins`, а `$pluginName` — назва у форматі snake_case.
+
+Передавайте налаштування або переклади в шаблон як параметри подання. У прикладі Blade переклади передаються як `$pluginTxt`.
+
+Реєструйте парсер через [contentTypes](./all-hooks.md#contenttypes), а постачальника коментарів — через [commentProviders](./all-hooks.md#commentproviders).
 
 ## SSI
 
@@ -147,9 +173,9 @@ class TopTopics extends SsiBlock
 }
 ```
 
-## Blade templates
+## Шаблони Blade {#blade-templates}
 
-Your plugin can use a template with Blade markup. Наприклад:
+Плагін може використовувати шаблон із розміткою Blade. Нижче наведено приклад.
 
 ```php:line-numbers {16,20}
 <?php declare(strict_types=1);
@@ -171,27 +197,28 @@ class Calculator extends Block
 
     public function prepareContent(Event $e): void
     {
-        echo $this->view(params: ['id' => $e->args->id]);
+        echo $this->view(params: ['id' => $e->args->id, 'pluginTxt' => $this->txt]);
     }
 }
 ```
 
-**Instructions:**
+**Інструкції**
 
-1. Create the `views` subdirectory inside your plugin directory if it doesn't exist.
-2. Create the file `default.blade.php` with the following content:
+1. За потреби створіть підкаталог `views` у каталозі плагіна.
+2. Визначте переклад `title` у `langs/english.php`.
+3. Створіть `views/default.blade.php` з таким вмістом.
 
 ```blade
 <div class="some-class-{{ $id }}">
-    {{-- Your blade markup --}}
+    {{ $pluginTxt['title'] }}
 </div>
 
 <style>
-// Your CSS
+/* Ваш код CSS */
 </style>
 
 <script>
-// Your JS
+// Ваш код JavaScript
 </script>
 ```
 
@@ -233,9 +260,11 @@ class CarbonDate extends Plugin
       "nesbot/carbon": "^3.0"
     },
     "config": {
-      "optimize-autoloader": true
+      "optimize-autoloader": true,
+      "platform": {
+        "php": "8.2"
+      }
     }
 }
 ```
-
 :::

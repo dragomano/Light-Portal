@@ -15,7 +15,7 @@ hero:
       text: الإعدادات
       link: ./getting-started/configuration
     - theme: brand
-      text: Portal Hooks
+      text: خطافات البوابة
       link: ./plugins/all-hooks
     - theme: alt
       text: كيفية إنشاء تخطيط الصفحة الأمامية الخاصة

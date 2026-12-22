@@ -1,98 +1,99 @@
 ---
-description: Comprehensive guide to Light Portal's template system, Blade templating, layouts, and themes
+description: Vorlagensystem, Blade-Vorlagen, Layouts und Themes in Light Portal
 ---
 
-# Create custom layouts
+# Eigene Layouts erstellen
 
-Light Portal uses a flexible template system based on [BladeOne](https://github.com/EFTEC/BladeOne), a standalone implementation of Laravel's Blade templating engine. This system allows you to customize the appearance and structure of your portal through layouts, themes, and reusable components.
+Light Portal verwendet [BladeOne](https://github.com/EFTEC/BladeOne), eine eigenständige Implementierung der Laravel-Vorlagenengine Blade. Layouts, Themes und wiederverwendbare Komponenten bestimmen Aussehen und Struktur des Portals.
 
-## Template system
+## Vorlagensystem
 
-### Blade templating engine
+### Blade-Vorlagenengine
 
-Blade is a powerful templating engine that provides clean, readable syntax for mixing PHP with HTML. Key features:
+Blade ist eine leistungsfähige Template-Engine, mit der sich PHP und HTML in einer klaren, gut lesbaren Syntax kombinieren lassen. Die folgenden Funktionen sind besonders wichtig.
 
-- **Template Inheritance**: Use `@extends` and `@section` directives to create layout hierarchies
-- **Includes**: Reuse components with `@include` directives
-- **Control Structures**: PHP-like syntax with `@if`, `@foreach`, `@while`, etc.
+- **Vererbung** – Erstellen Sie mit `@extends` und `@section` Layout-Hierarchien.
+- **Einbindung** – Verwenden Sie Komponenten mit `@include` erneut.
+- **Kontrollstrukturen** – Verwenden Sie PHP-ähnliche Direktiven wie `@if`, `@foreach` und `@while`.
 
-See detailed information about Blade markup [here](https://github.com/EFTEC/BladeOne/wiki/Template-variables).
+Weitere Einzelheiten zur [Blade-Syntax](https://github.com/EFTEC/BladeOne/wiki/Template-variables).
 
 ### Layouts
 
-Layouts define the overall structure of your front page. Located in `/Themes/default/LightPortal/layouts/`, they determine how front page articles are arranged. Examples include:
+Layouts unter `/Themes/default/LightPortal/layouts/` legen den Aufbau der Startseite und die Anordnung ihrer Artikel fest. Hier sind einige Beispiele.
 
-- `default.blade.php` - Standard grid layout
-- `simple.blade.php` - Minimalist design
-- `modern.blade.php` - Contemporary styling
-- `featured_grid.blade.php` - Highlighted content grid
+- `default.blade.php` — Standardraster
+- `simple.blade.php` — Minimalistisches Design
+- `modern.blade.php` — Moderner Stil
+- `featured_grid.blade.php` — Raster für hervorgehobene Inhalte
+- `journal.blade.php` - Hervorgehobene Artikel vor der restlichen Liste
+- `chronicle.blade.php` - Nach Datum gruppierte Artikel
 
-### Partials
+### Teilvorlagen
 
-Reusable template components stored in `/Themes/default/LightPortal/layouts/partials/`:
+Wiederverwendbare Komponenten liegen unter `/Themes/default/LightPortal/layouts/partials/`.
 
-- `base.blade.php` - Main layout wrapper
-- `card.blade.php` - Article card template
-- `pagination.blade.php` - Page navigation
-- `image.blade.php` - Image display component
+- `base.blade.php` — Grundgerüst
+- `card.blade.php` — Vorlage für Artikelkarten
+- `pagination.blade.php` — Seitennavigation
+- `image.blade.php` — Bildanzeige
 
-### Themes and assets
+### Themes und Ressourcen
 
-- `/Themes/default/LightPortal`: Portal templates files
-- `/languages/LightPortal`: Localization files
-- `/css/light_portal`: CSS enhancements
-- `/scripts/light_portal`: JavaScript enhancements
+- `/Themes/default/LightPortal` — Portalvorlagen
+- `/languages/LightPortal` — Übersetzungsdateien
+- `/css/light_portal` — CSS-Erweiterungen
+- `/scripts/light_portal` — JavaScript-Erweiterungen
 
-## Layout example
+## Layoutbeispiel
 
-In addition to existing front page layouts, you can always add your own.
+Sie können die eingebauten Startseitenlayouts durch eigene ergänzen.
 
-Erstelle dazu eine Datei `custom.blade.php` im `/Themes/default/portal_layouts` Verzeichnis:
+Erstellen Sie `custom.blade.php` in `/Themes/default/portal_layouts`. Das Beispiel zeigt auf größeren Bildschirmen zwei Artikelspalten und verwendet die vorhandenen Teilvorlagen für Karten, Bilder und Seitennavigation.
 
-```php:line-numbers {6,16}
+```blade
 @extends('partials.base')
 
 @section('content')
-	<!-- <div> @dump($context['user']) </div> -->
-
-	<div class="lp_frontpage_articles article_custom">
-		@include('partials.pagination')
+	<div class="lp_frontpage_articles article_view">
+		@include('partials.pagination', ['position' => 'top'])
 
 		@foreach ($context['lp_frontpage_articles'] as $article)
-			<div class="
-				col-xs-12 col-sm-6 col-md-4
-				col-lg-{{ $context['lp_frontpage_num_columns'] }}
-				col-xl-{{ $context['lp_frontpage_num_columns'] }}
-			">
-				<figure class="noticebox">
-					{!! parse_bbc('[code]' . print_r($article, true) . '[/code]') !!}
-				</figure>
+			<div class="col-xs-12 col-md-6">
+				<article class="roundframe{{ $article['css_class'] ?? '' }}">
+					@include('partials.image', ['article' => $article])
+					@include('partials.card', ['article' => $article])
+				</article>
 			</div>
 		@endforeach
 
 		@include('partials.pagination', ['position' => 'bottom'])
 	</div>
 @endsection
-
-<style>
-.article_custom {
-	// Your CSS
-}
-</style>
 ```
 
-After that you will see a new front page layout - `Custom` - on the portal settings:
+Öffnen Sie in den Portaleinstellungen **Startseite → Artikelkarten** und wählen Sie unter **Vorlagenlayout für Artikelkarten** den Eintrag **Custom**.
 
-![Select custom template](set_custom_template.png)
+![Eigenes Layout auswählen](set_custom_template.png)
 
-Sie können so viele Layouts erstellen, wie Sie wollen. Benutze `debug.blade.php` und andere Layouts im `/Themes/default/LightPortal/layouts` Verzeichnis als Beispiele.
+Nutzen Sie die eingebauten Layouts in `/Themes/default/LightPortal/layouts` als Beispiele. Aktivieren Sie für andere Formate einen passenden Renderer wie **LatteLayouts** oder **TwigLayouts**. Diese Plugins registrieren Dateiendung und Renderer über [layoutExtensions](../plugins/all-hooks.md#layoutextensions) und [frontLayouts](../plugins/all-hooks.md#frontlayouts).
 
-## CSS customizing
+## CSS anpassen
 
-You can easily change the look of anything by adding your own styles. Just create a new file called `portal_custom.css` in the `Themes/default/css` directory and put your CSS there.
+Mit eigenen Stilen können Sie das Aussehen beliebiger Elemente leicht ändern. Legen Sie unter `Themes/default/css` eine neue Datei namens `portal_custom.css` an und fügen Sie dort Ihren CSS-Code ein.
+
+```css
+/*
+  Gemeinsame Akzentfarbe der Portal-Plugins. Geben Sie eine beliebige CSS-Farbe an, um die Farbe für alle Plugins zu ändern.
+  Entfernen Sie die Eigenschaft, um das Standardorange des Themes (#ff9400) beizubehalten.
+*/
+:root {
+	--lp-accent: #4a90d9;
+}
+```
 
 :::tip Hinweis
 
-If you have created your own front page template and want to share it with the developer and other users, use https://codepen.io/pen/ or other similar resources.
+Wenn Sie Ihre Startseitenvorlage teilen möchten, verwenden Sie https://codepen.io/pen/ oder einen vergleichbaren Dienst.
 
 :::

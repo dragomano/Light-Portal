@@ -7,35 +7,30 @@ order: 2
 
 Wtyczki to rozszerzenia, które rozszerzają możliwości Light Portal. Aby utworzyć własną wtyczkę, postępuj zgodnie z poniższymi instrukcjami.
 
-## Wypis typów wtyczek
+## Wyliczenie PluginType
 
-Aby zapewnić większe bezpieczeństwo typów i lepszą obsługę w środowisku IDE, zamiast wartości typu string w parametrze `type` można użyć wyliczenia `PluginType`:
+Używaj wartości `PluginType` w `PluginAttribute`. Przekaż do `type` jedną wartość lub tablicę wartości. Bez typu jawnego lub odziedziczonego obowiązuje `PluginType::OTHER`.
 
 ```php
 use LightPortal\Enums\PluginType;
+use LightPortal\Plugins\Plugin;
 use LightPortal\Plugins\PluginAttribute;
 
-// Instead of: #[PluginAttribute(type: 'editor')]
-#[PluginAttribute(type: PluginType::EDITOR)]
-
-// Instead of: #[PluginAttribute(type: 'block')]
-#[PluginAttribute(type: PluginType::BLOCK)]
-
-// Instead of: #[PluginAttribute(type: 'other')]
-#[PluginAttribute(type: PluginType::OTHER)]
-
-// Or simply omit the type parameter since OTHER is default:
-#[PluginAttribute]
+#[PluginAttribute(type: PluginType::PARSER)]
+class MyFormat extends Plugin
+{
+    // Zaimplementuj tutaj hooki contentTypes i parseContent.
+}
 ```
 
-Dostępne wartości typu wtyczki:
+Dostępne wartości PluginType
 
 - `PluginType::ARTICLE` - do przetwarzania treści artykułów
 - `PluginType::BLOCK` – dla bloków
 - `PluginType::BLOCK_OPTIONS` – dla opcji bloku
 - `PluginType::COMMENT` – dla systemów komentarzy
 - `PluginType::EDITOR` – dla edytorów
-- PluginType::FRONTPAGE\` – do wprowadzania zmian na stronie głównej
+- `PluginType::FRONTPAGE` – do wprowadzania zmian na stronie głównej
 - `PluginType::GAMES` – dla gier
 - `PluginType::ICONS` – dla bibliotek ikon
 - `PluginType::IMPEX` – do importu/eksportu
@@ -45,13 +40,32 @@ Dostępne wartości typu wtyczki:
 - `PluginType::SEO` – do pozycjonowania stron
 - `PluginType::SSI` – dla bloków zawierających funkcje SSI
 
-W przypadku wtyczek rozszerzających klasy `Blok`, `Editor`, `Gra` lub `SSIBlock` typ jest automatycznie dziedziczony i nie trzeba go określać jawnie.
+Wtyczki rozszerzające `Block`, `Editor`, `GameBlock` lub `SSIBlock` dziedziczą typ automatycznie. Nie trzeba więc jawnie określać tego typu.
+
+## Budowanie bloków gier
+
+Light Portal instaluje opublikowane pakiety `@dragomano/memory-game` i `@dragomano/chess-board` w wersjach z `pnpm-lock.yaml`. Interfejsy gier są rozwijane w repozytoriach [Memory](https://github.com/dragomano/memory-game) i [ChessBoard](https://github.com/dragomano/chess-board).
+
+Uruchom polecenia w katalogu głównym repozytorium Light Portal, aby zainstalować zależności i zbudować zasoby forum.
+
+```sh
+pnpm install --frozen-lockfile
+pnpm run build:apps
+```
+
+Kompilacja łączy adaptery portalu z grami w `src/Sources/LightPortal/Plugins/Memory` i `src/Sources/LightPortal/Plugins/ChessBoard`. ChessBoard obejmuje arkusz stylów, sprite’y SVG, workera Stockfish i plik WASM.
+
+Przy ręcznej aktualizacji skopiuj wygenerowane pliki i odpowiednie zmiany PHP do właściwych ścieżek w `Sources/LightPortal` na forum. [`addBundled()`](./all-hooks.md#prepareassets) rejestruje dołączone pliki i odświeża kopie w domyślnym motywie podczas wczytywania włączonych wtyczek.
+
+Teksty w grach są w plikach JSON w `locales/` odpowiednich repozytoriów. Nazwy, opisy i etykiety ustawień bloków są w `langs/` wtyczek PHP. Portal przekazuje aktualny język i ustawienia przy montowaniu interfejsu.
 
 :::info Uwaga
 
-Możesz użyć **PluginMaker** jako pomocnika do tworzenia własnych wtyczek. Pobierz i włącz na stronie _Admin -> Ustawienia portalu -> Wtyczki_.
+Zainstaluj i włącz **PluginMaker**, następnie otwórz **Portal → Wtyczki → Dodaj wtyczkę**, aby wygenerować szkielet.
 
-![Create a new plugin with PluginMaker](create_plugin.png)
+![Tworzenie wtyczki za pomocą PluginMaker](create_plugin.png)
+
+Błędy walidacji, na przykład brak nazwy lub zajęta nazwa, pojawiają się nad formularzem bez przeładowania.
 
 :::
 
@@ -73,11 +87,11 @@ Obecnie dostępne są następujące typy wtyczek:
 | `icons`                         |          Wtyczki, które dodają nowe biblioteki ikon do zastępowania elementów interfejsu lub do użytku w nagłówkach bloków |
 | `seo`                           |                                        Wtyczki, które w jakiś sposób wpływają na widoczność forum w sieci. |
 | `other`                         |                                             Wtyczki, które nie są związane z żadną z powyższych kategorii. |
-| `games`                         |                                                Wtyczki, które zazwyczaj dodają blok zawierający jakąś grę. |
+| `games` | Wtyczki, które zwykle dodają blok z grą. |
 
 ## Tworzenie katalogu wtyczek
 
-Utwórz osobny folder dla swoich plików wtyczek w katalogu "/Sources/LightPortal/Plugins". Na przykład, jeśli wtyczka jest nazywana "HelloWorld", struktura folderów powinna wyglądać tak:
+Utwórz osobny folder dla swoich plików wtyczek w katalogu `/Sources/LightPortal/Plugins`. Jeśli wtyczka nazywa się `HelloWorld`, struktura folderów powinna wyglądać tak:
 
 ```
 ...(Plugins)
@@ -89,7 +103,7 @@ Utwórz osobny folder dla swoich plików wtyczek w katalogu "/Sources/LightPorta
     └── HelloWorld.php
 ```
 
-Plik "index.php" może być skopiowany z folderów innych wtyczek. Plik "HelloWorld.php" zawiera logikę wtyczki:
+Plik `index.php` może być skopiowany z folderów innych wtyczek. Plik `HelloWorld.php` zawiera logikę wtyczki:
 
 ```php:line-numbers {16}
 <?php declare(strict_types=1);
@@ -110,14 +124,26 @@ class HelloWorld extends Plugin
         echo 'Hello world!';
     }
 
-    // Other hooks and custom methods
+    // Pozostałe hooki i własne metody
 }
 
 ```
 
+## Ustawienia i tłumaczenia wtyczek
+
+Czytaj zapisane ustawienia z `$this->context`. Rejestruj pola w [addSettings](./all-hooks.md#addsettings) i użyj `$this->addDefaultValues()`, aby zapisać brakujące wartości domyślne.
+
+Każdy plik w `langs/` zwraca tablicę tłumaczeń. Portal ładuje najpierw `langs/english.php`, po czym nakłada tłumaczenia użytkownika. Wynik jest dostępny w `$this->txt`.
+
+Aby formatować etykiety lub uwagi, nadpisz `getDisplayTexts()`. Zacznij od `parent::getDisplayTexts()` i zwróć zmienioną tablicę. Oddzielny moduł może odczytać ustawienia przez `app(ConfigHandler::class)->get($pluginName)` oraz tłumaczenia przez `app(LangHandler::class)->get($pluginName)`. Usługi znajdują się w `LightPortal\Plugins`, a `$pluginName` to nazwa w snake_case.
+
+Przekaż ustawienia lub tłumaczenia do szablonu jako parametry widoku. Przykład Blade przekazuje tłumaczenia jako `$pluginTxt`.
+
+Zarejestruj parser w [contentTypes](./all-hooks.md#contenttypes) lub dostawcę komentarzy w [commentProviders](./all-hooks.md#commentproviders).
+
 ## SSI
 
-Jeśli wtyczka musi pobrać jakiekolwiek dane za pomocą funkcji SSI, użyj wbudowanej metody "getFromSsi(string $function, ...$params)". Jako parametr `$function` musisz podać nazwę jednej z funkcji zawartych w pliku **SSI.php**, bez prefiksu `ssi_`. Na przykład:
+Jeśli wtyczka musi pobrać jakiekolwiek dane za pomocą funkcji SSI, użyj wbudowanej metody `getFromSsi(string $function, ...$params)`. Jako parametr `$function` musisz podać nazwę jednej z funkcji zawartych w pliku **SSI.php**, bez prefiksu `ssi_`. Na przykład:
 
 ```php:line-numbers {17}
 <?php declare(strict_types=1);
@@ -147,9 +173,9 @@ class TopTopics extends SsiBlock
 }
 ```
 
-## Szablony Blade
+## Szablony Blade {#blade-templates}
 
-Twoja wtyczka może korzystać z szablonu z językiem znaczników Blade. Na przykład:
+Wtyczka może używać szablonu w składni Blade. Poniżej znajduje się przykład.
 
 ```php:line-numbers {16,20}
 <?php declare(strict_types=1);
@@ -171,33 +197,34 @@ class Calculator extends Block
 
     public function prepareContent(Event $e): void
     {
-        echo $this->view(params: ['id' => $e->args->id]);
+        echo $this->view(params: ['id' => $e->args->id, 'pluginTxt' => $this->txt]);
     }
 }
 ```
 
-**Instrukcje:**
+**Instrukcje**
 
-1. Jeśli katalog `views` w katalogu wtyczki jeszcze nie istnieje, utwórz go.
-2. Utwórz plik `default.blade.php` o następującej treści:
+1. Jeśli nie istnieje, utwórz podkatalog `views` w katalogu wtyczki.
+2. Zdefiniuj tłumaczenie `title` w `langs/english.php`.
+3. Utwórz `views/default.blade.php` o następującej treści.
 
 ```blade
 <div class="some-class-{{ $id }}">
-    {{-- Twoje oznaczenia. --}}
+    {{ $pluginTxt['title'] }}
 </div>
 
 <style>
-// Twój CSS
+/* Twój kod CSS */
 </style>
 
 <script>
-// Twój JS
+// Twój kod JavaScript
 </script>
 ```
 
 ## Composer
 
-Wtyczka może korzystać z bibliotek firm trzecich zainstalowanych przez Composer. Upewnij się, że plik `composer.json`, który zawiera niezbędne zależności, znajduje się w katalogu wtyczki. Przed opublikowaniem wtyczki, otwórz katalog wtyczek w wierszu poleceń i uruchom polecenie: "composer install --no-dev -o". Następnie cała zawartość katalogu wtyczek może być zapakowana jako oddzielna modyfikacja dla SMF (na przykład patrz pakiet **PluginMaker**).
+Wtyczka może korzystać z bibliotek firm trzecich zainstalowanych przez Composer. Upewnij się, że plik `composer.json`, który zawiera niezbędne zależności, znajduje się w katalogu wtyczki. Przed opublikowaniem wtyczki, otwórz katalog wtyczek w wierszu poleceń i uruchom polecenie: `composer install --no-dev -o`. Następnie cała zawartość katalogu wtyczek może być zapakowana jako oddzielna modyfikacja dla SMF (na przykład patrz pakiet **PluginMaker**).
 
 Na przykład:
 
@@ -233,9 +260,11 @@ class CarbonDate extends Plugin
       "nesbot/carbon": "^3.0"
     },
     "config": {
-      "optimize-autoloader": true
+      "optimize-autoloader": true,
+      "platform": {
+        "php": "8.2"
+      }
     }
 }
 ```
-
 :::

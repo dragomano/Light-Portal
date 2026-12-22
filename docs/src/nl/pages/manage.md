@@ -5,11 +5,11 @@ order: 1
 
 # Pagina's beheren
 
-This section shows all the pages you've created that you can edit. You can search for them by their title or slug.
+Hier staan de pagina’s die je hebt gemaakt en kunt bewerken. Zoek op titel of slug. De lijst wordt tijdens het typen gefilterd, zonder de pagina opnieuw te laden, en toont het aantal resultaten. `*` staat voor willekeurige tekst en `?` voor één teken. Zo vindt `col*r` bijvoorbeeld `color-conversion`. Andere tekens, waaronder `%` en `_`, worden letterlijk gezocht.
 
-Each page shows its ID, creation or last updated date, view count, comment count, page type, slug, and title. You also see a list of actions you can do with it.
+Per pagina zie je het ID, de aanmaak- of wijzigingsdatum, het aantal weergaven en reacties, het type, de slug en de titel, en de beschikbare acties.
 
-![Manage pages](manage_pages.png)
+![Pagina’s beheren](manage_pages.png)
 
 De volgende acties zijn voor elke pagina beschikbaar:
 
@@ -17,4 +17,4 @@ De volgende acties zijn voor elke pagina beschikbaar:
 - Bewerk — wijzig de geselecteerde pagina
 - Verwijderen
 
-Groepsgewijs acties met pagina's zijn ook beschikbaar.
+Je kunt ook acties op meerdere pagina’s tegelijk toepassen. Vink de gewenste pagina’s aan, kies een actie (status wijzigen of verwijderen) en pas die toe. De lijst wordt meteen bijgewerkt zonder de pagina te herladen.

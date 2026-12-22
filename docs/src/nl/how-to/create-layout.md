@@ -1,98 +1,99 @@
 ---
-description: Comprehensive guide to Light Portal's template system, Blade templating, layouts, and themes
+description: Sjabloonsysteem, Blade, indelingen en thema’s van Light Portal
 ---
 
-# Create custom layouts
+# Eigen indelingen maken
 
-Light Portal uses a flexible template system based on [BladeOne](https://github.com/EFTEC/BladeOne), a standalone implementation of Laravel's Blade templating engine. This system allows you to customize the appearance and structure of your portal through layouts, themes, and reusable components.
+Light Portal gebruikt [BladeOne](https://github.com/EFTEC/BladeOne), een zelfstandige implementatie van de Blade-sjabloonengine van Laravel. Indelingen, thema’s en herbruikbare componenten bepalen vormgeving en structuur van het portal.
 
-## Template system
+## Sjabloonsysteem
 
-### Blade templating engine
+### Blade-sjabloonengine
 
-Blade is a powerful templating engine that provides clean, readable syntax for mixing PHP with HTML. Key features:
+Blade is een krachtige template-engine die PHP en HTML combineert in een heldere, leesbare syntaxis. Dit zijn de belangrijkste functies.
 
-- **Template Inheritance**: Use `@extends` and `@section` directives to create layout hierarchies
-- **Includes**: Reuse components with `@include` directives
-- **Control Structures**: PHP-like syntax with `@if`, `@foreach`, `@while`, etc.
+- **Sjabloonovererving** — bouw hiërarchieën met `@extends` en `@section`.
+- **Invoegen** — hergebruik onderdelen met `@include`.
+- **Controlestructuren** — gebruik PHP-achtige instructies zoals `@if`, `@foreach` en `@while`.
 
-See detailed information about Blade markup [here](https://github.com/EFTEC/BladeOne/wiki/Template-variables).
+Raadpleeg de [Blade-syntaxis](https://github.com/EFTEC/BladeOne/wiki/Template-variables).
 
-### Layouts
+### Indelingen
 
-Layouts define the overall structure of your front page. Located in `/Themes/default/LightPortal/layouts/`, they determine how front page articles are arranged. Examples include:
+De bestanden in `/Themes/default/LightPortal/layouts/` bepalen de opbouw van de startpagina en de plaatsing van artikelen. Hieronder staan enkele voorbeelden.
 
-- `default.blade.php` - Standard grid layout
-- `simple.blade.php` - Minimalist design
-- `modern.blade.php` - Contemporary styling
-- `featured_grid.blade.php` - Highlighted content grid
+- `default.blade.php` — Standaardraster
+- `simple.blade.php` — Minimalistisch ontwerp
+- `modern.blade.php` — Moderne stijl
+- `featured_grid.blade.php` — Raster met uitgelichte inhoud
+- `journal.blade.php` - Uitgelichte artikelen, gevolgd door de rest van de lijst
+- `chronicle.blade.php` - Artikelen gegroepeerd op datum
 
-### Partials
+### Deelsjablonen
 
-Reusable template components stored in `/Themes/default/LightPortal/layouts/partials/`:
+Herbruikbare componenten staan in `/Themes/default/LightPortal/layouts/partials/`.
 
-- `base.blade.php` - Main layout wrapper
-- `card.blade.php` - Article card template
-- `pagination.blade.php` - Page navigation
-- `image.blade.php` - Image display component
+- `base.blade.php` — Hoofdstructuur
+- `card.blade.php` — Sjabloon voor artikelkaarten
+- `pagination.blade.php` — Paginanavigatie
+- `image.blade.php` — Afbeeldingscomponent
 
-### Themes and assets
+### Thema’s en bestanden
 
-- `/Themes/default/LightPortal`: Portal templates files
-- `/languages/LightPortal`: Localization files
-- `/css/light_portal`: CSS enhancements
-- `/scripts/light_portal`: JavaScript enhancements
+- `/Themes/default/LightPortal` — Portaalsjablonen
+- `/languages/LightPortal` — Vertaalbestanden
+- `/css/light_portal` — CSS-uitbreidingen
+- `/scripts/light_portal` — JavaScript-uitbreidingen
 
-## Layout example
+## Voorbeeld van een indeling
 
-In addition to existing front page layouts, you can always add your own.
+Je kunt eigen indelingen toevoegen aan de ingebouwde startpagina-indelingen.
 
-Om dit te doen, maak een bestand `custom.blade.php` aan in de `/Themes/default/portal_layouts` map:
+Maak `custom.blade.php` in `/Themes/default/portal_layouts`. Dit voorbeeld gebruikt op grotere schermen twee kolommen en hergebruikt de ingebouwde deelsjablonen voor kaarten, afbeeldingen en paginering.
 
-```php:line-numbers {6,16}
+```blade
 @extends('partials.base')
 
 @section('content')
-	<!-- <div> @dump($context['user']) </div> -->
-
-	<div class="lp_frontpage_articles article_custom">
-		@include('partials.pagination')
+	<div class="lp_frontpage_articles article_view">
+		@include('partials.pagination', ['position' => 'top'])
 
 		@foreach ($context['lp_frontpage_articles'] as $article)
-			<div class="
-				col-xs-12 col-sm-6 col-md-4
-				col-lg-{{ $context['lp_frontpage_num_columns'] }}
-				col-xl-{{ $context['lp_frontpage_num_columns'] }}
-			">
-				<figure class="noticebox">
-					{!! parse_bbc('[code]' . print_r($article, true) . '[/code]') !!}
-				</figure>
+			<div class="col-xs-12 col-md-6">
+				<article class="roundframe{{ $article['css_class'] ?? '' }}">
+					@include('partials.image', ['article' => $article])
+					@include('partials.card', ['article' => $article])
+				</article>
 			</div>
 		@endforeach
 
 		@include('partials.pagination', ['position' => 'bottom'])
 	</div>
 @endsection
-
-<style>
-.article_custom {
-	// Your CSS
-}
-</style>
 ```
 
-After that you will see a new front page layout - `Custom` - on the portal settings:
+Open in de portalinstellingen **Startpagina → Artikelkaarten** en kies **Custom** bij **Sjabloonindeling voor artikelkaarten**.
 
-![Select custom template](set_custom_template.png)
+![Een eigen sjabloon kiezen](set_custom_template.png)
 
-Je kunt zoveel van dergelijke lay-outs maken als je wilt. Gebruik `debug.blade.php` en andere lay-outs in `/Themes/default/LightPortal/layouts` als voorbeelden.
+Gebruik de ingebouwde indelingen in `/Themes/default/LightPortal/layouts` als voorbeeld. Activeer voor andere formaten een passende renderer zoals **LatteLayouts** of **TwigLayouts**. Die plugins registreren de extensie en renderer via [layoutExtensions](../plugins/all-hooks.md#layoutextensions) en [frontLayouts](../plugins/all-hooks.md#frontlayouts).
 
-## CSS customizing
+## CSS aanpassen
 
-You can easily change the look of anything by adding your own styles. Just create a new file called `portal_custom.css` in the `Themes/default/css` directory and put your CSS there.
+Met eigen stijlen kun je het uiterlijk van elk element makkelijk aanpassen. Maak in `Themes/default/css` een nieuw bestand met de naam `portal_custom.css` en plaats je CSS daarin.
+
+```css
+/*
+  Gedeelde accentkleur van de portalplugins. Stel een willekeurige CSS-kleur in om de kleur voor alle plugins te wijzigen.
+  Verwijder de eigenschap om het standaardoranje van het thema (#ff9400) te behouden.
+*/
+:root {
+	--lp-accent: #4a90d9;
+}
+```
 
 :::tip Advies
 
-If you have created your own front page template and want to share it with the developer and other users, use https://codepen.io/pen/ or other similar resources.
+Deel je eigen sjabloon met de maker en andere gebruikers via https://codepen.io/pen/ of een vergelijkbare dienst.
 
 :::

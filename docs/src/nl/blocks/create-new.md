@@ -1,66 +1,66 @@
 ---
-description: Korte beschrijving van de plugin creatie interface
+description: Korte beschrijving van het scherm om blokken te maken
 order: 2
 ---
 
 # Plug-in toevoegen
 
-Om een blok toe te voegen, klik er eenvoudig op. In het begin kun je blokken van drie types maken: PHP, HTML en BBCode. Als je andere nodig hebt, schakel dan [eerst de benodigde plugins](../plugins/manage) van het type `block` in.
+Kies in het aanmaakmenu een bloktype om een blok toe te voegen. Je kunt [plugins inschakelen](../plugins/manage) die bloktypen of inhoudsindelingen toevoegen.
 
 Afhankelijk van het bloktype zijn verschillende instellingen beschikbaar, verspreid over verschillende tabbladen.
 
-## Block types
+## Bloktypen
 
-### Built-in content types
+### Ingebouwde inhoudsindelingen
 
-- **BBC**: Allows BBCode markup for content
-- **HTML**: Raw HTML content
-- **PHP**: Executable PHP code (admin only)
+- **BBC** — Inhoud met BBCode-opmaak
+- **HTML** — Onbewerkte HTML
+- **PHP** — Uitvoerbare PHP-code (alleen beheerders)
 
-### Plugin-based blocks
+### Blokken uit plugins
 
-Blocks from plugins extend functionality. Examples:
+Blokken van plugins breiden de mogelijkheden uit. Enkele voorbeelden.
 
-- **Markdown**: Enables Markdown syntax for content
-- **ArticleList**: Displays articles from topics/pages with customizable display options
-- **Calculator**: Interactive calculator widget
-- **BoardStats**: Forum board statistics
-- **News**: Latest announcements
-- **Polls**: Active forum polls
-- **RecentPosts**: Recent forum activity
-- **UserInfo**: Current user details
-- **WhosOnline**: Online users list
+- **Markdown** — Ondersteunt Markdown-syntaxis
+- **ArticleList** — Toont artikelen uit onderwerpen of pagina’s met instelbare weergaveopties
+- **Calculator** — Interactieve rekenmachine
+- **BoardStats** — Statistieken van forumonderdelen
+- **News** — Laatste aankondigingen
+- **Polls** — Actieve forumpolls
+- **RecentPosts** — Recente forumactiviteit
+- **UserInfo** — Gegevens van de huidige gebruiker
+- **WhosOnline** — Lijst van online gebruikers
 
-## Content tab
+## Inhoud
 
-Hier kunt u configureren:
+Hier kun je het volgende instellen.
 
-- title
-- note
+- titel
+- notitie
 - inhoud (alleen voor sommige blokken)
 
-![Content tab](content_tab.png)
+![Tabblad Inhoud](content_tab.png)
 
-## Toegang en plaatsing tabblad
+## Toegang en plaatsing
 
-Hier kunt u configureren:
+Hier kun je het volgende instellen.
 
 - plaatsing
 - permissies
 - gebieden
 
-![Access tab](access_tab.png)
+![Tabblad Toegang en plaatsing](access_tab.png)
 
-## Weergave tabblad
+## Uiterlijk
 
-Here you can configure the block appearance options.
+Als het bloktype dit ondersteunt, kun je de kop en inhoud opmaken met **CSS-klasse voor titel** en **CSS-klasse voor inhoud**. Beide keuzelijsten bevatten accent- en contraststijlen.
 
-![Appearance tab](appearance_tab.png)
+![Tabblad Uiterlijk](appearance_tab.png)
 
-## Tuning tab
+## Afstemming
 
 Block-specifieke tuners zijn meestal beschikbaar op het **Tuning** tabblad.
 
-![Tuning tab](tuning_tab.png)
+![Tabblad Afstemming](tuning_tab.png)
 
 Plugins kunnen hun eigen aanpassingen toevoegen aan een van deze secties, afhankelijk van de bedoelingen van ontwikkelaars.

@@ -17,7 +17,6 @@ Blade je zmogljiv predlogovni pogon, ki omogoča čisto in berljivo sintakso za 
 - **Kontrolne strukture**: sintaksa podobna PHP-ju z `@if`, `@foreach`, `@while` itd.
 
 Za več podrobnosti o Blade oznakah obišči to [povezavo](https://github.com/EFTEC/BladeOne/wiki/Template-variables).
-.
 
 ### Postavitev
 
@@ -27,6 +26,8 @@ Postavitve določajo splošno strukturo tvoje začetne strani. Nahajajo se v `/T
 - `simple.blade.php` - minimalističen dizajn
 - `modern.blade.php` - sodoben slog
 - `featured_grid.blade.php` - mreža z izpostavljeno vsebino
+- `journal.blade.php` - Izpostavljeni članki, ki jim sledi preostanek seznama
+- `chronicle.blade.php` - Članki razvrščeni po datumih
 
 ### Podpredloge
 
@@ -48,52 +49,51 @@ Ponovno uporabne komponente predlog, shranjene v `/Themes/default/LightPortal/la
 
 Poleg obstoječih postavitev začetne strani lahko vedno dodaš svoje.
 
-Da to storiš, ustvari datoteko `custom.blade.php` v mapi `/Themes/default/portal_layouts`:
+Ustvari `custom.blade.php` v `/Themes/default/portal_layouts`. Primer na večjih zaslonih prikaže dva stolpca ter uporabi vgrajene delne predloge za kartico, sliko in oštevilčevanje strani.
 
-```php:line-numbers {6,16}
+```blade
 @extends('partials.base')
 
 @section('content')
-	<!-- <div> @dump($context['user']) </div> -->
-
-	<div class="lp_frontpage_articles article_custom">
-		@include('partials.pagination')
+	<div class="lp_frontpage_articles article_view">
+		@include('partials.pagination', ['position' => 'top'])
 
 		@foreach ($context['lp_frontpage_articles'] as $article)
-			<div class="
-				col-xs-12 col-sm-6 col-md-4
-				col-lg-{{ $context['lp_frontpage_num_columns'] }}
-				col-xl-{{ $context['lp_frontpage_num_columns'] }}
-			">
-				<figure class="noticebox">
-					{!! parse_bbc('[code]' . print_r($article, true) . '[/code]') !!}
-				</figure>
+			<div class="col-xs-12 col-md-6">
+				<article class="roundframe{{ $article['css_class'] ?? '' }}">
+					@include('partials.image', ['article' => $article])
+					@include('partials.card', ['article' => $article])
+				</article>
 			</div>
 		@endforeach
 
 		@include('partials.pagination', ['position' => 'bottom'])
 	</div>
 @endsection
-
-<style>
-.article_custom {
-	// Your CSS
-}
-</style>
 ```
 
-Zatem boš v nastavitvah portala videl novo postavitev začetne strani – `Custom`.
+V nastavitvah portala odpri **Začetna stran → Kartice člankov** in pri **Predloga postavitve kartic člankov** izberi **Custom**.
 
-![Select custom template](set_custom_template.png)
+![Izbira predloge po meri](set_custom_template.png)
 
-Lahko ustvariš poljubno število takšnih postavitev. Uporabi `debug.blade.php` in druge postavitve v mapi `/Themes/default/LightPortal/layouts` kot primere.
+Kot primere uporabi vgrajene postavitve v `/Themes/default/LightPortal/layouts`. Za druge formate omogoči ustrezen upodabljalnik, na primer **LatteLayouts** ali **TwigLayouts**. Vtičnika registrirata pripono in upodabljalnik prek [layoutExtensions](../plugins/all-hooks.md#layoutextensions) in [frontLayouts](../plugins/all-hooks.md#frontlayouts).
 
 ## Prilagajanje CSS
 
 S preprostimi CSS pravili lahko spremeniš videz kateregakoli elementa. Preprosto ustvari novo datoteko z imenom `portal_custom.css` v mapi `Themes/default/css` in vanjo dodaj svoje CSS.
 
+```css
+/*
+  Skupna barva poudarka vtičnikov portala. Določi poljubno barvo CSS, da jo spremeniš v vseh vtičnikih.
+  Odstrani lastnost, da ohraniš privzeto oranžno barvo teme (#ff9400).
+*/
+:root {
+	--lp-accent: #4a90d9;
+}
+```
+
 :::tip Nasvet
 
-
+Če želiš svojo predlogo začetne strani deliti z razvijalcem in drugimi uporabniki, uporabi https://codepen.io/pen/ ali podobno storitev.
 
 :::

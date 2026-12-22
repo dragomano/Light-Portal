@@ -1,28 +1,18 @@
 import { defineConfig } from 'vitepress'
+
 export default defineConfig({
-  lang: 'it',
-  // https://gist.github.com/Josantonius/b455e315bc7f790d14b136d61d9ae469
+  lang: 'it', // https://gist.github.com/Josantonius/b455e315bc7f790d14b136d61d9ae469
   description: 'Documentazione Online Light Portal',
   themeConfig: {
     nav: [
-      {
-        text: 'Inizio',
-        link: '/',
-      },
-      {
-        text: 'Introduzione',
-        link: '/intro',
-      },
-      {
-        text: 'Esempi',
-        link: '/examples',
-      },
-      {
-        text: 'Changelog',
-        link: '/changelog',
-      },
+      { text: 'Pagina iniziale', link: '/' },
+      { text: 'Introduzione', link: '/intro' },
+      { text: 'Esempi', link: '/examples' },
+      { text: 'Changelog', link: '/changelog' },
     ],
-    outline: { label: 'In questa pagina' },
+    outline: {
+      label: 'In questa pagina',
+    },
     docFooter: {
       prev: 'Pagina precedente',
       next: 'Pagina successiva',
@@ -33,10 +23,10 @@ export default defineConfig({
     sidebarMenuLabel: 'Menu',
     returnToTopLabel: 'Torna in cima',
     langMenuLabel: 'Cambia lingua',
-    lastUpdatedText: 'Ultimo aggiornamento',
+    lastUpdated: { text: 'Ultimo aggiornamento' },
     notFound: {
       title: 'PAGINA NON TROVATA',
-      quote: 'Ma se non cambi direzione e se continui a guardare, potresti finire dove stai andando.',
+      quote: 'Ma se non cambi direzione e continui a cercare, potresti finire dove stai andando.',
       linkLabel: 'Vai alla home',
       linkText: 'Vai alla Home',
     },

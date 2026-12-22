@@ -7,51 +7,65 @@ order: 2
 
 Τα πρόσθετα είναι οι επεκτάσεις που επεκτείνουν τις δυνατότητες του Light Portal. Για να δημιουργήσετε το δικό σας πρόσθετο, απλώς ακολουθήστε τις παρακάτω οδηγίες.
 
-## Αριθμός τύπου πρόσθετων
+## Απαρίθμηση PluginType
 
-For better type safety and IDE support, you can use the `PluginType` enum instead of string values for the `type` parameter:
+Χρησιμοποιήστε τιμές του `PluginType` στο `PluginAttribute`. Δώστε μία τιμή ή πίνακα τιμών στο `type`. Χωρίς δηλωμένο ή κληρονομημένο τύπο ισχύει το `PluginType::OTHER`.
 
 ```php
 use LightPortal\Enums\PluginType;
+use LightPortal\Plugins\Plugin;
 use LightPortal\Plugins\PluginAttribute;
 
-// Instead of: #[PluginAttribute(type: 'editor')]
-#[PluginAttribute(type: PluginType::EDITOR)]
-
-// Instead of: #[PluginAttribute(type: 'block')]
-#[PluginAttribute(type: PluginType::BLOCK)]
-
-// Instead of: #[PluginAttribute(type: 'other')]
-#[PluginAttribute(type: PluginType::OTHER)]
-
-// Or simply omit the type parameter since OTHER is default:
-#[PluginAttribute]
+#[PluginAttribute(type: PluginType::PARSER)]
+class MyFormat extends Plugin
+{
+    // Υλοποιήστε εδώ τα hooks contentTypes και parseContent.
+}
 ```
 
-Available PluginType values:
+Διαθέσιμες τιμές του PluginType
 
-- `PluginType::ARTICLE` - For processing article content
-- `PluginType::BLOCK` - For blocks
-- `PluginType::BLOCK_OPTIONS` - For block options
-- `PluginType::COMMENT` - For comment systems
-- `PluginType::EDITOR` - For editors
-- `PluginType::FRONTPAGE` - For frontpage modifications
-- `PluginType::GAMES` - For games
-- `PluginType::ICONS` - For icon libraries
-- `PluginType::IMPEX` - For import/export
-- `PluginType::OTHER` - Προεπιλεγμένος τύπος (μπορεί να παραλειφθεί)
-- `PluginType::PAGE_OPTIONS` - Για επιλογές σελίδας
-- `PluginType::PARSER` - Για αναλυτές
-- `PluginType::SEO` - Για SEO
-- `PluginType::SSI` - Για μπλοκ με συναρτήσεις SSI
+- `PluginType::ARTICLE` — Επεξεργασία περιεχομένου άρθρων
+- `PluginType::BLOCK` — Μπλοκ
+- `PluginType::BLOCK_OPTIONS` — Επιλογές μπλοκ
+- `PluginType::COMMENT` — Συστήματα σχολίων
+- `PluginType::EDITOR` — Επεξεργαστές
+- `PluginType::FRONTPAGE` — Τροποποιήσεις αρχικής σελίδας
+- `PluginType::GAMES` — Παιχνίδια
+- `PluginType::ICONS` — Βιβλιοθήκες εικονιδίων
+- `PluginType::IMPEX` — Εισαγωγή και εξαγωγή
+- `PluginType::OTHER` — Προεπιλεγμένος τύπος, μπορεί να παραλειφθεί
+- `PluginType::PAGE_OPTIONS` — Επιλογές σελίδων
+- `PluginType::PARSER` — Αναλυτές περιεχομένου
+- `PluginType::SEO` — Βελτιστοποίηση για μηχανές αναζήτησης
+- `PluginType::SSI` — Μπλοκ με συναρτήσεις SSI
 
-Για πρόσθετα που επεκτείνουν τις κλάσεις `Block`, `Editor`, `GameBlock` ή `SSIBlock`, ο τύπος κληρονομείται αυτόματα και δεν χρειάζεται να καθοριστεί ρητά.
+Τα πρόσθετα που επεκτείνουν `Block`, `Editor`, `GameBlock` ή `SSIBlock` κληρονομούν αυτόματα τον τύπο. Δεν χρειάζεται να δηλώσετε ρητά τον τύπο.
+
+## Κατασκευή των μπλοκ παιχνιδιών
+
+Το Light Portal εγκαθιστά τα δημοσιευμένα πακέτα `@dragomano/memory-game` και `@dragomano/chess-board` στις εκδόσεις του `pnpm-lock.yaml`. Οι διεπαφές συντηρούνται στα αποθετήρια [Memory](https://github.com/dragomano/memory-game) και [ChessBoard](https://github.com/dragomano/chess-board).
+
+Εκτελέστε τις εντολές από τη ρίζα του αποθετηρίου Light Portal για εγκατάσταση εξαρτήσεων και κατασκευή των αρχείων του φόρουμ.
+
+```sh
+pnpm install --frozen-lockfile
+pnpm run build:apps
+```
+
+Η κατασκευή συνδυάζει τους προσαρμογείς της πύλης με τα παιχνίδια στα `src/Sources/LightPortal/Plugins/Memory` και `src/Sources/LightPortal/Plugins/ChessBoard`. Το ChessBoard περιλαμβάνει φύλλο στυλ, γραφικά SVG, τον worker Stockfish και το αρχείο WASM.
+
+Σε χειροκίνητη ενημέρωση αντιγράψτε τα αρχεία και τις αλλαγές PHP στις αντίστοιχες διαδρομές του `Sources/LightPortal` του φόρουμ. Το [`addBundled()`](./all-hooks.md#prepareassets) δηλώνει τα ενσωματωμένα αρχεία και ανανεώνει τα αντίγραφα στο προεπιλεγμένο θέμα κατά τη φόρτωση των ενεργών προσθέτων.
+
+Αλλάξτε τα κείμενα παιχνιδιού στα JSON του `locales/` κάθε αποθετηρίου και τα ονόματα, τις περιγραφές και τις ετικέτες ρυθμίσεων στα `langs/` των προσθέτων PHP. Η πύλη δίνει τη γλώσσα και τις ρυθμίσεις μπλοκ στη διεπαφή κατά την αρχικοποίηση.
 
 :::info Σημειώσεις
 
-Μπορείτε να χρησιμοποιήσετε το **PluginMaker** ως βοηθητικό για να δημιουργήσετε τα δικά σας πρόσθετα. Κάντε λήψη και ενεργοποιήστε το στη σελίδα _Διαχειριστής -> Ρυθμίσεις πύλης -> Προσθήκες_.
+Εγκαταστήστε και ενεργοποιήστε το **PluginMaker**. Από **Πύλη → Πρόσθετα → Προσθήκη προσθέτου** δημιουργήστε τον σκελετό του νέου προσθέτου.
 
-![Create a new plugin with PluginMaker](create_plugin.png)
+![Δημιουργία προσθέτου με το PluginMaker](create_plugin.png)
+
+Σφάλματα μορφής, όπως κενό ή ήδη χρησιμοποιημένο όνομα, εμφανίζονται ακριβώς πάνω από τη φόρμα χωρίς επαναφόρτωση.
 
 :::
 
@@ -69,15 +83,15 @@ Available PluginType values:
 | `article`                       |                                              Πρόσθετα για την επεξεργασία του περιεχομένου καρτών άρθρων στην κεντρική σελίδα. |
 | `frontpage`                     |                                                                          Πρόσθετα για την αλλαγή της κύριας σελίδας της πύλης. |
 | `impex`                         |                                                                    Πρόσθετα για εισαγωγή και εξαγωγή διαφόρων στοιχείων πύλης. |
-| `block_options`, `page_options` | Προσθήκες που προσθέτουν πρόσθετες παραμέτρους για την αντίστοιχη οντότητα (block ή .page). |
+| `block_options`, `page_options` | Προσθήκες που προσθέτουν πρόσθετες παραμέτρους για την αντίστοιχη οντότητα (μπλοκ ή σελίδα). |
 | `icons`                         |                   Προσθήκες που προσθέτουν νέες βιβλιοθήκες εικονιδίων για να αντικαταστήσουν στοιχεία διεπαφής ή για χρήση σε κεφαλίδες μπλοκ |
 | `seo`                           |                                                 Πρόσθετα που επηρεάζουν κατά κάποιο τρόπο την ορατότητα του φόρουμ στο δίκτυο. |
 | `other`                         |                                                            Προσθήκες που δεν σχετίζονται με καμία από τις παραπάνω κατηγορίες. |
-| `games`                         |                                                          Πρόσθετα που συνήθως προσθέτουν ένα μπλοκ με κάποιο είδος παιχνιδιού. |
+| `games` | Πρόσθετα που συνήθως προσθέτουν ένα μπλοκ παιχνιδιού. |
 
 ## Δημιουργία καταλόγου προσθηκών
 
-Δημιουργήστε έναν ξεχωριστό φάκελο για τα αρχεία των προσθηκών σας, μέσα στο `/Sources/LightPortal/Plugins`. Για παράδειγμα, εάν η προσθήκη σας ονομάζεται «HelloWorld», η δομή του φακέλου θα πρέπει να μοιάζει με αυτό:
+Δημιουργήστε έναν ξεχωριστό φάκελο για τα αρχεία των προσθηκών σας, μέσα στο `/Sources/LightPortal/Plugins`. Για παράδειγμα, εάν η προσθήκη σας ονομάζεται `HelloWorld`, η δομή του φακέλου θα πρέπει να μοιάζει με αυτό:
 
 ```
 ...(Plugins)
@@ -89,7 +103,7 @@ Available PluginType values:
     └── HelloWorld.php
 ```
 
-Το αρχείο «index.php» μπορεί να αντιγραφεί από φακέλους άλλων προσθηκών. Το αρχείο `HelloWorld.php` περιέχει τη λογική της προσθήκης:
+Το αρχείο `index.php` μπορεί να αντιγραφεί από φακέλους άλλων προσθηκών. Το αρχείο `HelloWorld.php` περιέχει τη λογική της προσθήκης:
 
 ```php:line-numbers {16}
 <?php declare(strict_types=1);
@@ -110,14 +124,26 @@ class HelloWorld extends Plugin
         echo 'Hello world!';
     }
 
-    // Other hooks and custom methods
+    // Άλλα hooks και προσαρμοσμένες μέθοδοι
 }
 
 ```
 
+## Ρυθμίσεις και μεταφράσεις προσθέτου
+
+Διαβάστε τις ρυθμίσεις από το `$this->context`. Δηλώστε πεδία στο [addSettings](./all-hooks.md#addsettings) και αποθηκεύστε προεπιλογές με `$this->addDefaultValues()`.
+
+Κάθε αρχείο στο `langs/` επιστρέφει πίνακα μεταφράσεων. Η πύλη φορτώνει το `langs/english.php` και αντικαθιστά τις διαθέσιμες τιμές με τη γλώσσα του χρήστη. Ο κατάλογος είναι διαθέσιμος στο `$this->txt`.
+
+Για μορφοποίηση ετικετών ή σημειώσεων υπερκαλύψτε το `getDisplayTexts()`, ξεκινώντας από το `parent::getDisplayTexts()`, και επιστρέψτε τον τροποποιημένο πίνακα. Ένας ξεχωριστός χειριστής χρησιμοποιεί `app(ConfigHandler::class)->get($pluginName)` για τις ρυθμίσεις και `app(LangHandler::class)->get($pluginName)` για τις μεταφράσεις. Οι υπηρεσίες ανήκουν στο `LightPortal\Plugins` και το `$pluginName` είναι το όνομα σε snake_case.
+
+Περάστε τις ρυθμίσεις ή μεταφράσεις ως παραμέτρους της προβολής. Το παράδειγμα Blade χρησιμοποιεί `$pluginTxt` για τις μεταφράσεις.
+
+Δηλώστε αναλυτές περιεχομένου μέσω του [contentTypes](./all-hooks.md#contenttypes) και παρόχους σχολίων μέσω του [commentProviders](./all-hooks.md#commentproviders).
+
 ## SSI
 
-Εάν το πρόσθετο χρειάζεται να ανακτήσει δεδομένα χρησιμοποιώντας συναρτήσεις SSI, χρησιμοποιήστε την ενσωματωμένη μέθοδο «getFromSsi(string $function, ...$params)». Ως παράμετρος `$function` πρέπει να μεταβιβάσετε το όνομα μιας από τις συναρτήσεις που περιέχονται στο αρχείο **SSI.php**, χωρίς πρόθεμα `ssi_`. Για παράδειγμα:
+Εάν το πρόσθετο χρειάζεται να ανακτήσει δεδομένα χρησιμοποιώντας συναρτήσεις SSI, χρησιμοποιήστε την ενσωματωμένη μέθοδο `getFromSsi(string $function, ...$params)`. Ως παράμετρος `$function` πρέπει να μεταβιβάσετε το όνομα μιας από τις συναρτήσεις που περιέχονται στο αρχείο **SSI.php**, χωρίς πρόθεμα `ssi_`. Για παράδειγμα:
 
 ```php:line-numbers {17}
 <?php declare(strict_types=1);
@@ -147,9 +173,9 @@ class TopTopics extends SsiBlock
 }
 ```
 
-## Πρότυπα Blade
+## Πρότυπα Blade {#blade-templates}
 
-Το πρόσθετο σας μπορεί να χρησιμοποιήσει ένα πρότυπο με σήμανση Blade. Για παράδειγμα:
+Το πρόσθετο μπορεί να χρησιμοποιήσει ένα πρότυπο σε σύνταξη Blade. Ακολουθεί ένα παράδειγμα.
 
 ```php:line-numbers {16,20}
 <?php declare(strict_types=1);
@@ -171,33 +197,34 @@ class Calculator extends Block
 
     public function prepareContent(Event $e): void
     {
-        echo $this->view(params: ['id' => $e->args->id]);
+        echo $this->view(params: ['id' => $e->args->id, 'pluginTxt' => $this->txt]);
     }
 }
 ```
 
-**Οδηγίες:**
+**Οδηγίες**
 
-1. Δημιουργήστε τον υποκατάλογο `views` μέσα στον κατάλογο πρόσθετων (plugins) σας, εάν δεν υπάρχει.
-2. Δημιουργήστε το αρχείο `default.blade.php` με το ακόλουθο περιεχόμενο:
+1. Δημιουργήστε τον υποκατάλογο `views` στον κατάλογο του προσθέτου αν δεν υπάρχει.
+2. Ορίστε τη μετάφραση `title` στο `langs/english.php`.
+3. Δημιουργήστε το `views/default.blade.php` με το παρακάτω περιεχόμενο.
 
 ```blade
 <div class="some-class-{{ $id }}">
-    {{-- Η σήμανση του blade σας--}}
+    {{ $pluginTxt['title'] }}
 </div>
 
 <style>
-// του CSS σας
+/* Ο δικός σας κώδικας CSS */
 </style>
 
 <script>
-// του JS σας
+// Ο δικός σας κώδικας JavaScript
 </script>
 ```
 
 ## Composer
 
-Η προσθήκη σας μπορεί να χρησιμοποιεί βιβλιοθήκες τρίτων που έχουν εγκατασταθεί μέσω του Composer. Βεβαιωθείτε ότι το αρχείο «composer.json», το οποίο περιέχει τις απαραίτητες εξαρτήσεις, βρίσκεται στον κατάλογο των προσθηκών. Πριν δημοσιεύσετε την προσθήκη, ανοίξτε τον κατάλογο της προσθήκης στη γραμμή εντολών και εκτελέστε την εντολή: "composer install --no-dev -o". Μετά από αυτό, ολόκληρο το περιεχόμενο του καταλόγου πρόσθετων μπορεί να συσκευαστεί ως ξεχωριστή τροποποίηση για SMF (για παράδειγμα, δείτε το πακέτο **PluginMaker**).
+Η προσθήκη σας μπορεί να χρησιμοποιεί βιβλιοθήκες τρίτων που έχουν εγκατασταθεί μέσω του Composer. Βεβαιωθείτε ότι το αρχείο `composer.json`, το οποίο περιέχει τις απαραίτητες εξαρτήσεις, βρίσκεται στον κατάλογο των προσθηκών. Πριν δημοσιεύσετε την προσθήκη, ανοίξτε τον κατάλογο της προσθήκης στη γραμμή εντολών και εκτελέστε την εντολή: `composer install --no-dev -o`. Μετά από αυτό, ολόκληρο το περιεχόμενο του καταλόγου πρόσθετων μπορεί να συσκευαστεί ως ξεχωριστή τροποποίηση για SMF (για παράδειγμα, δείτε το πακέτο **PluginMaker**).
 
 Για παράδειγμα:
 
@@ -233,9 +260,11 @@ class CarbonDate extends Plugin
       "nesbot/carbon": "^3.0"
     },
     "config": {
-      "optimize-autoloader": true
+      "optimize-autoloader": true,
+      "platform": {
+        "php": "8.2"
+      }
     }
 }
 ```
-
 :::

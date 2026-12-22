@@ -5,14 +5,16 @@ order: 2
 
 # Aktualisieren
 
-If the changelog contains no specific update instructions for the latest version, you can update by extracting the `Themes` and `Sources` directories to your forum root, overwriting existing files.
+Aktualisieren Sie Light Portal und die installierten Plugins gemeinsam. Verwenden Sie Plugin-Versionen, die mit der gewünschten Light-Portal-Version kompatibel sind. Passen Sie eigene Plugins vor dem Upgrade an die aktuelle [Plugin-API](../plugins/create-new.md) und die [Portal-Hooks](../plugins/all-hooks.md) an.
 
-However, for a clean installation, we recommend uninstalling the current version first.
+Enthält das Änderungsprotokoll keine besonderen Hinweise zur neuesten Version, entpacken Sie `Themes` und `Sources` in das Stammverzeichnis des Forums und überschreiben Sie die vorhandenen Dateien.
+
+Für eine saubere Installation empfiehlt es sich, die aktuelle Version zuerst zu deinstallieren.
 
 :::info Hinweis
 
-If the new version can be installed without removing the previous one, the "Upgrade" button will appear instead of the "Install" button:
+Kann die neue Version über die vorhandene installiert werden, erscheint die Schaltfläche „Aktualisieren“ anstelle von „Installieren“.
 
-![Updating](upgrade.png)
+![Portal aktualisieren](upgrade.png)
 
 :::

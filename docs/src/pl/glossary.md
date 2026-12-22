@@ -8,7 +8,7 @@ Lista podstawowych pojęć używanych w Light Portal.
 
 ## blok
 
-Bloki są elementami "z boku", które mają niestandardowe lub inne predefiniowane treści. Tak jak niektóre domy składają się z cegieł i podłogi, strony portalu mogą zawierać wiele bloków ułożonych w różnych panelach.
+Bloki są elementami `aside`, które mają niestandardowe lub inne predefiniowane treści. Tak jak niektóre domy składają się z cegieł i podłogi, strony portalu mogą zawierać wiele bloków ułożonych w różnych panelach.
 
 ## strona
 
@@ -28,4 +28,4 @@ Kategorie są potrzebne do kategoryzowania stron portalu. Możesz jednak zrobić
 
 ## tagi
 
-Tagi są również przeznaczone do kategoryzowania stron portalu. Są one również słowami "kluczowymi" używanymi w meta tag
+Tagi są również przeznaczone do kategoryzowania stron portalu. Są też słowami kluczowymi używanymi w metatagu `keywords`.

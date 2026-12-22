@@ -31,7 +31,7 @@ Taşınması gereken şeylerin bir listesini yapın:
 
 :::info Not
 
-Sadece PHP/HTML/BBCode içerik türlerindeki bloklar ve sayfalar içeri aktarma için desteklenir. Diğer blok türlerinin manuel olarak oluşturulması gerekir.
+TinyPortal ve EhPortal, özel BBCode, HTML ve PHP bloklarını içe aktarabilir. ezPortal aktarıcısı HTML ve PHP bloklarını destekler ve sayfaları HTML olarak aktarır. Desteklenmeyen blokları Light Portal’da yeniden oluşturun.
 
 :::
 
@@ -52,7 +52,7 @@ Sadece PHP/HTML/BBCode içerik türlerindeki bloklar ve sayfalar içeri aktarma 
 ## EzPortal'dan Geçiş
 
 1. EzPortalMigration eklentisini kurup etkinleştirin
-2. İstediğiniz alana gidin — **Bloklar**, **Sayfalar** veya **Kategoriler**, sonra **EzPortal'dan Aktar**ı seçin.
+2. **Bloklar** veya **Sayfalar** bölümüne gidin ve **ezPortal’dan içe aktar** seçeneğini seçin.
 
 ## İlave Yardım
 

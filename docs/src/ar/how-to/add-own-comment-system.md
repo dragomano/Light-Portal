@@ -2,15 +2,12 @@
 description: تعليمات حول كيفية إضافة تعليقات مخصصة لصفحات البوابة
 ---
 
-# Add own comment system
+# إضافة نظام تعليقات
 
-Suppose you're not happy with the default commenting system and you decide to integrate an external service.
+ثبّت وفعّل إضافة تعليقات متوافقة مع إصدار Light Portal لديك. من الإضافات المتاحة Disqus وFacebookComments وGiscus وTelegramComments وVkComments.
 
-اختر و قم بتفعيل واحدة من الملحقات المصغرة للتعليق:
+1. افتح إعدادات الإضافة وأدخل البيانات التي تتطلبها الخدمة.
+2. انتقل إلى **البوابة ← الإعدادات ← الصفحات والكتل**، واختر المزوّد ضمن **عرض تعليقات الصفحة** واحفظ.
+3. في كل صفحة تريد عرض الأداة فيها، افتح تبويب **الضبط** وفعّل **السماح بالتعليقات** واحفظ الصفحة.
 
-- Disqus
-- FacebookComments
-- Giscus
-- VkComments
-
-Change plugin settings to suit your needs, then go to _Portal => Settings => Pages and blocks_ area, look for the option labelled **Show page comments** and select your desired variant. أخيرا، حفظ الإعدادات الخاصة بك.
+لإنشاء إضافة تعليقات، راجع الخطافين [commentProviders](../plugins/all-hooks.md#commentproviders) و[comments](../plugins/all-hooks.md#comments).

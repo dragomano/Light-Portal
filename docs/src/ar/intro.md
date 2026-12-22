@@ -10,4 +10,4 @@ description: تحيات إلى قراء الوثائق
 
 ---
 
-Have any questions or suggestions? Feel free to post them on [the support topic](https://www.simplemachines.org/community/index.php?topic=572393.0) or right here — I’ll get back to you as soon as I can.
+هل لديك سؤال أو اقتراح؟ اكتب في [موضوع الدعم](https://www.simplemachines.org/community/index.php?topic=572393.0) أو في تعليقات هذه الصفحة. سأردّ عليك في أقرب وقت ممكن.

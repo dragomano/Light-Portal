@@ -1,28 +1,18 @@
 import { defineConfig } from 'vitepress'
+
 export default defineConfig({
-  lang: 'ar',
-  // https://gist.github.com/Josantonius/b455e315bc7f790d14b136d61d9ae469
-  description: 'الوثائق عبر الإنترنت Light Portal',
+  lang: 'ar', // https://gist.github.com/Josantonius/b455e315bc7f790d14b136d61d9ae469
+  description: 'توثيق Light Portal عبر الإنترنت',
   themeConfig: {
     nav: [
-      {
-        text: 'المنزل',
-        link: '/',
-      },
-      {
-        text: 'مقدمة',
-        link: '/intro',
-      },
-      {
-        text: 'أمثلة',
-        link: '/examples',
-      },
-      {
-        text: 'تغيير',
-        link: '/changelog',
-      },
+      { text: 'الرئيسية', link: '/' },
+      { text: 'مقدمة', link: '/intro' },
+      { text: 'أمثلة', link: '/examples' },
+      { text: 'سجل التغييرات', link: '/changelog' },
     ],
-    outline: { label: 'في هذه الصفحة' },
+    outline: {
+      label: 'في هذه الصفحة',
+    },
     docFooter: {
       prev: 'الصفحة السابقة',
       next: 'الصفحة التالية',
@@ -33,12 +23,12 @@ export default defineConfig({
     sidebarMenuLabel: 'القائمة',
     returnToTopLabel: 'العودة إلى الأعلى',
     langMenuLabel: 'تغيير اللغة',
-    lastUpdatedText: 'Last updated',
+    lastUpdated: { text: 'آخر تحديث' },
     notFound: {
-      title: 'لا يوجد ملف',
-      quote: 'ولكن إذا لم تغير اتجاهك ، وإذا استمرت في البحث ، قد ينتهي بك الأمر إلى أين تتجه .',
-      linkLabel: 'الذهاب إلى المنزل',
-      linkText: 'خذني إلى المنزل',
+      title: 'الصفحة غير موجودة',
+      quote: 'لكن إذا لم تغيّر اتجاهك وواصلت البحث، فقد ينتهي بك المطاف حيث تتجه.',
+      linkLabel: 'الانتقال إلى الصفحة الرئيسية',
+      linkText: 'العودة إلى الصفحة الرئيسية',
     },
     search: {
       options: {

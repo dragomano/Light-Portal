@@ -11,12 +11,12 @@ Se lo desideri, puoi alternare la visualizzazione dei plugin in 1 colonna (impos
 
 Se desideri modificare le impostazioni del plugin, fai clic sull'ingranaggio accanto al pulsante di attivazione/disattivazione del plugin.
 
-![Manage plugins](manage_plugins.png)
+![Gestire i plugin](manage_plugins.png)
 
-## Installazione di plugin aggiuntivi
+## Installazione di plugin aggiuntivi {#installing-additional-plugins}
 
 Alcuni plugin non sono inclusi nel portale, devono essere installati separatamente. Tali plugin si dividono in scaricabili oppure bonus a disposizione degli sponsor del progetto.
 
-![Download additional plugins](download_plugins.png)
+![Scaricare plugin aggiuntivi](download_plugins.png)
 
-Il pacchetto del plugin può essere installato nella sezione Importazione plugin. Ma puoi anche semplicemente estrarre la cartella del plugin dall'archivio scaricato e spostarla nella cartella "Sources/LightPortal/Plugins".
+Il pacchetto del plugin può essere installato nella sezione Importazione plugin. Ma puoi anche semplicemente estrarre la cartella del plugin dall'archivio scaricato e spostarla nella cartella `Sources/LightPortal/Plugins`.

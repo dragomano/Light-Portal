@@ -1,28 +1,18 @@
 import { defineConfig } from 'vitepress'
+
 export default defineConfig({
-  lang: 'pl',
-  // https://gist.github.com/Josantonius/b455e315bc7f790d14b136d61d9ae469
+  lang: 'pl', // https://gist.github.com/Josantonius/b455e315bc7f790d14b136d61d9ae469
   description: 'Dokumentacja online Light Portal',
   themeConfig: {
     nav: [
-      {
-        text: 'Strona główna',
-        link: '/',
-      },
-      {
-        text: 'Wprowadzanie',
-        link: '/intro',
-      },
-      {
-        text: 'Przykłady',
-        link: '/examples',
-      },
-      {
-        text: 'Lista zmian',
-        link: '/changelog',
-      },
+      { text: 'Strona główna', link: '/' },
+      { text: 'Wprowadzenie', link: '/intro' },
+      { text: 'Przykłady', link: '/examples' },
+      { text: 'Lista zmian', link: '/changelog' },
     ],
-    outline: { label: 'Na tej stronie' },
+    outline: {
+      label: 'Na tej stronie',
+    },
     docFooter: {
       prev: 'Poprzednia strona',
       next: 'Następna strona',
@@ -33,12 +23,12 @@ export default defineConfig({
     sidebarMenuLabel: 'Menu',
     returnToTopLabel: 'Powrót do góry',
     langMenuLabel: 'Zmień język',
-    lastUpdatedText: 'Ostatnia aktualizacja',
+    lastUpdated: { text: 'Ostatnia aktualizacja' },
     notFound: {
-      title: 'STRONA NIEPRZEZNACZONA',
+      title: 'NIE ZNALEZIONO STRONY',
       quote: 'Ale jeśli nie zmienisz kierunku, a jeśli będziesz szukać, możesz skończyć tam, gdzie się kierujesz.',
-      linkLabel: 'idź do domu',
-      linkText: 'Zabierz mnie do domu',
+      linkLabel: 'Przejdź do strony głównej',
+      linkText: 'Wróć do strony głównej',
     },
     search: {
       options: {

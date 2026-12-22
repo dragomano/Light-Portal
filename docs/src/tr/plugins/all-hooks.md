@@ -5,35 +5,69 @@ order: 4
 
 # Portal kancaları
 
-Light Portal, eklentiler sayesinde harika bir şekilde genişletilebilir. Kancalar, eklentilerin portalın çeşitli bileşenleriyle etkileşimde bulunmasına olanak tanır.
+Eklenti sınıfında kanca adında bir yöntem tanımlayın. `$e->args` için `LightPortal\Plugins\Event` parametresini kullanın. Portal güncellenen veriyi, işaretlemeyi veya kaynak kaydı gibi etkileri kullanır. Kancalar `void` döndürür.
+
+Örnekler Light Portal'a dahil olan eklentilerden gelir. `...` atlanan satırlardaki yorumları işaretler.
 
 ## Temel kancalar
 
 ### init
 
-> $txt değişkenlerini yeniden tanımlama, SMF kancalarını çalıştırma vb.
+Tema bağlamı yüklendikten sonra eklentiyi başlatın. `applyHook()` ile SMF kancalarını kaydedin. Kaynakları ve istek bağlamını hazırlayın.
 
 ```php
+use Bugo\Compat\User;
+use LightPortal\Enums\ForumHook;
+
+// Inside the BlogMode plugin class.
 public function init(): void
 {
-    /* call integrate_actions hook */
-    $this->applyHook('actions');
+    if (empty(User::$me->allowedTo('light_portal_view')))
+        return;
+
+    $this->applyHook(ForumHook::actions);
+    $this->applyHook(ForumHook::menuButtons);
+    $this->applyHook(ForumHook::currentAction);
+    $this->applyHook(ForumHook::loadIllegalGuestPermissions);
+
+    // ...
 }
 
-/* integrate_actions hook */
-public function actions(): void
+public function actions(array &$actions): void
 {
-    if ($this->request()->is(LP_ACTION) && $this->request()->has('turbo')) {
-        $this->showXml();
-    }
+    if ($this->blogAction === '')
+        return;
+
+    $actions[$this->blogAction] = [false, [new BlogIndex(), 'show']];
+}
+```
+
+### contentTypes
+
+`$e->args->types` içinde snake_case eklenti adını etiketle eşleyin. Sayfa oluşturma menüsü bu listeyi kullanır. Blok düzenleyici listedeki türler için içerik alanını varsayılan olarak etkinleştirir. Blok seçici `title` çevirisi olan etkin eklentileri gösterir. Bir blok [prepareBlockParams](#prepareblockparams) ile `content` ayarlayabilir.
+
+Örneğin Markdown eklentisi `markdown` türünü `Markdown` etiketiyle kaydeder.
+
+```php
+// Inside the Markdown plugin class.
+public function contentTypes(Event $e): void
+{
+    $e->args->types[$this->name] = 'Markdown';
 }
 ```
 
 ### parseContent
 
-> Özel blok/sayfa türlerinin içeriğini ayrıştırma
+Sayfa veya blok içeriğini türüne göre işleyin. Türü `$e->args->type` alanından okuyup sonucu `$e->args->content` alanına yazın. `Content::parse()` ortaya çıkan düz metni veya işaretlemeyi döndürür. İşleyiciler özel bir biçimi oluşturabilir, metni dönüştürebilir veya yerleşik bir ayrıştırıcıyı çağırabilir. Markdown kendi biçimini işler. AdsBlock yerleşik HTML çözücüsünü kullanır.
+
+`Content::parse()` BBCode, HTML ve PHP’yi doğrudan işler. Diğer türlerde dağıtıcı, snake_case biçimindeki eklenti adı türle eşleşen işleyicileri ve bu kancanın `BLOCK_OPTIONS` dinleyicilerini çağırır. Bir blok eklentisi kendi türünü [contentTypes](#contenttypes) ile kaydedilen sayfa biçimlerinden bağımsız olarak işleyebilir.
+
+Portal içeriği sayfa ve blok önizlemeleri, yazı kartları, arama sonucu alıntıları ve görselleri ayıklamak için de işler. Bu nedenle kanca bir istek sırasında aynı içerik için birden fazla kez çalışabilir.
 
 ```php
+use LightPortal\Utils\Content;
+
+// Inside the AdsBlock plugin class.
 public function parseContent(Event $e): void
 {
     $e->args->content = Content::parse($e->args->content, 'html');
@@ -42,73 +76,100 @@ public function parseContent(Event $e): void
 
 ### prepareContent
 
-> Eklentinizin özel içeriğini ekleme
+İçerik alanı boşsa blok çıktısı üretin. `Content::prepare()` önizleme dahil çıktıyı yakalar. Olay `id`, `type`, `cacheTime` (önizlemede sıfır) ve `$e->args->parameters` içinde `Params` sağlar. Önizlemelerde `cacheTime` sıfırdır. `$e->args->parameters->get('key', $default)` veya dizi erişimini kullanın. UserInfo [`HasView`](./create-new.md#blade-templates) kullanır.
 
 ```php
+use Bugo\Compat\User;
+
+// Inside the UserInfo plugin class.
 public function prepareContent(Event $e): void
 {
-    $this->setTemplate();
+    if (User::$me->is_guest) {
+        echo $this->view('guest');
 
-    $userData = $this->cache($this->name . '_addon_u' . Utils::$context['user']['id'])
+        return;
+    }
+
+    $userData = $this->userCache($this->name . '_addon')
         ->setLifeTime($e->args->cacheTime)
-        ->setFallback(self::class, 'getData');
+        ->setFallback($this->getData(...));
 
-    show_user_info($userData);
+    echo $this->view(params: [
+        'user'        => $userData,
+        'pluginTxt'   => $this->txt,
+        'zodiac'      => $this->getZodiac($userData['birth_date']),
+        'show_zodiac' => $e->args->parameters['show_zodiac'] ?? 1,
+    ]);
 }
 ```
 
 ### prepareEditor
 
-> Blok/sayfa düzenleme alanına herhangi bir kod ekleme
+Portal blok veya sayfa formunu hazırlarken editörü yapılandırın. Form verileri `$e->args->object` içinde bulunur. `Editor` türleri `getSupportedContentTypes()` ile bildirir, `object['type']` veya `object['options']['content']` ile eşleştirir. En az türü destekleyen uygun editör, eşitlikte ilk kayıt kazanır. Kayıt sırası beraberliği bozar. Uygun `servesContent()` yoksa yöntemi olmayan dinleyiciler çağrılır. Örnek, EasyMarkdownEditor’ın editörü başlatmadan önce kaynaklarını nasıl yüklediğini gösterir.
 
 ```php
+use Bugo\Compat\Lang;
+use LightPortal\Assets\ExternalCss;
+use LightPortal\Assets\ExternalJs;
+
+// Inside the EasyMarkdownEditor plugin class.
 public function prepareEditor(Event $e): void
 {
-    if ($e->args->object['type'] !== 'markdown')
+    if (! $this->isContentSupported($e->args->object))
         return;
 
     Lang::load('Editor');
 
-    Theme::loadCSSFile('https://cdn.jsdelivr.net/npm/easymde@2/dist/easymde.min.css', ['external' => true]);
+    $this->loadExternalResources(
+        new ExternalCss('https://cdn.jsdelivr.net/npm/easymde@2/dist/easymde.min.css'),
+        new ExternalJs('https://cdn.jsdelivr.net/npm/easymde@2/dist/easymde.min.js'),
+    );
 
-    Theme::addInlineCss('
-    .editor-toolbar button {
-        box-shadow: none;
-    }');
+    // ...
 }
 ```
 
 ### preloadStyles
 
-> Gerekli stil dosyalarını önceden yüklemenize yardımcı olur
+Light Portal bu kancayı SMF stil sayfası bağlantılarını yazdırmadan önce `PreCssOutput` üzerinden çağırır. Önceden yüklemek istediğiniz stil sayfalarının URL’lerini ortak `$e->args->styles` dizisine ekleyin. İşleyiciler çalıştıktan sonra portal her URL için `<link rel="preload" as="style">` yazdırır ve yükleme bitince bağlantıyı stil sayfası olarak etkinleştirir. Örnek LineAwesomeIcons’tan alınmıştır.
 
-::: code-group
-
-```php [PHP]
+```php
+// Inside the LineAwesomeIcons plugin class.
 public function preloadStyles(Event $e): void
 {
-    $e->args->styles[] = 'https://cdn.jsdelivr.net/npm/@flaticon/flaticon-uicons@1/css/all/all.css';
+    $e->args->styles[] = 'https://cdn.jsdelivr.net/npm/line-awesome@1/dist/line-awesome/css/line-awesome.min.css';
 }
 ```
 
-```html [HTML]
-<link
-  rel="preload"
-  href="https://cdn.jsdelivr.net/npm/@flaticon/flaticon-uicons@1/css/all/all.css"
-  as="style"
-  onload="this.onload=null;this.rel='stylesheet'"
-/>
-```
+İşleyiciler `<link>`, `<style>` veya `<script>` gibi etiketleri doğrudan sayfanın başlık bölümüne de yazdırabilir.
 
-:::
+### addLayerAbove
+
+`lp_custom` katmanının alt yarısına çıktı ekleyin. Light Portal bu kancayı etkin eklentiler için çalıştırır. Implement `addLayerAbove(): void` and echo the markup or call a renderer directly. AdsBlock uses the current page, board, or topic context to render the matching ad placement.
+
+### addLayerBelow
+
+Output markup when the bottom half of the `lp_custom` template layer renders. Light Portal bu kancayı etkin eklentiler için çalıştırır. A plugin using [`HasView`](./create-new.md#blade-templates) can echo its default view here.
+
+```php
+// Inside the Dragula plugin class.
+public function addLayerBelow(): void
+{
+    if (! $this->canDrag())
+        return;
+
+    echo $this->view();
+}
+```
 
 ## Bloklarla çalışma
 
 ### prepareBlockParams
 
-> Blok parametrelerinizi ekleme
+Bir blok eklentisinde, ArticleList gibi varsayılan seçenekleri `$e->args->params` dizisine yazın. Olay, blok türünü `$e->args->type` alanında da sunar. Dağıtıcı, eşleşen blok eklentisini ve varsa `BLOCK_OPTIONS` dinleyicilerini çağırır. HidingBlocks gibi ortak seçenek ekleyen eklentiler, varsayılanlarını `$e->args->baseParams` alanına yazar. Bloklar bölümü iki diziyi `params` öncelikli olacak şekilde birleştirir.
 
 ```php
+// Inside the ArticleList plugin class.
 public function prepareBlockParams(Event $e): void
 {
     $e->args->params = [
@@ -123,9 +184,10 @@ public function prepareBlockParams(Event $e): void
 
 ### validateBlockParams
 
-> Blok ekleme/düzenleme sırasında özel doğrulama kuralları ekleme
+Blok eklentisinde gönderilen seçeneklerin PHP filtrelerini `$e->args->params` alanına atayın. [prepareBlockParams](#prepareblockparams) içindeki ilgili anahtarları kullanın. Bir `BLOCK_OPTIONS` eklentisi ortak seçeneklerin filtrelerini yerleşik filtrelerin de bulunduğu `$e->args->baseParams` alanına kaydedebilir. Doğrulayıcı iki diziyi `params` öncelikli olacak şekilde birleştirir ve filtreleri kaydetme ve önizleme sırasında uygular.
 
 ```php
+// Inside the ArticleList plugin class.
 public function validateBlockParams(Event $e): void
 {
     $e->args->params = [
@@ -140,17 +202,18 @@ public function validateBlockParams(Event $e): void
 
 ### findBlockErrors
 
-> Blok ekleme/düzenleme sırasında özel hata işleme ekleme
+Kaydetme ve önizlemede `$e->args->data` içindeki filtrelenmiş verileri ve `data['options']` içindeki özel seçenekleri doğrulayın. Kanca her blok türü için çalışır, bu nedenle eklentiye özgü kuralları uygulamadan önce türü veya ilgili alanları kontrol edin. Hata anahtarlarını `$e->args->errors`, mesajları `$e->args->errorMessages` alanına ekleyin. You can supply a message for that key in `$e->args->errorMessages`. The validator otherwise reads the `lp_post_error_<key>` translation.
 
 ```php
+// Inside the AdsBlock plugin class.
 public function findBlockErrors(Event $e): void
 {
     if ($e->args->data['placement'] !== 'ads')
         return;
 
-    Lang::$txt['lp_post_error_no_ads_placement'] = $this->txt['no_ads_placement'];
+    $e->args->errorMessages['no_ads_placement'] = $this->txt['no_ads_placement'];
 
-    if (empty($e->args->data['parameters']['ads_placement'])) {
+    if (empty($e->args->data['options']['ads_placement'])) {
         $e->args->errors[] = 'no_ads_placement';
     }
 }
@@ -158,35 +221,49 @@ public function findBlockErrors(Event $e): void
 
 ### prepareBlockFields
 
-> Blok gönderim alanına özel alanlar ekleme
+Alan sınıflarıyla denetimler ekleyin. Tür ve seçenekler `$e->args->type` ve `$e->args->options` içindedir.
 
 ```php
+use LightPortal\Enums\Tab;
+use LightPortal\UI\Fields\CheckboxField;
+use LightPortal\UI\Fields\RadioField;
+use LightPortal\Utils\Str;
+
+// Inside the ArticleList plugin class.
 public function prepareBlockFields(Event $e): void
 {
+    $options = $e->args->options;
+
+    // ...
+
     RadioField::make('display_type', $this->txt['display_type'])
-        ->setTab(BlockArea::TAB_CONTENT)
+        ->setTab(Tab::CONTENT)
         ->setOptions($this->txt['display_type_set'])
-        ->setValue($e->args->options['display_type']);
+        ->setValue(Str::typed('int', $options['display_type']));
+
+    // ...
 
     CheckboxField::make('seek_images', $this->txt['seek_images'])
-        ->setValue($e->args->options['seek_images']);
+        ->setValue($options['seek_images']);
 }
 ```
 
 ### onBlockSaving
 
-> Blokları kaydetme/düzenleme sırasında özel eylemler
+Kanca, blok satırı eklendikten veya güncellendikten sonra, çeviriler ve seçenekler kaydedilmeden önce çalışır. `$e->args->item` blok kimliğidir. `$e->args->data` değişiklikleri kalan yazma işlemlerini etkileyebilir. Depo bu aşamada bloğun temel satırını zaten kaydetmiştir.
 
 ### onBlockRemoving
 
-> Blokları kaldırma sırasında özel eylemler
+Bloklar silinmeden verileri temizleyin. Kimlikler `$e->args->items` içindedir. SimpleChat ilişkili mesajları bu kimliklerle siler.
 
 ```php
+// Inside the SimpleChat plugin class.
 public function onBlockRemoving(Event $e): void
 {
-    foreach ($e->args->items as $item) {
-        $this->cache()->forget('block_' . $item . '_cache');
-    }
+    $delete = $this->sql->delete('lp_simple_chat_messages')
+        ->where(['block_id' => $e->args->items]);
+
+    $this->sql->execute($delete);
 }
 ```
 
@@ -194,9 +271,10 @@ public function onBlockRemoving(Event $e): void
 
 ### preparePageParams
 
-> Sayfa parametrelerinizi ekleme
+Sayfa formu hazırlanırken varsayılan seçenekleri `$e->args->params` dizisine ekleyin. Diğer sayfa eklentilerinin de varsayılanlarını kaydedebilmesi için ortak dizide kendi anahtarlarınızı kullanın. Varsayılan değerler sayfanın içerik türüne bağlıysa `$e->args->type` alanını kullanın.
 
 ```php
+// Inside the ExtendedMetaTags plugin class.
 public function preparePageParams(Event $e): void
 {
     $e->args->params['meta_robots'] = '';
@@ -206,9 +284,10 @@ public function preparePageParams(Event $e): void
 
 ### validatePageParams
 
-> Sayfa ekleme/düzenleme sırasında özel doğrulama kuralları ekleme
+Kendi anahtarlarınız için PHP filtrelerini ortak `$e->args->params` dizisine kaydedin. Filtreler geçerli içerik türüne bağlıysa türü `$e->args->type` alanından okuyun. Doğrulayıcı, kaydetme ve önizleme isteklerinde filtreleri gönderilen seçeneklere uygular.
 
 ```php
+// Inside the ExtendedMetaTags plugin class.
 public function validatePageParams(Event $e): void
 {
     $e->args->params['meta_robots'] = FILTER_DEFAULT;
@@ -218,112 +297,208 @@ public function validatePageParams(Event $e): void
 
 ### findPageErrors
 
-> Sayfa ekleme/düzenleme sırasında özel hata işleme ekleme
+Validate filtered page data from `$e->args->data` on save and preview requests. You can also validate related inputs such as file uploads, as ImageUpload does. [findBlockErrors](#findblockerrors) gibi `$e->args->errors` ve `$e->args->errorMessages` kullanın.
 
 ### preparePageFields
 
-> Sayfa gönderim alanına özel alanlar ekleme
+Alan sınıflarıyla denetim ekleyin ve `Tab` seçin. Tür ve seçenekler `$e->args->type` ve `$e->args->options` içindedir. Sayfa bağlamı özel işaretleme sağlar. ExtendedMetaTags `meta_robots` ve `meta_rating` alanlarını SEO’ya ekler.
 
 ```php
+use LightPortal\Enums\Tab;
+use LightPortal\UI\Fields\VirtualSelectField;
+
+// Inside the ExtendedMetaTags plugin class.
 public function preparePageFields(Event $e): void
 {
     VirtualSelectField::make('meta_robots', $this->txt['meta_robots'])
-        ->setTab(PageArea::TAB_SEO)
+        ->setTab(Tab::SEO)
         ->setOptions(array_combine($this->meta_robots, $this->txt['meta_robots_set']))
         ->setValue($e->args->options['meta_robots']);
+
+    VirtualSelectField::make('meta_rating', $this->txt['meta_rating'])
+        ->setTab(Tab::SEO)
+        ->setOptions(array_combine($this->meta_rating, $this->txt['meta_rating_set']))
+        ->setValue($e->args->options['meta_rating']);
 }
 ```
 
 ### onPageSaving
 
-> Sayfaları kaydetme/düzenleme sırasında özel eylemler
+Kanca, sayfa satırı eklendikten veya güncellendikten sonra, çeviriler, seçenekler ve etiketler kaydedilmeden önce çalışır. `$e->args->item` ilk kayıtta bile sayfa kimliğini içerir. `$e->args->data` değiştirilebilir. ImageUpload yeni kimlikle ekleri kaydeder ve sayfa seçeneklerini günceller. IndexNow, uygun sayfaları arama motorlarına bildirmek için kancayı kullanır.
 
 ### onCustomPageImport
 
-> özel sayfa içeri almada özel eylem
+Geçiş sırasında sayfalar veritabanından içe aktarılmadan önce onları düzenleyin. `$e->args->items` alanını güncelleyin veya ilgili seçenekleri ve yorumları `$e->args->params` ve `$e->args->comments` üzerinden iletin. Bu kanca, sayfalar veritabanından içe aktarılırken çalışır. Belirli bir geçişe özgü verileri işlemeden önce etkin içe aktarma alt eylemini kontrol edin. TinyPortalMigration, `import_from_tp` alt eylemini kontrol eder ve sayfa seçenekleriyle yorumları geri yükler.
 
 ```php
+// Inside the TinyPortalMigration plugin class.
 public function onCustomPageImport(Event $e): void
 {
-    $e->args->items = array_map(function ($item) {
-        $item['title'] = Utils::$smcFunc['htmlspecialchars']($item['title']);
+    if ($this->request()->get('sa') !== self::AREA)
+        return;
 
-        return $item;
-    }, $e->args->items);
+    $items = &$e->args->items;
+    $params = &$e->args->params;
+
+    foreach ($items as $pageId => $item) {
+        if (in_array('author', $item['options']) || in_array('date', $item['options']))
+            $params[] = [
+                'item_id' => $pageId,
+                'type'    => 'page',
+                'name'    => 'show_author_and_date',
+                'value'   => 1,
+            ];
+
+        if (in_array('commentallow', $item['options'])) {
+            $params[] = [
+                'item_id' => $pageId,
+                'type'    => 'page',
+                'name'    => 'allow_comments',
+                'value'   => 1,
+            ];
+        }
+
+        unset($items[$pageId]['options']);
+    }
+
+    $e->args->comments = $this->getComments(array_keys($items));
 }
 ```
 
 ### onPageRemoving
 
-> Sayfaları kaldırma sırasında özel eylemler
+Kalıcı silmeden önce verileri temizleyin. `$e->args->items` kullanıcının silebildiği kimliklerdir. ImageUpload ilgili ekleri kaldırır.
 
 ```php
+use Bugo\Compat\Attachment;
+use Laminas\Db\Sql\Predicate\Expression;
+
+// Inside the ImageUpload plugin class.
 public function onPageRemoving(Event $e): void
 {
-    foreach ($e->args->items as $item) {
-        $this->cache()->forget('page_' . $item . '_cache');
+    $select = $this->sql->select()
+        ->from(['a' => 'attachments'])
+        ->columns(['id_attach'])
+        ->join(
+            ['lp' => 'lp_params'],
+            new Expression(
+                'FIND_IN_SET(a.id_attach, lp.value) > 0 AND lp.type = ? AND lp.name = ?',
+                ['page', 'uploads']
+            ),
+            []
+        )
+        ->where(['lp.item_id' => $e->args->items]);
+
+    $result = $this->sql->execute($select);
+
+    $attachments = [];
+    foreach ($result as $row) {
+        $attachments[] = $row['id_attach'];
     }
+
+    if (empty($attachments))
+        return;
+
+    Attachment::remove(['id_attach' => $attachments]);
 }
 ```
 
 ### preparePageData
 
-> Portalın mevcut sayfa verilerini ek hazırlama
+Sayfa verilerini herkese açık gösterim veya yönetici düzenleme formu için hazırlayın. Kanca çalıştığında `PageRepository::prepareData()`, `can_view` ve `can_edit` alanlarını zaten doldurmuştur. Herkese açık isteklerde sayfa eylemi erişimi bu kancadan sonra denetler. `$e->args->data` alanını düzenleyin veya sayfaya özgü istekleri işlemek için kullanın. FavoritePages, sayfayı favorilere eklemek veya çıkarmak için sayfa kimliğini okur. `$e->args->isAuthor`, geçerli kullanıcının sayfayı yazıp yazmadığını belirtir.
 
 ```php
+// Inside the FavoritePages plugin class.
 public function preparePageData(Event $e): void
 {
-    $this->setTemplate()->withLayer('ads_placement_page');
+    if (! $this->request()->has('lp_favorite'))
+        return;
+
+    $pageId = (int) $e->args->data['id'];
+
+    if ($pageId < 1)
+        return;
+
+    $this->toggleFavoritePage($pageId);
 }
 ```
 
 ### beforePageContent
 
-> Portal sayfası içeriğinden önce bir şey görüntüleme yeteneği
+Yazı içinde içerikten önce çıktı üretin. Sayfa argümanı yoktur. `Utils::$context['lp_page']` değerini kullanın.
 
 ### afterPageContent
 
-> Portal sayfası içeriğinden sonra bir şey görüntüleme yeteneği
+Yazı içinde içerikten hemen sonra çıktı üretin. Sayfa argümanı yoktur. FavoritePages ve Reactions `Utils::$context['lp_page']` ile denetimleri seçer.
+
+### commentProviders
+
+Sağlayıcıyı **Sayfa yorumlarını göster** için `$e->args->providers` içinde kaydedin. Anahtar kayıtlı kimlik, değer etikettir. Kimlik eklenti adından farklı olabilir. TelegramComments `telegram` anahtarını [comments](#comments) içinde de kullanır.
+
+```php
+// Inside the TelegramComments plugin class.
+public function commentProviders(Event $e): void
+{
+    $e->args->providers['telegram'] = 'Telegram';
+}
+```
 
 ### comments
 
-> Portalın mevcut sayfa görünümüne özel yorum scripti ekleme
+Yorum sistemi etkinse portal bu kancayı yorumlara izin verilen sayfalarda çalıştırır. Seçilen değeri [commentProviders](#commentproviders) içinde kaydettiğiniz anahtarla karşılaştırın ve seçilen sağlayıcının HTML kodunu `$e->args->html` alanına atayın. Sayfa bu HTML kodunu görüntülenmesi için yorum şablon parçasına iletir. Değer `null` kalırsa sayfa yerleşik yorum API’sini kullanmaya devam eder. TelegramComments, bileşenin HTML kodunu vermeden önce site kimliğinin yapılandırılmış olmasını da denetler.
 
 ```php
-public function comments(): void
+use LightPortal\Utils\Setting;
+
+// Inside the TelegramComments plugin class.
+public function comments(Event $e): void
 {
-    if (! empty(Config::$modSettings['lp_show_comment_block']) && Config::$modSettings['lp_show_comment_block'] === 'disqus' && ! empty($this->context['shortname'])) {
-        Utils::$context['lp_disqus_comment_block'] = '
-            <div id="disqus_thread" class="windowbg"></div>
-            <script>
-                <!-- Your code -->
-            </script>';
-    }
+    if (Setting::getCommentBlock() !== 'telegram')
+        return;
+
+    if (empty($this->context['site_id']))
+        return;
+
+    $e->args->html = /** @lang text */ '
+        <div class="telegram_comments windowbg"></div>
+        <script src="https://comments.app/js/widget.js?3"
+            data-comments-app-website="' . $this->context['site_id'] . '"
+            data-limit="' . $this->context['comments_per_page'] . '"
+            data-color="' . str_replace('#', '', $this->context['widget_color']) . '"
+            ' . ($this->context['use_different_colors_for_names'] === '1' ? 'data-colorful="1"' : '') . '
+            ' . ($this->context['feedback'] === '1' ? 'data-dislikes="1"' : '') . '
+            ' . ($this->context['icons'] === '1' ? 'data-outlined="1"' : '') . '
+            data-dark="' . ($this->isDarkTheme($this->context['dark_themes']) ? '1' : '0') . '"
+            async
+        >
+        </script>';
 }
 ```
 
 ### commentButtons
 
-> Her yorumun altında özel butonlar ekleme
+Yerleşik yorum API’si yanıt için bir yorum hazırlarken oluşturulan düğmeleri `$e->args->buttons` alanına ekleyin. Yorum verileri salt okunur `$e->args->comment` dizisindedir. HTML, yorumun `extra_buttons` alanında istemciye gönderilir.
 
 ```php
+use Bugo\Compat\User;
+use Bugo\Compat\Utils;
+
+// Inside the Reactions plugin class.
 public function commentButtons(Event $e): void
 {
-    if (empty(Utils::$context['lp_page']['options']['allow_reactions']))
+    if (empty(Utils::$context['lp_page']['options'][self::PARAM]))
         return;
 
     $comment = $e->args->comment;
 
-    $comment['can_react'] = $comment['poster']['id'] !== User::$info['id'];
-    $comment['reactions'] = json_decode($comment['params']['reactions'] ?? '', true) ?? [];
-    $comment['prepared_reactions'] = $this->getReactionsWithCount($comment['reactions']);
-    $comment['prepared_buttons'] = json_decode($comment['prepared_reactions'], true);
+    $comment['can_react'] = $comment['poster']['id'] !== User::$me->id;
+    $reactions = json_decode($comment['params'][$this->name] ?? '', true) ?? [];
 
-    ob_start();
-
-    show_comment_reactions($comment);
-
-    $e->args->buttons[] = ob_get_clean();
+    $e->args->buttons[] = $this->view('comments_reactions', [
+        'comment'   => $comment,
+        'buttons'   => $this->getButtons(),
+        'reactions' => array_count_values($reactions),
+    ]);
 }
 ```
 
@@ -331,55 +506,79 @@ public function commentButtons(Event $e): void
 
 ### addSettings
 
-> Eklentinizin özel ayarlarını ekleme
+Alanları `$e->args->settings[$this->name]` içinde bildirin. Ekran devre dışı olanlar dahil kurulu eklentileri yükler. Arayüz ve depolama da hazırlanabilir.
+
+Örneğin TelegramComments, metin, tam sayı, renk, onay kutusu, tekli seçim ve çoklu seçim alanlarını tanımlamak için `SettingsFactory` kullanır.
 
 ```php
 use LightPortal\Plugins\SettingsFactory;
+use LightPortal\Utils\Str;
 
-// ...
-
+// Inside the TelegramComments plugin class.
 public function addSettings(Event $e): void
 {
-    $this->addDefaultValues(['some_color' => '#ff00ad']);
+    $this->addDefaultValues(['comments_per_page' => 10]);
+
+    $link = Str::html('a')
+        ->class('bbc_link')
+        ->target('_blank')
+        ->rel('noopener')
+        ->href($this->url)
+        ->addText($this->txt['site_id_subtext'])
+        ->toHtml();
 
     $e->args->settings[$this->name] = SettingsFactory::make()
-        ->text('some_text')
-        ->check('some_check')
-        ->int('some_int', ['min' => 1])
-        ->select('some_select', [1, 2, 3])
-        ->color('some_color')
-        ->range('some_range', ['max' => 10])
+        ->text('site_id', [
+            'subtext'  => $link,
+            'required' => true,
+        ])
+        ->int('comments_per_page')
+        ->color('widget_color')
+        ->check('use_different_colors_for_names')
+        ->select('feedback', $this->txt['feedback_set'])
+        ->select('icons', $this->txt['icons_set'])
+        ->multiselect('dark_themes', $this->getForumThemes())
         ->toArray();
 }
 ```
 
 ### saveSettings
 
-> Eklenti ayarları kaydedildikten sonra ek eylemler
+Kaydedilen eklentinin süzülmüş ayarlarını düzenleyin. `$e->args->settings`, portalın kancadan sonra kaydettiği, gönderilmiş anahtar ve değerlerin düz dizisidir. Eklenti ekranı kurulu eklentiler için bu kancayı çağırır. Değerleri değiştirmeden veya başka bir işlem yapmadan önce istekteki `plugin_name` alanını ya da eklentinize özgü bir ayarı denetleyin. DiceBear önbelleğini temizler, MainMenu ise istekten ek ayarlar oluşturur.
 
 ```php
+// Inside the DiceBear plugin class.
 public function saveSettings(Event $e): void
 {
-    $this->cache()->flush();
+    if (isset($e->args->settings['replace_missing_avatars'])) {
+        $this->cache()->flush();
+    }
 }
 ```
 
 ### prepareAssets
 
-> Kaynak hızını artırmak için harici stilleri, scriptleri ve görselleri kaydetme
+Eklenti yükleyicisinin varsayılan temada yayımlaması gereken dosyaları kaydedin. Her dinleyici `$e->args->builder` içinde `AssetBuilder` alır. `add()` ve `addMultiple()` indirmeleri, `addBundled()` paket içi dosyaları kaydeder. Kopyalar boyut veya tarih değişince varsayılan temadaki `scripts/light_portal/<plugin_name>`, `css/light_portal/<plugin_name>` ve `images/light_portal/<plugin_name>` yollarında yenilenir. Ad snake_case biçimindedir.
+
+ChessBoard betikleri, bir stil sayfasını ve görselleri kaydeder. Load prepared files from the hook that needs them. Chart gibi `prepareContent()` içinden `Theme::loadJavaScriptFile()` kullanarak yükleyin. Etkin eklentilerin kök `style.css` ve `script.js` dosyaları ayrıca paketlenir.
 
 ```php
+// Inside the ChessBoard plugin class.
 public function prepareAssets(Event $e): void
 {
-    $e->args->builder->scripts()->add('https://cdn.jsdelivr.net/npm/apexcharts@3/dist/apexcharts.min.js');
+    $e->args->builder->scripts()->addBundled(
+        'chessboard.js',
+        'stockfish/' . self::ENGINE . '.js',
+        'stockfish/' . self::ENGINE . '.wasm',
+    );
 
-    $e->args->builder->css()->add('https://cdn.jsdelivr.net/npm/apexcharts@3/dist/apexcharts.min.css');
+    $e->args->builder->css()->addBundled('chessboard.css');
 
-    $e->args->builder->images()->addMultiple([
-        'images/1.png',
-        'images/2.png',
-        'images/3.png',
-    ]);
+    $e->args->builder->images()->addBundled(
+        'images/standard.svg',
+        'images/staunty.svg',
+        'images/markers.svg',
+    );
 }
 ```
 
@@ -387,12 +586,17 @@ public function prepareAssets(Event $e): void
 
 ### frontModes
 
-> Ana sayfa için özel modlar ekleme
+Register the article service for a custom mode in `$e->args->modes` and make it available through the service container. `FrontPage` dispatches the hook before resolving the article service. `$e->args->currentMode` ile istek kipini seçin. Ayar listesi yerleşik kiplerden ayrı oluşturulur. Örnek SiteList’ten alınmıştır. BlogMode kendi kipini yalnız blog eyleminde seçer.
 
 ```php
+use function LightPortal\app;
+
+// Inside the SiteList plugin class.
 public function frontModes(Event $e): void
 {
-    $e->args->modes[$this->mode] = CustomArticle::class;
+    $e->args->modes[$this->mode] = SiteArticle::class;
+
+    app()->add(SiteArticle::class);
 
     $e->args->currentMode = $this->mode;
 }
@@ -400,9 +604,10 @@ public function frontModes(Event $e): void
 
 ### frontLayouts
 
-> Ana sayfada özel mantık ekleme
+`FrontPage` seçilen düzeni oluşturmadan hemen önce ana sayfayı hazırlayın. İşleyiciler `$e->args->renderer` alanını değiştirebilir, `$e->args->layout` alanını düzenleyebilir veya `$e->args->params` alanını güncelleyebilir. Olayı kullanmadan sayfa durumunu da güncelleyebilirler. MainMenu, görüntülemeden önce gezinme yolundaki etiketi değiştirir. LatteLayouts ve TwigLayouts ise bir görüntüleyici seçer.
 
 ```php
+// Inside the LatteLayouts plugin class.
 public function frontLayouts(Event $e): void
 {
     if (! str_contains($e->args->layout, $this->extension))
@@ -414,106 +619,125 @@ public function frontLayouts(Event $e): void
 
 ### layoutExtensions
 
-> Özel düzen uzantıları ekleyelim
+`portal_layouts` uzantılarını kaydedin. Oluşturucuyu [frontLayouts](#frontlayouts) ile ekleyin. LatteLayouts `'.latte'` değerli `$this->extension` kullanır.
 
 ```php
+// Inside the LatteLayouts plugin class.
 public function layoutExtensions(Event $e): void
 {
-    $e->args->extensions[] = '.twig';
+    $e->args->extensions[] = $this->extension;
 }
 ```
 
 ### frontAssets
 
-> Ana sayfada özel scriptler ve stiller ekleme
+`FrontPage::prepareArticles()`, `Utils::$context['lp_frontpage_articles']` dizisini doldurduktan sonra ana sayfa kaynaklarını ve kart ayrıntılarını hazırlayın. Kanca yazı argümanı almaz. Kartları güncellemek veya sayfa kaynaklarını yüklemek için bağlamı kullanın. Örneğin Dragula, kartların sürüklenebilmesi için Datastar’ı yükler.
 
 ```php
-use LightPortal\Assets\ExternalCss;
 use LightPortal\Assets\ExternalJs;
 
-// ...
-
+// Inside the Dragula plugin class.
 public function frontAssets(): void
 {
+    if (! $this->canDrag())
+        return;
+
     $this->loadExternalResources(
-        new ExternalCss('https://cdn.jsdelivr.net/npm/dragula@3/dist/dragula.min.css'),
-        new ExternalJs('https://cdn.jsdelivr.net/npm/dragula@3/dist/dragula.min.js'),
+        new ExternalJs(
+            'https://cdn.jsdelivr.net/gh/starfederation/datastar@v1/bundles/datastar.js',
+            attributes: ['type' => 'module']
+        ),
     );
 }
 ```
 
+Değiştirdiğiniz kartı `Utils::$context['lp_frontpage_articles'][$id]` alanına geri yazın. Disqus kaynakları yükler ve kartları günceller. FacebookComments yorum sayısının işaretlemesini, TopicRatingBar ise yazı verilerindeki mevcut puanları ekler. Görüntülenme ve yorum ayrıntıları etkinse standart kart altbilgisi `['replies']['after']` alanına eklenen HTML’yi gösterir.
+
 ### frontTopics
 
-> _init_ fonksiyonuna özel sütunlar, tablolar, where'ler, parametreler ve sıralamalar ekleme
+Bölüm kartı sorgusunu [frontTopics](#fronttopics) gibi ayarlayın. Konu sorgusunu `$e->args->columns`, `joins`, `params`, `wheres` ve `orders` ile değiştirin. Birleştirme işlevi select nesnesini alır. Joins and filters apply to both the card query and the total count. Use the `t` alias for the topics table. TopicRatingBar burada bir birleştirme ekler ve elde edilen satırı [frontTopicsRow](#fronttopicsrow) içinde okur.
 
 ```php
+use Laminas\Db\Sql\Select;
+
+// Inside the TopicRatingBar plugin class.
 public function frontTopics(Event $e): void
 {
-    $e->args->wheres[] = ['t.num_replies > ?' => 1];
+    if (! class_exists('TopicRatingBar'))
+        return;
+
+    $e->args->joins[] = fn(Select $select) => $select->join(
+        ['tr' => 'topic_ratings'],
+        't.id_topic = tr.id',
+        ['total_votes', 'total_value'],
+        Select::JOIN_LEFT
+    );
 }
 ```
 
 ### frontTopicsRow
 
-> _getData_ fonksiyonuyla sorgu sonuçları üzerinde çeşitli manipülasyonlar
+Portal konu kartını makale listesine eklemeden önce kartı düzenleyin. `$e->args->articles` yalnızca geçerli kartı `id_topic` anahtarıyla içerir. `$e->args->row` kaynak satırı içerir. Kartı mevcut anahtarı altında düzenleyin. Listenin tamamı için [frontAssets](#frontassets) kullanın.
 
 ```php
+// Inside the TopicRatingBar plugin class.
 public function frontTopicsRow(Event $e): void
 {
-    $e->args->articles[$e->args->row['id_topic']]['replies'] = $e->args->row['num_replies'] ?? 0;
+    $e->args->articles[$e->args->row['id_topic']]['rating'] = empty($e->args->row['total_votes'])
+        ? 0 : (number_format($e->args->row['total_value'] / $e->args->row['total_votes']));
 }
 ```
 
 ### frontPages
 
-> _init_ işlevine özel sütunlar, joinler, where şartları, parametreler ve sıralamalar ekleme
-
-```php
-public function frontPages(Event $e): void
-{
-    $e->args->joins[] = fn(Select $select) => $select->join(
-        ['lc' => 'lp_comments'],
-        'lp.page_id = lc.page_id',
-        ['num_comments'],
-        Select::JOIN_LEFT
-    );
-
-    $e->args->wheres[] = ['lc.approved' => 1];
-}
-```
+Sayfa kartları için sorguyu özelleştirin. Olay, [frontTopics](#fronttopics) ile aynı sorgu dizilerini sunar. Portal sayfaları tablosu için `p` takma adını kullanın.
 
 ### frontPagesRow
 
-> _getData_ fonksiyonuyla sorgu sonuçları üzerinde çeşitli manipülasyonlar
-
-```php
-public function frontPagesRow(Event $e): void
-{
-    $e->args->articles[$e->args->row['id']]['comments'] = $e->args->row['num_comments'] ?? 0;
-}
-```
+Portal sayfa kartını makale listesine eklemeden önce kartı düzenleyin. [frontTopicsRow](#fronttopicsrow) gibi bu olay, mevcut `page_id` anahtarıyla tek bir kartı ve `$e->args->row` alanında kaynak satırı sunar.
 
 ### frontBoards
 
-> _init_ fonksiyonuna özel sütunlar, tablolar, where'ler, parametreler ve sıralamalar ekleme
+Forum bölümü kartları için sorguyu özelleştirin. Olay, [frontTopics](#fronttopics) ile aynı sorgu dizilerini sunar. Forum bölümleri tablosu için `b` takma adını kullanın.
 
 ```php
+// Inside the FaBoardIcons plugin class.
 public function frontBoards(Event $e): void
 {
-    $e->args->columns['num_topics'] = new Expression('MIN(b.num_topics)');
+    if (! $this->isBaseModInstalled())
+        return;
 
-    $e->args->wheres[] = fn(Select $select) => $select->where->greaterThan('b.num_topics', 5);
+    $e->args->columns[] = 'b.fabi_icon, b.fabi_color';
 }
 ```
 
 ### frontBoardsRow
 
-> _getData_ fonksiyonuyla sorgu sonuçları üzerinde çeşitli manipülasyonlar
+Portal forum bölümü kartını makale listesine eklemeden önce kartı düzenleyin. [frontTopicsRow](#fronttopicsrow) gibi bu olay, mevcut `id_board` anahtarıyla tek bir kartı ve `$e->args->row` alanında kaynak satırı sunar. FaBoardIcons bu kancayı [frontBoards](#frontboards) içinde seçtiği verilerle kullanır.
 
 ```php
+use Bugo\Compat\Config;
+use LightPortal\Utils\Str;
+
+// Inside the FaBoardIcons plugin class.
 public function frontBoardsRow(Event $e): void
 {
-    $e->args->articles[$e->args->row['id_board']]['custom_field'] = 'value';
+    if (! $this->isBaseModInstalled())
+        return;
+
+    $boards = &$e->args->articles;
+    $row = $e->args->row;
+
+    $icon = ! empty($row['fabi_icon']) && empty(Config::$modSettings['fabi_force_default_icon'])
+        ? $row['fabi_icon']
+        : (empty(Config::$modSettings['fabi_default_icon']) ? 'fas fa-comments' : Config::$modSettings['fabi_default_icon']);
+
+    $color = ! empty($row['fabi_color']) && empty(Config::$modSettings['fabi_force_default_color'])
+        ? $row['fabi_color']
+        : (empty(Config::$modSettings['fabi_default_color']) ? '' : Config::$modSettings['fabi_default_color']);
+
+    $boards[$row['id_board']]['title'] = Str::html('i')->class($icon . ' fa')
+        ->style(empty($color) ? null : 'color: ' . $color) . ' ' . $boards[$row['id_board']]['title'];
 }
 ```
 
@@ -521,45 +745,32 @@ public function frontBoardsRow(Event $e): void
 
 ### prepareIconList
 
-> FontAwesome yerine özel ikon listesi ekleme
+Simge seçicinin listesini arama terimine göre süzülmeden önce özelleştirin. `$e->args->icons` dizisine simgeler ekleyin veya listeyi değiştirin. Her seçeneği görüntülemek için kullanılan `sprintf()` şablonu `$e->args->template` alanından değiştirilebilir. Örnek, listesini `getIconList()` içinde önbelleğe alan LineAwesomeIcons’a dayanır.
 
 ```php
+// Inside the LineAwesomeIcons plugin class.
 public function prepareIconList(Event $e): void
 {
-    if (($mainIcons = $this->cache()->get('all_main_icons', 30 * 24 * 60 * 60)) === null) {
-        $set = $this->getIconSet();
+    $laIcons = $this->cache()->remember('all_la_icons', $this->getIconList(...), 30 * 24 * 60 * 60);
 
-        $mainIcons = [];
-        foreach ($set as $icon) {
-            $mainIcons[] = $this->prefix . $icon;
-        }
-
-        $this->cache()->put('all_main_icons', $mainIcons, 30 * 24 * 60 * 60);
-    }
-
-    $e->args->icons = array_merge($e->args->icons, $mainIcons);
+    $e->args->icons = array_merge($e->args->icons, $laIcons);
 }
 ```
 
 ### prepareIconTemplate
 
-> İkonları görüntülemek için özel şablon ekleme
-
-```php
-public function prepareIconTemplate(Event $e): void
-{
-    $e->args->template = "<i class=\"custom-class {$e->args->icon}\" aria-hidden=\"true\"></i>";
-}
-```
+`Icon::parse()` çıktısını boş olmayan simgeler için ayarlayın. `$e->args->icon` okuyup `$e->args->template` değiştirin. `Icon::get()` veya `Icon::all()` için [changeIconSet](#changeiconset) kullanın.
 
 ### changeIconSet
 
-> `Utils::$context['lp_icon_set']` dizisi aracılığıyla mevcut arayüz ikonlarını genişletme yeteneği
+`$e->args->set` içinde simge anahtarlarını CSS sınıflarına eşleyin. İşaretlemeyi `LightPortal\Utils\Icon` sınıfındaki `Icon::get()` veya `Icon::all()` ile alın.
 
 ```php
+// Inside the Events plugin class.
 public function changeIconSet(Event $e): void
 {
-    $e->args->set['snowman'] = 'fa-solid fa-snowman';
+    $e->args->set['cake']  = 'fas fa-cake-candles';
+    $e->args->set['event'] = 'fas fa-calendar-days';
 }
 ```
 
@@ -567,25 +778,60 @@ public function changeIconSet(Event $e): void
 
 ### extendBasicConfig
 
-> Portal temel ayarları alanında özel yapılandırmalar ekleme
+Temel ayarlar formu görüntülenmeden veya kaydedilmeden önce SMF ayar tanımlarını `$e->args->configVars` alanına ekleyin. Formdaki bir alana sekme atamak için `tab` kullanın. BlogMode bu kancayla izinler sekmesine bir paylaşım izni ekler.
 
 ```php
+use Bugo\Compat\Lang;
+use LightPortal\Areas\Configs\BasicConfig;
+
+// Inside the BlogMode plugin class.
 public function extendBasicConfig(Event $e): void
 {
-    $e->args->configVars[] = ['text', 'option_key', 'subtext' => $this->txt['my_mod_description']];
+    Lang::setTxt('groups_light_portal_post_blog_entries', $this->txt['group_permission']);
+    Lang::setTxt('permissionname_light_portal_post_blog_entries', $this->txt['permission']);
+
+    $configVars = &$e->args->configVars;
+
+    $key = array_search('light_portal_approve_pages', array_column($configVars, 1)) + 1;
+
+    $configVars = array_merge(
+        array_slice($configVars, 0, $key, true),
+        [
+            [
+                'permissions',
+                'light_portal_post_blog_entries',
+                'tab' => BasicConfig::TAB_PERMISSIONS,
+            ],
+        ],
+        array_slice($configVars, $key, count($configVars), true)
+    );
 }
 ```
 
 ### extendAdminAreas
 
-> Yönetim Merkezi'nde portal özel alanları ekleme
+Yönetim merkezinde Light Portal altında bölümleri ve alt bölümleri tanımlayın. `$e->args->areas` portalın menü tanımlarını içerir. Yeni bir alt bölüm için burada ve istenen `sa` değeri için işlevi kaydeden bölüm kancasında aynı anahtarı kullanın. Aşağıdaki içe aktarma örnekleri `import_from_ep` kullanır.
 
 ```php
+use Bugo\Compat\User;
+use LightPortal\Utils\Icon;
+
+// Inside the EhPortalMigration plugin class.
 public function extendAdminAreas(Event $e): void
 {
-    if (User::$info['is_admin']) {
-        $e->args->areas['lp_pages']['subsections']['import_from_ep'] = [
-            Utils::$context['lp_icon_set']['import'] . $this->txt['label_name']
+    $areas = &$e->args->areas;
+
+    if (User::$me->is_admin) {
+        $areas['lp_blocks']['subsections'][self::AREA] = [
+            Icon::get('import') . $this->txt['label_name']
+        ];
+
+        $areas['lp_pages']['subsections'][self::AREA] = [
+            Icon::get('import') . $this->txt['label_name']
+        ];
+
+        $areas['lp_categories']['subsections'][self::AREA] = [
+            Icon::get('import') . $this->txt['label_name']
         ];
     }
 }
@@ -593,49 +839,83 @@ public function extendAdminAreas(Event $e): void
 
 ### extendBlockAreas
 
-> Blok alanı ayarlarına özel sekmeler ekleme
+Bloklar bölümü seçilen alt eylemi çağırmadan önce bölümü hazırlayın. Yeni bir alt eylemi işlemek için `$e->args->areas` alanına çağrılabilir bir işlev ekleyin veya mevcut bölümün işaretlemesini hazırlayın. AdsBlock, alt eylem kaydetmeden gizli formunu `Utils::$context['insert_after_template']` alanına ekler. Aşağıdaki örnek EhPortal içe aktarma işleyicisini kaydeder.
 
 ```php
+use LightPortal\Database\PortalSqlInterface;
+use LightPortal\Utils\ErrorHandlerInterface;
+
+use function LightPortal\app;
+
+// Inside the EhPortalMigration plugin class.
 public function extendBlockAreas(Event $e): void
 {
-    $e->args->areas['import_from_tp'] = [new BlockImport(), 'main'];
+    app()->add(BlockImport::class)
+        ->addArguments([PortalSqlInterface::class, ErrorHandlerInterface::class]);
+
+    $e->args->areas[self::AREA] = [app(BlockImport::class), 'main'];
 }
 ```
 
 ### extendPageAreas
 
-> Sayfa alanı ayarlarına özel sekmeler ekleme
+Sayfalar alt bölümü için işleyici kaydedin.
 
 ```php
+use LightPortal\Database\PortalSqlInterface;
+use LightPortal\Utils\ErrorHandlerInterface;
+
+use function LightPortal\app;
+
+// Inside the EhPortalMigration plugin class.
 public function extendPageAreas(Event $e): void
 {
-    $e->args->areas['import_from_ep'] = [new Import(), 'main'];
+    app()->add(PageImport::class)
+        ->addArguments([PortalSqlInterface::class, ErrorHandlerInterface::class]);
+
+    $e->args->areas[self::AREA] = [app(PageImport::class), 'main'];
 }
 ```
 
 ### extendCategoryAreas
 
-> Kategori alanı ayarlarına özel sekmeler ekleme
+Kategoriler alt bölümü için işleyici kaydedin.
 
 ```php
+use LightPortal\Database\PortalSqlInterface;
+use LightPortal\Utils\ErrorHandlerInterface;
+
+use function LightPortal\app;
+
+// Inside the EhPortalMigration plugin class.
 public function extendCategoryAreas(Event $e): void
 {
-    $e->args->areas['import_from_tp'] = [new Import(), 'main'];
+    app()->add(CategoryImport::class)
+        ->addArguments([PortalSqlInterface::class, ErrorHandlerInterface::class]);
+
+    $e->args->areas[self::AREA] = [app(CategoryImport::class), 'main'];
 }
 ```
 
 ### extendTagAreas
 
-> Etiket alanı ayarlarına özel sekmeler ekleme
+Etiket alt bölümleri için `$e->args->areas` içinde işleyiciler kaydedin. Menü için [extendAdminAreas](#extendadminareas) kullanın.
 
 ### extendPluginAreas
 
-> Eklenti alanı ayarlarına özel sekmeler ekleme
+Eklenti alt eyleminden önce `$e->args->areas` içine işlev kaydedin. This hook runs before the Plugins controller calls the selected subaction. PluginMaker, [extendAdminAreas](#extendadminareas) içindeki `add` girişinin işleyicisini kaydeder.
 
 ```php
+use LightPortal\Events\EventDispatcherInterface;
+
+use function LightPortal\app;
+
+// Inside the PluginMaker plugin class.
 public function extendPluginAreas(Event $e): void
 {
-    $e->args->areas['add'] = [new Handler(), 'add'];
+    app()->add(Handler::class)->addArgument(EventDispatcherInterface::class);
+
+    $e->args->areas['add'] = [app(Handler::class), 'add'];
 }
 ```
 
@@ -643,14 +923,13 @@ public function extendPluginAreas(Event $e): void
 
 ### credits
 
-> Kullanılan kütüphanelerin/scriptlerin vb. telif haklarını ekleme
+Eklentinizin kullandığı bir bileşenin sahibini portalın katkıda bulunanlar sayfasında belirtin. Kaydı `$e->args->links` alanına eklenti adını anahtar olarak kullanarak ekleyin.
 
 ```php
 use LightPortal\Enums\License;
 use LightPortal\Plugins\CreditsFactory;
 
-// ...
-
+// Inside the BootstrapIcons plugin class.
 public function credits(Event $e): void
 {
     $e->args->links[$this->name] = CreditsFactory::make()
@@ -664,7 +943,7 @@ public function credits(Event $e): void
 
 ### downloadRequest
 
-> portal eklentilerini indirme taleplerini karşılama
+İndirmeler için SMF ek aramasını genişletin. `$e->args->attachRequest` başvuru ile aktarılır. Mevcut sonucu koruyun ve yalnız eklentinizin işlediği ekleri sağlayın.
 
 ```php
 public function downloadRequest(Event $e): void

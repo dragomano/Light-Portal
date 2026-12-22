@@ -1,5 +1,5 @@
 ---
-description: Saludos a los lectores de la documentación
+description: Begrüßung der Leserinnen und Leser der Dokumentation
 ---
 
 # Einführung
@@ -10,4 +10,4 @@ Willkommen zum Light-Portal-Schnellstart!
 
 ---
 
-Have any questions or suggestions? Feel free to post them on [the support topic](https://www.simplemachines.org/community/index.php?topic=572393.0) or right here — I’ll get back to you as soon as I can.
+Fragen und Vorschläge können Sie im [Supportthema](https://www.simplemachines.org/community/index.php?topic=572393.0) oder in den Kommentaren dieser Seite posten. Ich antworte Ihnen so schnell wie möglich.

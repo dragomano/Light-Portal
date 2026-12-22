@@ -2,15 +2,12 @@
 description: Navodila, kako dodati prilagojene komentarje za strani portala
 ---
 
-# Dodaj lasten sistem komentarjev
+# Dodaj sistem komentarjev
 
-Recimo, da nisi zadovoljen s privzetim sistemom komentarjev in se odločiš integrirati zunanjo storitev.
+Namesti in omogoči vtičnik za komentarje, ki podpira tvojo različico Light Portal. Na voljo so med drugim Disqus, FacebookComments, Giscus, TelegramComments in VkComments.
 
-Izberi in omogoči enega od vtičnikov za komentarje:
+1. Odpri nastavitve vtičnika in vnesi podatke, ki jih zahteva storitev.
+2. V **Portal → Nastavitve → Strani in bloki** izberi ponudnika pri možnosti **Prikaži komentarje** in shrani nastavitve.
+3. Na vsaki želeni strani odpri zavihek **Prilagoditve**, omogoči **Dovoli komentarje** in shrani stran.
 
-- Disqus
-- FacebookComments
-- Giscus
-- VkComments
-
-Spremeni nastavitve vtičnika glede na svoje potrebe, nato pojdi v območje _Portal => Nastavitve => Strani in bloki_, poišči možnost z oznako **Prikaži komentarje** na strani in izberi želeno različico. Na koncu shrani svoje nastavitve.
+Za lasten vtičnik za komentarje glej kavlja [commentProviders](../plugins/all-hooks.md#commentproviders) in [comments](../plugins/all-hooks.md#comments).

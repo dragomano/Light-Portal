@@ -9,7 +9,7 @@ Ta razdelek prikazuje vse bloke portala, ne glede na to, ali so omogočeni ali o
 
 Pri vsakem bloku so prikazani ikona, opis ali naslov, tip, lokacija izhoda, pomembnost in seznam možnih dejanj.
 
-![Manage blocks](manage_blocks.png)
+![Upravljanje blokov](manage_blocks.png)
 
 Za vsak blok so na voljo naslednja dejanja:
 

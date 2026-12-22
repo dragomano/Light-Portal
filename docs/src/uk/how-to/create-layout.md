@@ -1,98 +1,99 @@
 ---
-description: Comprehensive guide to Light Portal's template system, Blade templating, layouts, and themes
+description: Система шаблонів, синтаксис Blade, макети й теми Light Portal
 ---
 
-# Create custom layouts
+# Створення власних макетів
 
-Light Portal uses a flexible template system based on [BladeOne](https://github.com/EFTEC/BladeOne), a standalone implementation of Laravel's Blade templating engine. This system allows you to customize the appearance and structure of your portal through layouts, themes, and reusable components.
+Light Portal використовує [BladeOne](https://github.com/EFTEC/BladeOne), незалежну реалізацію шаблонізатора Blade від Laravel. Макети, теми й повторно використовувані компоненти дають змогу налаштувати вигляд і структуру порталу.
 
-## Template system
+## Система шаблонів
 
-### Blade templating engine
+### Шаблонізатор Blade
 
-Blade is a powerful templating engine that provides clean, readable syntax for mixing PHP with HTML. Key features:
+Blade — потужний шаблонізатор із чітким, читабельним синтаксисом для поєднання PHP та HTML. Нижче наведено його основні можливості.
 
-- **Template Inheritance**: Use `@extends` and `@section` directives to create layout hierarchies
-- **Includes**: Reuse components with `@include` directives
-- **Control Structures**: PHP-like syntax with `@if`, `@foreach`, `@while`, etc.
+- **Успадкування шаблонів** — створюйте ієрархії через `@extends` і `@section`.
+- **Підключення** — повторно використовуйте компоненти через `@include`.
+- **Керувальні структури** — використовуйте подібні до PHP директиви `@if`, `@foreach` і `@while`.
 
-See detailed information about Blade markup [here](https://github.com/EFTEC/BladeOne/wiki/Template-variables).
+Дивіться [довідку із синтаксису Blade](https://github.com/EFTEC/BladeOne/wiki/Template-variables).
 
-### Layouts
+### Макети
 
-Layouts define the overall structure of your front page. Located in `/Themes/default/LightPortal/layouts/`, they determine how front page articles are arranged. Examples include:
+Файли в `/Themes/default/LightPortal/layouts/` визначають структуру головної сторінки й розташування статей. Нижче наведено кілька прикладів.
 
-- `default.blade.php` - Standard grid layout
-- `simple.blade.php` - Minimalist design
-- `modern.blade.php` - Contemporary styling
-- `featured_grid.blade.php` - Highlighted content grid
+- `default.blade.php` — Стандартна сітка
+- `simple.blade.php` — Мінімалістичний дизайн
+- `modern.blade.php` — Сучасний стиль
+- `featured_grid.blade.php` — Сітка вибраного вмісту
+- `journal.blade.php` - Вибрані статті перед рештою списку
+- `chronicle.blade.php` - Статті, згруповані за датою
 
-### Partials
+### Фрагменти
 
-Reusable template components stored in `/Themes/default/LightPortal/layouts/partials/`:
+Повторно використовувані компоненти зберігаються в `/Themes/default/LightPortal/layouts/partials/`.
 
-- `base.blade.php` - Main layout wrapper
-- `card.blade.php` - Article card template
-- `pagination.blade.php` - Page navigation
-- `image.blade.php` - Image display component
+- `base.blade.php` — Основний контейнер макета
+- `card.blade.php` — Шаблон картки статті
+- `pagination.blade.php` — Навігація між сторінками
+- `image.blade.php` — Компонент показу зображень
 
-### Themes and assets
+### Теми та ресурси
 
-- `/Themes/default/LightPortal`: Portal templates files
-- `/languages/LightPortal`: Localization files
-- `/css/light_portal`: CSS enhancements
-- `/scripts/light_portal`: JavaScript enhancements
+- `/Themes/default/LightPortal` — Шаблони порталу
+- `/languages/LightPortal` — Файли перекладів
+- `/css/light_portal` — Доповнення CSS
+- `/scripts/light_portal` — Доповнення JavaScript
 
-## Layout example
+## Приклад макета
 
-In addition to existing front page layouts, you can always add your own.
+До вбудованих макетів головної сторінки можна додати власні.
 
-Щоб зробити це, створіть файл `custom.blade.php` у каталозі `/Themes/default/portal_layouts`:
+Створіть `custom.blade.php` у `/Themes/default/portal_layouts`. На великих екранах приклад показує статті у дві колонки й повторно використовує вбудовані фрагменти картки, зображення та навігації між сторінками.
 
-```php:line-numbers {6,16}
+```blade
 @extends('partials.base')
 
 @section('content')
-	<!-- <div> @dump($context['user']) </div> -->
-
-	<div class="lp_frontpage_articles article_custom">
-		@include('partials.pagination')
+	<div class="lp_frontpage_articles article_view">
+		@include('partials.pagination', ['position' => 'top'])
 
 		@foreach ($context['lp_frontpage_articles'] as $article)
-			<div class="
-				col-xs-12 col-sm-6 col-md-4
-				col-lg-{{ $context['lp_frontpage_num_columns'] }}
-				col-xl-{{ $context['lp_frontpage_num_columns'] }}
-			">
-				<figure class="noticebox">
-					{!! parse_bbc('[code]' . print_r($article, true) . '[/code]') !!}
-				</figure>
+			<div class="col-xs-12 col-md-6">
+				<article class="roundframe{{ $article['css_class'] ?? '' }}">
+					@include('partials.image', ['article' => $article])
+					@include('partials.card', ['article' => $article])
+				</article>
 			</div>
 		@endforeach
 
 		@include('partials.pagination', ['position' => 'bottom'])
 	</div>
 @endsection
-
-<style>
-.article_custom {
-	// Your CSS
-}
-</style>
 ```
 
-After that you will see a new front page layout - `Custom` - on the portal settings:
+У налаштуваннях порталу відкрийте **Головна сторінка → Картки статей** і виберіть **Custom** у полі **Шаблон карток статей**.
 
-![Select custom template](set_custom_template.png)
+![Вибір власного шаблону](set_custom_template.png)
 
-Ви можете створити стільки таких макетів, скільки захочете. Використовуйте `debug.blade.php` та інші макети в `/Themes/default/LightPortal/layouts` як приклади.
+Візьміть за приклад вбудовані макети з `/Themes/default/LightPortal/layouts`. Для інших форматів увімкніть відповідний шаблонізатор, наприклад **LatteLayouts** або **TwigLayouts**. Ці плагіни реєструють розширення файлу й шаблонізатор через [layoutExtensions](../plugins/all-hooks.md#layoutextensions) та [frontLayouts](../plugins/all-hooks.md#frontlayouts).
 
-## CSS customizing
+## Налаштування CSS
 
-You can easily change the look of anything by adding your own styles. Just create a new file called `portal_custom.css` in the `Themes/default/css` directory and put your CSS there.
+Щоб легко змінити вигляд будь-якого елемента, додайте власні стилі. Створіть новий файл `portal_custom.css` у каталозі `Themes/default/css` і додайте до нього свій CSS.
+
+```css
+/*
+  Спільний колір акценту плагінів порталу. Задайте будь-який колір CSS, щоб змінити його в усіх плагінах.
+  Видаліть властивість, щоб зберегти типовий помаранчевий колір теми (#ff9400).
+*/
+:root {
+	--lp-accent: #4a90d9;
+}
+```
 
 :::tip Порада
 
-If you have created your own front page template and want to share it with the developer and other users, use https://codepen.io/pen/ or other similar resources.
+Щоб поділитися шаблоном головної сторінки з автором та іншими користувачами, скористайтеся https://codepen.io/pen/ або подібним сервісом.
 
 :::

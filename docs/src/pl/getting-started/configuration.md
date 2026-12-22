@@ -14,7 +14,7 @@ Nie opiszemy szczegółowo każdego z dostępnych ustawień, wymienimy tylko te 
 
 W tej sekcji można w pełni dostosować stronę główną portalu, włączyć tryb autonomiczny oraz zmienić uprawnienia użytkowników dotyczące dostępu do elementów portalu.
 
-### Ustawienia strony głównej i artykułów
+### Ustawienia strony głównej i artykułów {#settings-for-the-front-page-and-articles}
 
 Aby zmienić zawartość strony głównej portalu, wybierz odpowiedni tryb „strona główna portalu”:
 
@@ -32,7 +32,7 @@ W tym trybie możesz określić własną stronę główną i usunąć niepotrzeb
 
 ### Uprawnienia
 
-Tutaj po prostu zauważysz, że WHO może i co może zrobić z różnymi elementami (blokami i stronami) portalu.
+Określ, kto może uzyskiwać dostęp do bloków i stron portalu i jakie czynności mogą wykonywać te osoby.
 
 ## Strony i bloki
 
@@ -42,7 +42,7 @@ W tej sekcji można zmienić ogólne ustawienia stron i bloków używanych zaró
 
 W tej sekcji możesz zmienić niektóre ustawienia istniejących paneli portalowych i dostosować kierunek bloków w tych panelach.
 
-![Panels](panels.png)
+![Panele portalu](panels.png)
 
 ## Inne
 
@@ -50,8 +50,8 @@ W tej sekcji możesz zmienić różne ustawienia pomocnicze portalu, które mog�
 
 ### Tryb kompatybilności
 
-- Wartość parametru **akcji** portalu, można zmienić to ustawienie na Portal Światła w połączeniu z innymi podobnymi modyfikacjami. Następnie strona główna zostanie otwarta pod podanym adres.
-- Parametr **strony** dla stron portalu, patrz powyżej. Podobnie jest w przypadku stron portalu – wystarczy zmienić parametr, a strony otworzą się pod innymi adresami URL.
+- Zmień parametr `action`, aby używać Light Portal razem z podobnymi modyfikacjami. Strona główna otworzy się pod podanym adresem.
+- Podobnie jak w przypadku `action`, zmień parametr `page`, aby strony portalu otwierały się pod innymi adresami URL.
 
 ### Konserwacja
 

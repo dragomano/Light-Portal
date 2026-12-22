@@ -5,11 +5,11 @@ order: 1
 
 # Διαχείριση μπλοκ
 
-This section shows all the portal blocks that are set up, whether they're enabled or disabled. The blocks are sorted by panel.
+Εδώ εμφανίζονται όλα τα ρυθμισμένα μπλοκ, ενεργά και ανενεργά, ομαδοποιημένα ανά πλαίσιο.
 
-For each block, we see its icon, title or description, type, output panel, priority, and a list of available actions.
+Για κάθε μπλοκ εμφανίζονται το εικονίδιο, ο τίτλος ή η περιγραφή, ο τύπος, το πλαίσιο, η προτεραιότητα και οι διαθέσιμες ενέργειες.
 
-![Manage blocks](manage_blocks.png)
+![Διαχείριση μπλοκ](manage_blocks.png)
 
 Οι ακόλουθες ενέργειες είναι διαθέσιμες για κάθε μπλοκ:
 

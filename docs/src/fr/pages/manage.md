@@ -5,11 +5,11 @@ order: 1
 
 # Gérer les pages
 
-This section shows all the pages you've created that you can edit. You can search for them by their title or slug.
+Cette liste regroupe les pages que vous avez créées et que vous pouvez modifier. Recherchez par titre ou par slug. Les résultats s’affichent à mesure que vous tapez, sans rechargement, avec le nombre de correspondances. `*` représente un texte quelconque et `?` un seul caractère. Par exemple, `col*r` trouve `color-conversion`. Les autres caractères, dont `%` et `_`, sont recherchés tels quels.
 
-Each page shows its ID, creation or last updated date, view count, comment count, page type, slug, and title. You also see a list of actions you can do with it.
+Chaque page affiche son identifiant, sa date de création ou de modification, le nombre de vues et de commentaires, le type, le slug et le titre, ainsi que les actions disponibles.
 
-![Manage pages](manage_pages.png)
+![Gérer les pages](manage_pages.png)
 
 Les actions suivantes sont disponibles pour chaque page :
 
@@ -17,4 +17,4 @@ Les actions suivantes sont disponibles pour chaque page :
 - Modifier — modifier la page sélectionnée
 - Supprimez
 
-Des actions de masse avec des pages sont également disponibles.
+Vous pouvez aussi appliquer des actions groupées aux pages. Cochez les cases des pages voulues, choisissez l’action (changer l’état ou supprimer), puis appliquez-la. La liste se met à jour aussitôt, sans rechargement.

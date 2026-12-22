@@ -5,22 +5,19 @@ order: 2
 
 # Додати сторінку
 
-In this section, you can create a portal page with the content you need.
+У цьому розділі можна створити сторінку порталу з потрібним вмістом.
 
-## Page types
+## Типи сторінок
 
-### Built-in content types
+### Вбудовані формати вмісту
 
-- **BBC**: Allows BBCode markup for content
-- **HTML**: Raw HTML content
-- **PHP**: Executable PHP code (admin only)
+- **BBC** — Вміст із розміткою BBCode
+- **HTML** — Необроблений HTML
+- **PHP** — Виконуваний PHP-код (лише для адміністраторів)
 
-### Plugin-based pages
+### Формати вмісту, які додають плагіни
 
-Plugins can extend the functionality by adding new page types or statuses. Examples:
-
-- **Markdown**: Enables Markdown syntax for content
-- **BlogMode**: Adds a new "Blog entry" type for displaying pages in a separate menu section
+Увімкніть плагін-парсер, щоб додати формат до меню створення сторінок. Наприклад, **Markdown** дає змогу писати сторінки із синтаксисом Markdown.
 
 ## Вкладка "Вміст"
 
@@ -29,20 +26,20 @@ Plugins can extend the functionality by adding new page types or statuses. Examp
 - назва
 - зміст
 
-![Content tab](content_tab.png)
+![Вкладка «Вміст»](content_tab.png)
 
 ## Вкладка доступу і розміщення
 
 Тут ви можете налаштувати:
 
-- status — inactive, active, or unapproved
+- Стан — неактивна, активна або несхвалена
 - права — вкажіть кому буде доступ на сторінку
-- категорії - якщо ви любите підтримувати організовані речі
-- type — default, internal, or draft
+- Категорія — для впорядкування сторінок
+- Тип — типовий, внутрішня сторінка або чернетка. **BlogMode** додає варіант **Запис у блозі** для користувачів із дозволом публікувати записи.
 
-![Access tab](access_tab.png)
+![Вкладка доступу й розміщення](access_tab.png)
 
-## SEO tab
+## Вкладка SEO {#seo-tab}
 
 Тут ви можете налаштувати:
 
@@ -50,7 +47,7 @@ Plugins can extend the functionality by adding new page types or statuses. Examp
 - опис - метаопис
 - теги - будуть відображатися як теги сторінок і ключові слова meta
 
-![SEO tab](seo_tab.png)
+![Вкладка SEO](seo_tab.png)
 
 ## Вкладка "Настройки"
 
@@ -62,4 +59,4 @@ Plugins can extend the functionality by adding new page types or statuses. Examp
 - відображати пов’язані сторінки
 - коментарі — ви можете дозволяти або забороняти їх окремо для кожної сторінки
 
-![Tuning tab](tuning_tab.png)
+![Вкладка налаштувань](tuning_tab.png)

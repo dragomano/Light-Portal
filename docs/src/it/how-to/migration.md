@@ -31,7 +31,7 @@ Fai un elenco di ciò che deve essere migrato:
 
 :::info Note
 
-Solo i blocchi e le pagine con PHP/HTML/BBCode sono supportati per l'importazione. Altri tipi di blocchi dovranno essere creati manualmente.
+TinyPortal ed EhPortal supportano l’importazione dei blocchi personalizzati BBCode, HTML e PHP. L’importatore di ezPortal supporta blocchi HTML e PHP e importa le pagine in HTML. Ricrea in Light Portal i blocchi non supportati.
 
 :::
 
@@ -52,7 +52,7 @@ Lasciare le tabelle create dal portale precedente nel database: sono necessarie 
 ## Migrazione da EzPortal
 
 1. Installare e attivare il plugin EzPortalMigration
-2. Vai alla sezione desiderata — **Blocchi**, **Pagine**, o **Categorie**, quindi seleziona **Importa da EzPortal**
+2. Vai a **Blocchi** o **Pagine**, quindi seleziona **Importa da ezPortal**.
 
 ## Aiuto aggiuntivo
 

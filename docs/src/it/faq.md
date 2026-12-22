@@ -27,7 +27,7 @@ Guarda [Installazione](./getting-started/installation.md).
 
 ### Come imposto il portale come prima pagina?
 
-Guarda [Impostazioni portale](./getting-started/configuration#settings-for-the-front-page-and-articles).
+Guarda [Impostazioni portale](./getting-started/configuration.md#settings-for-the-front-page-and-articles).
 
 ### Posso usare Light Portal insieme a un altro portale?
 
@@ -46,7 +46,7 @@ Guarda [Aggiungi pagina](./pages/create-new.md).
 
 ### Come faccio a configurare la SEO per le pagine?
 
-Guarda [Scheda SEO](./pages/create-new#scheda-seo).
+Guarda [Scheda SEO](./pages/create-new.md#seo-tab).
 
 ### Quali sono le categorie e i tag?
 
@@ -88,7 +88,7 @@ Guarda [Gestisci Plugins](./plugins/manage.md) per dettagli.
 
 ### Come si installa un plugin aggiuntivo?
 
-Guarda [Installazione di plugin aggiuntivi](./plugins/manage#installazione-di-plugin-aggiuntivi).
+Guarda [Installazione di plugin aggiuntivi](./plugins/manage.md#installing-additional-plugins).
 
 ---
 
@@ -123,11 +123,10 @@ Controlla:
 2. A quale pannello è assegnato
 3. Impostazioni di visibilità (scheda accesso e posizionamento nelle impostazioni del blocco)
 
-### Errori dopo l'aggiornamento
+### Errori dopo l’aggiornamento
 
-1. Cancella la cache del forum e la cache del browser
-2. Abilita l'ottimizzazione settimanale delle tabelle del portale nella scheda **Varie** nelle impostazioni del portale
-3. Reinstallare/aggiornare i plugin se necessario
+1. Verifica che Light Portal e i plugin installati siano stati [aggiornati insieme](./getting-started/updating.md).
+2. Svuota la cache del forum e del browser.
 
 ### Dove posso trovare i registri degli errori?
 

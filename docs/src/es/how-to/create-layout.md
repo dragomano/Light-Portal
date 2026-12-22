@@ -1,98 +1,99 @@
 ---
-description: Comprehensive guide to Light Portal's template system, Blade templating, layouts, and themes
+description: Sistema de plantillas, Blade, diseños y temas de Light Portal
 ---
 
-# Create custom layouts
+# Crear diseños personalizados
 
-Light Portal uses a flexible template system based on [BladeOne](https://github.com/EFTEC/BladeOne), a standalone implementation of Laravel's Blade templating engine. This system allows you to customize the appearance and structure of your portal through layouts, themes, and reusable components.
+Light Portal usa [BladeOne](https://github.com/EFTEC/BladeOne), una implementación independiente del motor Blade de Laravel. Los diseños, temas y componentes reutilizables permiten personalizar la apariencia y estructura del portal.
 
-## Template system
+## Sistema de plantillas
 
-### Blade templating engine
+### Motor de plantillas Blade
 
-Blade is a powerful templating engine that provides clean, readable syntax for mixing PHP with HTML. Key features:
+Blade es un motor de plantillas potente que permite combinar PHP y HTML con una sintaxis clara y legible. Estas son sus funciones principales.
 
-- **Template Inheritance**: Use `@extends` and `@section` directives to create layout hierarchies
-- **Includes**: Reuse components with `@include` directives
-- **Control Structures**: PHP-like syntax with `@if`, `@foreach`, `@while`, etc.
+- **Herencia de plantillas** — crea jerarquías con `@extends` y `@section`.
+- **Inclusiones** — reutiliza componentes con `@include`.
+- **Estructuras de control** — usa directivas similares a PHP como `@if`, `@foreach` y `@while`.
 
-See detailed information about Blade markup [here](https://github.com/EFTEC/BladeOne/wiki/Template-variables).
+Consulta la [sintaxis de Blade](https://github.com/EFTEC/BladeOne/wiki/Template-variables).
 
-### Layouts
+### Diseños
 
-Layouts define the overall structure of your front page. Located in `/Themes/default/LightPortal/layouts/`, they determine how front page articles are arranged. Examples include:
+Los archivos de `/Themes/default/LightPortal/layouts/` definen la estructura de la página principal y la disposición de sus artículos. A continuación se muestran algunos ejemplos.
 
-- `default.blade.php` - Standard grid layout
-- `simple.blade.php` - Minimalist design
-- `modern.blade.php` - Contemporary styling
-- `featured_grid.blade.php` - Highlighted content grid
+- `default.blade.php` — Cuadrícula estándar
+- `simple.blade.php` — Diseño minimalista
+- `modern.blade.php` — Estilo moderno
+- `featured_grid.blade.php` — Cuadrícula de contenido destacado
+- `journal.blade.php` - Artículos destacados seguidos del resto de la lista
+- `chronicle.blade.php` - Artículos agrupados por fecha
 
-### Partials
+### Parciales
 
-Reusable template components stored in `/Themes/default/LightPortal/layouts/partials/`:
+Los componentes reutilizables están en `/Themes/default/LightPortal/layouts/partials/`.
 
-- `base.blade.php` - Main layout wrapper
-- `card.blade.php` - Article card template
-- `pagination.blade.php` - Page navigation
-- `image.blade.php` - Image display component
+- `base.blade.php` — Contenedor principal
+- `card.blade.php` — Plantilla de tarjeta de artículo
+- `pagination.blade.php` — Navegación entre páginas
+- `image.blade.php` — Componente de imagen
 
-### Themes and assets
+### Temas y recursos
 
-- `/Themes/default/LightPortal`: Portal templates files
-- `/languages/LightPortal`: Localization files
-- `/css/light_portal`: CSS enhancements
-- `/scripts/light_portal`: JavaScript enhancements
+- `/Themes/default/LightPortal` — Plantillas del portal
+- `/languages/LightPortal` — Archivos de traducción
+- `/css/light_portal` — Extensiones CSS
+- `/scripts/light_portal` — Extensiones JavaScript
 
-## Layout example
+## Ejemplo de diseño
 
-In addition to existing front page layouts, you can always add your own.
+Puedes añadir tus propios diseños de página principal.
 
-Para hacer esto, crea un archivo `custom.blade.php` en el directorio `/Themes/default/portal_layouts`:
+Crea `custom.blade.php` en `/Themes/default/portal_layouts`. El ejemplo muestra dos columnas en pantallas grandes y reutiliza los parciales integrados de tarjeta, imagen y paginación.
 
-```php:line-numbers {6,16}
+```blade
 @extends('partials.base')
 
 @section('content')
-	<!-- <div> @dump($context['user']) </div> -->
-
-	<div class="lp_frontpage_articles article_custom">
-		@include('partials.pagination')
+	<div class="lp_frontpage_articles article_view">
+		@include('partials.pagination', ['position' => 'top'])
 
 		@foreach ($context['lp_frontpage_articles'] as $article)
-			<div class="
-				col-xs-12 col-sm-6 col-md-4
-				col-lg-{{ $context['lp_frontpage_num_columns'] }}
-				col-xl-{{ $context['lp_frontpage_num_columns'] }}
-			">
-				<figure class="noticebox">
-					{!! parse_bbc('[code]' . print_r($article, true) . '[/code]') !!}
-				</figure>
+			<div class="col-xs-12 col-md-6">
+				<article class="roundframe{{ $article['css_class'] ?? '' }}">
+					@include('partials.image', ['article' => $article])
+					@include('partials.card', ['article' => $article])
+				</article>
 			</div>
 		@endforeach
 
 		@include('partials.pagination', ['position' => 'bottom'])
 	</div>
 @endsection
-
-<style>
-.article_custom {
-	// Your CSS
-}
-</style>
 ```
 
-After that you will see a new front page layout - `Custom` - on the portal settings:
+En la configuración del portal, abre **Página principal → Tarjetas de artículos** y elige **Custom** en **Diseño de plantilla para tarjetas de artículos**.
 
-![Select custom template](set_custom_template.png)
+![Seleccionar una plantilla personalizada](set_custom_template.png)
 
-Puede crear tantos diseños como desee. Usa `debug.blade.php` y otros diseños en el directorio `/Themes/default/LightPortal/layouts` como ejemplos.
+Usa como referencia los diseños de `/Themes/default/LightPortal/layouts`. Para otros formatos, activa un motor como **LatteLayouts** o **TwigLayouts**. Estos complementos registran la extensión y el motor mediante [layoutExtensions](../plugins/all-hooks.md#layoutextensions) y [frontLayouts](../plugins/all-hooks.md#frontlayouts).
 
-## CSS customizing
+## Personalizar el CSS
 
-You can easily change the look of anything by adding your own styles. Just create a new file called `portal_custom.css` in the `Themes/default/css` directory and put your CSS there.
+Puedes cambiar fácilmente el aspecto de cualquier elemento con tus propios estilos. Crea un archivo llamado `portal_custom.css` en `Themes/default/css` y añade allí tu código CSS.
+
+```css
+/*
+  Color de acento compartido por los complementos del portal. Define cualquier color CSS para cambiarlo en todos ellos.
+  Elimina la propiedad para conservar el naranja predeterminado del tema (#ff9400).
+*/
+:root {
+	--lp-accent: #4a90d9;
+}
+```
 
 :::tip Consejo
 
-If you have created your own front page template and want to share it with the developer and other users, use https://codepen.io/pen/ or other similar resources.
+Para compartir tu plantilla con el desarrollador y otros usuarios, usa https://codepen.io/pen/ o un servicio similar.
 
 :::

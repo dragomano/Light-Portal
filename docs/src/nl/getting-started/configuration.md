@@ -12,11 +12,11 @@ We zullen niet in detail op elk van de beschikbare instellingen ingaan, we zulle
 
 ## Algemene instellingen
 
-In this section, you can fully customize the portal front page, enable standalone mode, and change user permissions to access portal items.
+Hier kun je de startpagina aanpassen, zelfstandige modus inschakelen en toegangsrechten voor portalonderdelen instellen.
 
-### Settings for the front page and articles
+### Instellingen voor de startpagina en artikelen {#settings-for-the-front-page-and-articles}
 
-To change the content of the portal home page, select the appropriate "the portal front page" mode:
+Kies bij de instelling voor de startpagina van het portal de modus voor de gewenste inhoud.
 
 - Uitgeschakeld
 - Opgegeven pagina (alleen de geselecteerde pagina wordt weergegeven)
@@ -28,11 +28,11 @@ To change the content of the portal home page, select the appropriate "the porta
 
 ### Alleenstaande modus
 
-This is a mode where you can specify your own home page, and remove unnecessary items from the main menu (user list, calendar, etc.). Zie `portal.php` in de forum hoofdmap voor bijvoorbeeld.
+In deze modus kun je je eigen startpagina instellen en overbodige onderdelen, zoals de ledenlijst of de agenda, uit het hoofdmenu verwijderen. Zie bijvoorbeeld `portal.php` in de hoofdmap van het forum.
 
 ### Machtigingen
 
-Hier ziet u gewoon dat WHO kan en de WAT kan doen met de verschillende elementen (blokken en pagina's) van de portal.
+Bepaal wie toegang heeft tot de blokken en pagina’s van het portaal en welke acties deze gebruikers mogen uitvoeren.
 
 ## Pagina's en blokken
 
@@ -42,7 +42,7 @@ In deze sectie kunt u de algemene instellingen van pagina's en blokken wijzigen 
 
 In dit gedeelte kunt u enkele instellingen voor bestaande portalpanelen wijzigen en de richting van blokken in deze panelen aanpassen.
 
-![Panels](panels.png)
+![Portaalpanelen](panels.png)
 
 ## Diversen
 
@@ -50,9 +50,9 @@ In dit gedeelte kunt u verschillende hulpinstellingen van de portal, die nuttig 
 
 ### Compatibiliteitsmodus
 
-- De waarde van de **actie** parameter van het portaal - u kunt deze instelling veranderen naar het Light Portal in combinatie met andere soortgelijke wijzigingen. Dan wordt de startpagina geopend op het opgegeven adres.
-- De **pagina** parameter voor portalpagina's - zie hierboven. Similarly, for portal pages - change the parameter and they will open with different URLs.
+- Pas de parameter `action` aan om Light Portal samen met vergelijkbare uitbreidingen te gebruiken. De startpagina opent dan op het opgegeven adres.
+- Pas de parameter `page` net als `action` aan om portaalpagina’s op andere URL’s te openen.
 
 ### Onderhoud
 
-- Wekelijkse optimalisatie van portaltabellen - schakel deze optie in zodat de rijen met lege waarden in de portaltabellen in de database worden verwijderd en de tabellen worden geoptimaliseerd.
+- Wekelijkse optimalisatie van portaltabellen – schakel deze optie in om eens per week rijen met lege waarden uit de portaltabellen in de database te verwijderen en de tabellen te optimaliseren.

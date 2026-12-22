@@ -2,7 +2,7 @@
 title: Wijzigingslogboek
 description: Informatie over de versies van Light Portal
 layout: page
-releases: Releases
+releases: Versies
 ---
 
 <script setup>

@@ -15,7 +15,7 @@ hero:
       text: Konfiguration
       link: ./getting-started/configuration
     - theme: brand
-      text: Portal Hooks
+      text: Portal-Hooks
       link: ./plugins/all-hooks
     - theme: alt
       text: Wie man ein eigenes Frontpage Layout erstellt

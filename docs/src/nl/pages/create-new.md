@@ -5,56 +5,53 @@ order: 2
 
 # Pagina toevoegen
 
-In this section, you can create a portal page with the content you need.
+Hier kun je een portalpagina met de gewenste inhoud maken.
 
-## Page types
+## Paginatypen
 
-### Built-in content types
+### Ingebouwde inhoudsindelingen
 
-- **BBC**: Allows BBCode markup for content
-- **HTML**: Raw HTML content
-- **PHP**: Executable PHP code (admin only)
+- **BBC** — Inhoud met BBCode-opmaak
+- **HTML** — Onbewerkte HTML
+- **PHP** — Uitvoerbare PHP-code (alleen beheerders)
 
-### Plugin-based pages
+### Inhoudsindelingen die plugins toevoegen
 
-Plugins can extend the functionality by adding new page types or statuses. Examples:
+Schakel een parserplugin in om een indeling aan het aanmaakmenu toe te voegen. Met **Markdown** kun je pagina’s bijvoorbeeld in Markdown schrijven.
 
-- **Markdown**: Enables Markdown syntax for content
-- **BlogMode**: Adds a new "Blog entry" type for displaying pages in a separate menu section
+## Inhoud
 
-## Content tab
-
-Hier kunt u configureren:
+Hier kun je het volgende instellen.
 
 - Titel
 - inhoud
 
-![Content tab](content_tab.png)
+![Tabblad Inhoud](content_tab.png)
 
-## Toegang en plaatsing tabblad
+## Toegang en plaatsing
 
-Hier kunt u configureren:
+Hier kun je het volgende instellen.
 
-- status — inactive, active, or unapproved
+- Status — inactief, actief of niet goedgekeurd
 - permissies — geef aan wie uw pagina zal bezoeken
-- Categorie - als u wilt dingen georganiseerd houden
-- type — default, internal, or draft
+- Categorie — om pagina’s te ordenen
+- Type — standaard, intern of concept. **BlogMode** voegt de optie **Blogbericht** toe voor gebruikers die blogberichten mogen plaatsen.
 
-![Access tab](access_tab.png)
+![Tabblad Toegang en plaatsing](access_tab.png)
 
-## SEO tab
+## Tabblad SEO {#seo-tab}
 
-Hier kunt u configureren:
+Hier kun je het volgende instellen.
 
 - slug - is het onderdeel van de pagina URL (`?page=slug`)
 - beschrijving — de meta beschrijving
 - tags — worden weergegeven als pagina-tags en de meta trefwoorden
 
-![SEO tab](seo_tab.png)
+![Tabblad SEO](seo_tab.png)
 
-## Tuning tab
+## Afstemming
 
-Hier kunt u configureren:
+Hier kun je het volgende instellen.
 
 - datum en tijdstip van publicatie - de pagina kan worden gepubliceerd op een schema
 - toon de titel - kan worden uitgeschakeld als je je eigen header hebt op de pagina
@@ -62,4 +59,4 @@ Hier kunt u configureren:
 - verwant pagina's weergeven
 - reacties - je kunt ze voor elke pagina afzonderlijk toestaan of weigeren
 
-![Tuning tab](tuning_tab.png)
+![Tabblad Afstemming](tuning_tab.png)

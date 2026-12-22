@@ -5,22 +5,19 @@ order: 2
 
 # إضافة صفحة
 
-In this section, you can create a portal page with the content you need.
+هنا يمكنك إنشاء صفحة بالمحتوى المطلوب.
 
-## Page types
+## أنواع الصفحات
 
-### Built-in content types
+### أنواع المحتوى المضمّنة
 
-- **BBC**: Allows BBCode markup for content
-- **HTML**: Raw HTML content
-- **PHP**: Executable PHP code (admin only)
+- **BBC** — محتوى بعلامات BBCode
+- **HTML** — محتوى HTML مباشر
+- **PHP** — كود PHP قابل للتنفيذ (للمسؤول فقط)
 
-### Plugin-based pages
+### تنسيقات المحتوى التي تضيفها الإضافات
 
-Plugins can extend the functionality by adding new page types or statuses. Examples:
-
-- **Markdown**: Enables Markdown syntax for content
-- **BlogMode**: Adds a new "Blog entry" type for displaying pages in a separate menu section
+فعّل إضافة لتحليل المحتوى كي تضيف تنسيقًا إلى قائمة إنشاء الصفحات. تتيح إضافة **Markdown** مثلًا كتابة الصفحات بصيغة Markdown.
 
 ## محتوى
 
@@ -29,20 +26,20 @@ Plugins can extend the functionality by adding new page types or statuses. Examp
 - العنوان
 - محتوى
 
-![Content tab](content_tab.png)
+![تبويب المحتوى](content_tab.png)
 
-## علامة التبويب للوصول إلى الموقع
+## تبويب الوصول والموضع
 
 هنا يمكنك تكوين:
 
-- status — inactive, active, or unapproved
+- الحالة — غير نشطة أو نشطة أو غير معتمدة
 - الأذونات – تحديد من سيتمكن من الوصول إلى صفحتك
-- الفئة - إذا كنت ترغب في الحفاظ على تنظيم الأشياء
-- type — default, internal, or draft
+- الفئة — لتنظيم الصفحات
+- النوع — افتراضي أو داخلي أو مسودة. يضيف **BlogMode** خيار **تدوينة** للمستخدمين المصرح لهم بنشر التدوينات.
 
-![Access tab](access_tab.png)
+![تبويب الوصول والموضع](access_tab.png)
 
-## SEO tab
+## تبويب SEO {#seo-tab}
 
 هنا يمكنك تكوين:
 
@@ -50,7 +47,7 @@ Plugins can extend the functionality by adding new page types or statuses. Examp
 - الوصف - الوصف الوصفي
 - العلامات - سيتم عرضها كعلامات الصفحات والكلمات الرئيسية للميتا
 
-![SEO tab](seo_tab.png)
+![تبويب SEO](seo_tab.png)
 
 ## علامة تبويب الضبط
 
@@ -62,4 +59,4 @@ Plugins can extend the functionality by adding new page types or statuses. Examp
 - عرض الصفحات ذات الصلة
 - تعليقات - يمكنك السماح بها أو رفضها بشكل منفصل لكل صفحة
 
-![Tuning tab](tuning_tab.png)
+![تبويب الضبط](tuning_tab.png)

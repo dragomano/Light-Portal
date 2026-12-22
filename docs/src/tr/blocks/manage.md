@@ -9,7 +9,7 @@ Bu bölüm, etkin olsun veya olmasın yapılandırılmış tüm portal blokları
 
 Her blok için, simgesini, açıklamasını veya başlığını, türünü, çıktının nereye gittiğini, ne kadar önemli olduğunu ve onunla ne tür eylemler yapılbildiğinin bir listesini görürüz.
 
-![Manage blocks](manage_blocks.png)
+![Blokları yönetme](manage_blocks.png)
 
 Her blok için aşağıdaki eylemler mevcuttur:
 

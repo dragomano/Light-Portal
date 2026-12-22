@@ -12,11 +12,11 @@ Nous ne décrirons pas en détail chacun des paramètres disponibles, nous ne me
 
 ## Paramètres généraux
 
-In this section, you can fully customize the portal front page, enable standalone mode, and change user permissions to access portal items.
+Ici, vous pouvez personnaliser l’accueil du portail, activer le mode autonome et régler les droits d’accès aux éléments du portail.
 
-### Settings for the front page and articles
+### Paramètres de la page d’accueil et des articles {#settings-for-the-front-page-and-articles}
 
-To change the content of the portal home page, select the appropriate "the portal front page" mode:
+Pour changer le contenu de l’accueil, sélectionnez le mode voulu dans le paramètre de la page d’accueil du portail.
 
 - Désactivée
 - Page spécifiée (seule la page sélectionnée sera affichée)
@@ -28,11 +28,11 @@ To change the content of the portal home page, select the appropriate "the porta
 
 ### Mode autonome
 
-This is a mode where you can specify your own home page, and remove unnecessary items from the main menu (user list, calendar, etc.). Voir `portal.php` à la racine du forum par exemple.
+Ce mode vous permet de définir votre propre page d’accueil et de retirer du menu principal les éléments inutiles, comme la liste des membres ou le calendrier. Consultez par exemple `portal.php` à la racine du forum.
 
 ### Permissions
 
-Ici, vous notez simplement OMS peut et que peut faire avec les différents éléments (blocs et pages) du portail.
+Définissez qui peut accéder aux blocs et aux pages du portail et quelles actions ces personnes peuvent effectuer.
 
 ## Pages et blocs
 
@@ -42,7 +42,7 @@ Dans cette section, vous pouvez modifier les paramètres généraux des pages et
 
 Dans cette section, vous pouvez modifier certains des paramètres des panneaux de portail existants et personnaliser la direction des blocs dans ces panneaux.
 
-![Panels](panels.png)
+![Panneaux du portail](panels.png)
 
 ## Divers
 
@@ -50,8 +50,8 @@ Dans cette section, vous pouvez modifier divers paramètres auxiliaires du porta
 
 ### Mode de compatibilité
 
-- La valeur du paramètre **action** du portail - vous pouvez modifier ce paramètre pour utiliser le Light Portal en conjonction avec d'autres modifications similaires. Ensuite, la page d'accueil s'ouvrira à l'adresse indiquée.
-- Le paramètre **page** pour les pages du portail - voir ci-dessus. Similarly, for portal pages - change the parameter and they will open with different URLs.
+- Modifiez le paramètre `action` pour utiliser Light Portal avec d’autres extensions similaires. La page d’accueil s’ouvrira à l’adresse indiquée.
+- Comme pour `action`, modifiez le paramètre `page` pour que les pages du portail s’ouvrent à des URL différentes.
 
 ### Entretien
 

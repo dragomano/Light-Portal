@@ -12,7 +12,7 @@ order: 1
 - [SMF 2.1.x](https://download.simplemachines.org)
 - Сучасний веб-браузер з увімкненим JavaScript
 - Інтернет (портал та багато плагінів завантажують скрипти та стилі з CDN)
-- PHP 8.2 or higher
+- PHP 8.2 або новіша версія
 - PHP розширення `intl` для коректної локалізації деяких мовних стрічок
 - Розширення PHP `dom` і `simplexml` для експорту/імпорту сторінок і блоків
 - Розширення PHP `zip` для експорту/імпорту плагінів
@@ -26,4 +26,52 @@ order: 1
 
 ## Testing
 
-You can try our [Docker files](https://github.com/dragomano/Light-Portal/tree/d1074c8486ed9eb2f9e89e3afebce2b914d4d570/_docker) or your preferred LAMP/WAMP/MAMP app.
+Можна скористатися [файлами Docker](https://github.com/dragomano/Light-Portal/tree/master/_docker) або улюбленим середовищем LAMP/WAMP/MAMP.
+
+### Docker
+
+Із кореневого каталогу репозиторію перейдіть до `_docker` і перед першим запуском скопіюйте `.env.example` у `.env`.
+
+```sh
+cd _docker
+cp .env.example .env
+```
+
+У PowerShell скористайтеся командою `Copy-Item .env.example .env`.
+
+Відредагуйте `.env`, задавши непорожні значення `PHP_VERSION` і `SMF_VERSION`. Перевірте конфігурацію та запустіть контейнери з каталогу `_docker`.
+
+```sh
+docker compose --env-file .env config --quiet
+docker compose --env-file .env up -d --build
+```
+
+Compose не завантажує `.env.example` автоматично. Якщо версія відсутня або порожня, перевірка зупиниться з повідомленням про `.env`. Без цієї перевірки порожня `PHP_VERSION` перевизначить типове значення Dockerfile, утворивши неприпустиму назву образу `php:-fpm`.
+
+Якщо під час завантаження SMF виникає помилка HTTP 403, наприклад через перевірку Cloudflare, завантажте через браузер повний інсталяційний ZIP і мовні ZIP з [офіційної сторінки завантажень SMF](https://download.simplemachines.org). Для `SMF_VERSION=2.1.8` збережіть їх у `_docker/dockerfiles/downloads` під такими іменами.
+
+- `smf_2-1-8_install.zip`
+- `smf_2-1-8_language-<your_language>.zip` (необов’язково, наприклад `smf_2-1-8_language-russian.zip` або `smf_2-1-8_language-spanish_es.zip`)
+
+Для іншої версії узгодьте назви файлів зі значенням у `.env`, замінивши крапки дефісами. Повторіть команду Compose. Збірка використовує наявні локальні архіви, завантажує відсутній інсталяційний пакет, переходить за переспрямуваннями й повідомляє про помилки HTTP. Кожен ZIP перевіряється перед розпакуванням. Використовуйте повний інсталяційний пакет. Архів джерельного коду з GitHub має іншу структуру й потребує додаткового налаштування.
+
+Мовні пакети беруться лише з `_docker/dockerfiles/downloads`. Усі знайдені там файли `smf_<version>_language-<language>.zip` встановлюються, тож для іншої мови змінювати Dockerfile не потрібно. Якщо мовного архіву немає, використовується лише пакет встановлення, а SMF зберігає вбудовані англійські файли.
+
+`_docker/dockerfiles/dump.sql` є шаблоном для початкового заповнення бази. Під час складання з `_docker/dockerfiles/mariadb/Dockerfile` скрипт `_docker/dockerfiles/mariadb/render-smf-dump.sh` бере `SMF_VERSION` із `.env` та оновлює `smfVersion`, інформаційні файли адміністратора й журнал встановлення. Шаблон не потребує змін, а для запуску не потрібен доступ на запис до `/docker-entrypoint-initdb.d`. MariaDB імпортує дамп лише під час створення тому. Після зміни `SMF_VERSION` створіть том заново командою `docker compose --env-file .env down -v`, а потім виконайте `up -d --build`. Це видалить дані бази.
+
+#### HTTPS без попереджень браузера
+
+Образ nginx містить самопідписаний сертифікат, якому браузер не довіряє. Один раз запустіть скрипт налаштування. Він використовує [mkcert](https://github.com/FiloSottile/mkcert), щоб додати локальний центр сертифікації до системного сховища довіри та записати сертифікат у `_docker/dockerfiles/nginx/certs`. Git ігнорує цей каталог.
+
+```sh
+sh _docker/setup-https.sh
+```
+
+У Windows запустіть `.\_docker\setup-https.ps1`. Спочатку встановіть mkcert, якщо скрипт повідомить про його відсутність. Потім зберіть образ nginx повторно, щоб додати сертифікат.
+
+```sh
+cd _docker
+docker compose --env-file .env up -d --build
+```
+
+Сертифікат дійсний для `localhost`, `127.0.0.1` і `::1`. `https://localhost` відкриватиметься без попередження. Після завершення строку дії повторіть запуск скрипту та збирання. Firefox має окреме сховище. Якщо він далі попереджає у Windows або macOS, установіть для `security.enterprise_roots.enabled` значення `true` у `about:config`.

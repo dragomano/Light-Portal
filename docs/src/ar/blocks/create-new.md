@@ -1,47 +1,47 @@
 ---
-description: وصف موجز لواجهة إنشاء الملحق
+description: وصف موجز لواجهة إنشاء الكتل
 order: 2
 ---
 
 # إضافة إضافة
 
-لإضافة كتلة، ما عليك سوى النقر عليها. في البداية، يمكنك إنشاء كتل من ثلاثة أنواع: PHP و HTML و BBCode. إذا كنت بحاجة إلى أنواع أخرى، أولاً [قم بتمكين الإضافات اللازمة](../plugins/manage) من نوع `block`.
+لإضافة كتلة، اختر نوعها من قائمة إنشاء الكتل. يمكنك [تفعيل الإضافات](../plugins/manage) لإضافة أنواع كتل أو تنسيقات محتوى.
 
 تبعاً لنوع الكتلة، ستكون مختلف الإعدادات متوفرة، موزعة عبر علامات تبويب مختلفة.
 
-## Block types
+## أنواع الكتل
 
-### Built-in content types
+### أنواع المحتوى المضمّنة
 
-- **BBC**: Allows BBCode markup for content
-- **HTML**: Raw HTML content
-- **PHP**: Executable PHP code (admin only)
+- **BBC** — محتوى بعلامات BBCode
+- **HTML** — محتوى HTML مباشر
+- **PHP** — كود PHP قابل للتنفيذ (للمسؤول فقط)
 
-### Plugin-based blocks
+### كتل تضيفها الإضافات
 
-Blocks from plugins extend functionality. Examples:
+توسّع كتل الإضافات إمكانات البوابة. من الأمثلة.
 
-- **Markdown**: Enables Markdown syntax for content
-- **ArticleList**: Displays articles from topics/pages with customizable display options
-- **Calculator**: Interactive calculator widget
-- **BoardStats**: Forum board statistics
-- **News**: Latest announcements
-- **Polls**: Active forum polls
-- **RecentPosts**: Recent forum activity
-- **UserInfo**: Current user details
-- **WhosOnline**: Online users list
+- **Markdown** — يدعم صيغة Markdown
+- **ArticleList** — يعرض المقالات من المواضيع أو الصفحات بخيارات عرض قابلة للتخصيص
+- **Calculator** — أداة حاسبة تفاعلية
+- **BoardStats** — إحصاءات أقسام المنتدى
+- **News** — أحدث الإعلانات
+- **Polls** — استطلاعات المنتدى النشطة
+- **RecentPosts** — أحدث نشاط في المنتدى
+- **UserInfo** — بيانات المستخدم الحالي
+- **WhosOnline** — قائمة المتصلين
 
 ## محتوى
 
 هنا يمكنك تكوين:
 
-- title
-- note
+- العنوان
+- ملاحظة
 - محتوى (لبعض الكتل فقط)
 
-![Content tab](content_tab.png)
+![تبويب المحتوى](content_tab.png)
 
-## علامة التبويب للوصول إلى الموقع
+## تبويب الوصول والموضع
 
 هنا يمكنك تكوين:
 
@@ -49,18 +49,18 @@ Blocks from plugins extend functionality. Examples:
 - الأذونات
 - المناطق
 
-![Access tab](access_tab.png)
+![تبويب الوصول والموضع](access_tab.png)
 
-## علامة تبويب المحتوى
+## تبويب المظهر
 
-Here you can configure the block appearance options.
+إذا كان نوع الكتلة يدعم ذلك، فاستخدم **صنف CSS للعنوان** و**صنف CSS للمحتوى** لتنسيق الرأس والمتن. تضم كل قائمة أنماطًا للإبراز والتباين.
 
-![Appearance tab](appearance_tab.png)
+![تبويب المظهر](appearance_tab.png)
 
 ## علامة تبويب الضبط
 
 عادةً ما تكون أدوات الضبط الخاصة بالكتل متاحة في علامة تبويب **الضبط**.
 
-![Tuning tab](tuning_tab.png)
+![تبويب الضبط](tuning_tab.png)
 
 يمكن أن تضيف الإضافات تخصيصاتها الخاصة إلى أي من هذه الأقسام، اعتماداً على نوايا المطورين.

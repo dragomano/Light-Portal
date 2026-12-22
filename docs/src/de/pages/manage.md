@@ -5,11 +5,11 @@ order: 1
 
 # Seiten verwalten
 
-This section shows all the pages you've created that you can edit. You can search for them by their title or slug.
+Hier sehen Sie die von Ihnen erstellten Seiten, die Sie bearbeiten dürfen. Suchen Sie nach Titel oder Slug. Die Liste wird bei der Eingabe ohne Neuladen gefiltert und zeigt die Trefferzahl. `*` steht für beliebigen Text und `?` für ein einzelnes Zeichen. So findet `col*r` etwa `color-conversion`. Alle anderen Zeichen werden wörtlich gesucht, auch `%` und `_`.
 
-Each page shows its ID, creation or last updated date, view count, comment count, page type, slug, and title. You also see a list of actions you can do with it.
+Zu jeder Seite sehen Sie ID, Erstellungs- oder Änderungsdatum, Aufrufe, Kommentarzahl, Seitentyp, Slug und Titel sowie die verfügbaren Aktionen.
 
-![Manage pages](manage_pages.png)
+![Seiten verwalten](manage_pages.png)
 
 Folgende Aktionen sind für jede Seite verfügbar:
 
@@ -17,4 +17,4 @@ Folgende Aktionen sind für jede Seite verfügbar:
 - Bearbeiten — die ausgewählte Seite ändern
 - Löschen
 
-Massen-Aktionen mit Seiten sind ebenfalls verfügbar.
+Sie können Aktionen auch auf mehrere Seiten gleichzeitig anwenden. Markieren Sie die gewünschten Seiten über die Kontrollkästchen, wählen Sie eine Aktion (Status wechseln oder löschen) und wenden Sie sie an. Die Liste wird sofort aktualisiert, ohne die Seite neu zu laden.

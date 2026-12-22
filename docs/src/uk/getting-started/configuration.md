@@ -12,11 +12,11 @@ outline: [ 2, 3 ]
 
 ## Загальні налаштування
 
-In this section, you can fully customize the portal front page, enable standalone mode, and change user permissions to access portal items.
+Тут можна налаштувати головну сторінку порталу, увімкнути автономний режим і змінити дозволи доступу до елементів порталу.
 
-### Settings for the front page and articles
+### Налаштування головної сторінки та статей {#settings-for-the-front-page-and-articles}
 
-To change the content of the portal home page, select the appropriate "the portal front page" mode:
+Щоб змінити вміст головної сторінки, виберіть потрібний режим у налаштуванні головної сторінки порталу.
 
 - Вимкнути
 - Вказана сторінка (тільки вибрана сторінка буде показана)
@@ -28,11 +28,11 @@ To change the content of the portal home page, select the appropriate "the porta
 
 ### Автономний режим
 
-This is a mode where you can specify your own home page, and remove unnecessary items from the main menu (user list, calendar, etc.). Дивись `portal.php` у кореневому каталозі форуму, наприклад.
+У цьому режимі можна задати власну головну сторінку й прибрати з головного меню зайві пункти, наприклад список користувачів або календар. Приклад міститься у файлі `portal.php` в кореневому каталозі форуму.
 
 ### Дозволи
 
-Тут ви можете зазначити, що ВООЗ може зробити з різними елементами (блоки й сторінки) порталу.
+Визначте, хто може отримувати доступ до блоків і сторінок порталу та які дії може з ними виконувати.
 
 ## Сторінки і блоки
 
@@ -42,7 +42,7 @@ This is a mode where you can specify your own home page, and remove unnecessary 
 
 У цьому розділі можна змінити деякі параметри для вже існуючих портальних панелей і налаштувати напрямок блоків на цих панелях.
 
-![Panels](panels.png)
+![Панелі порталу](panels.png)
 
 ## Додатково
 
@@ -50,8 +50,8 @@ This is a mode where you can specify your own home page, and remove unnecessary 
 
 ### Режим сумісності
 
-- Значення параметра **дія** порталу - ви можете змінити цей параметр для використання Light Portal у поєднанні з іншими подібними модифікаціями. Потім домашня сторінка відкриється за вказаною адресою.
-- Параметр **page** для порталу сторінок - подивіться вище. Similarly, for portal pages - change the parameter and they will open with different URLs.
+- Змініть параметр `action`, щоб використовувати Light Portal разом з іншими подібними модифікаціями. Головна сторінка відкриватиметься за вказаною адресою.
+- Як і параметр `action`, можна змінити параметр `page`, щоб сторінки порталу відкривалися за іншими URL.
 
 ### Ремонт
 

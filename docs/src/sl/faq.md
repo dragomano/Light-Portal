@@ -1,58 +1,58 @@
 ---
-title: FAQ
-description: Frequently Asked Questions about Light Portal
+title: Pogosta vprašanja
+description: Pogosta vprašanja — Light Portal
 ---
 
-# Frequently Asked Questions
+# Pogosta vprašanja
 
-Here are answers to the most popular questions about Light Portal.
+Tukaj najdeš odgovore na pogosta vprašanja o Light Portal.
 
-## General questions
+## Splošna vprašanja
 
-### Which versions of SMF are supported?
+### Katere različice SMF so podprte?
 
-See [Installation](./getting-started/installation.md).
+Glej [Namestitev](./getting-started/installation.md).
 
-### Where can I download Light Portal?
+### Kje lahko prenesem Light Portal?
 
-See [Installation](./getting-started/installation.md).
+Glej [Namestitev](./getting-started/installation.md).
 
 ---
 
-## Installation and Setup
+## Namestitev in nastavitve
 
-### How do I install Light Portal?
+### Kako namestim Light Portal?
 
-See [Installation](./getting-started/installation.md).
+Glej [Namestitev](./getting-started/installation.md).
 
-### How do I make the portal the front page?
+### Kako nastavim portal kot začetno stran?
 
-See [Portal Settings](./getting-started/configuration#settings-for-the-front-page-and-articles).
+Glej [Nastavitve portala](./getting-started/configuration.md#settings-for-the-front-page-and-articles).
 
-### Can I use Light Portal alongside another portal?
+### Ali lahko Light Portal uporabljam skupaj z drugim portalom?
 
-Yes, you can try combining two portals.
+Lahko preizkusiš oba portala hkrati.
 
-1. Install Light Portal without removing the previous portal
-2. Go to **Settings** → **Miscellaneous** and change the `action`/`page` parameters to differ from the other portal
+1. Namesti Light Portal in obdrži prejšnji portal.
+2. V **Nastavitve → Razno** parametroma `action` in `page` določi drugačni vrednosti kot na drugem portalu.
 
 ---
 
 ## Strani
 
-### How do I create a new page?
+### Kako ustvarim novo stran?
 
-See [Add Page](./pages/create-new.md).
+Glej [Dodaj stran](./pages/create-new.md).
 
-### How do I configure SEO for pages?
+### Kako nastavim SEO strani?
 
-See [SEO Tab](./pages/create-new#seo-tab).
+Glej [Zavihek SEO](./pages/create-new.md#seo-tab).
 
-### What are categories and tags?
+### Kaj so kategorije in oznake?
 
-See [Glossary](./glossary.md)
+Glej [Slovar](./glossary.md).
 
-You can create categories in **Portal** → **Categories** and tags in **Portal** → **Tags**.
+Kategorije ustvariš v **Portal → Kategorije**, oznake pa v **Portal → Oznake**.
 
 ---
 
@@ -64,15 +64,15 @@ Glej [Dodaj blok](./blocks/create-new.md).
 
 ### Kako spremenim vrstni red blokov?
 
-V razdelku za upravljanje blokov bloke povleci na želeni položaj.
+V upravljanju blokov povleci bloke na želena mesta.
 
-### Ali lahko v blokih uporabljam JavaScript?
+### Ali lahko uporabim JavaScript v blokih?
 
-Da, za to uporabi blok tipa HTML
+Da, uporabi blok HTML.
 
 :::warning Opozorilo
 
-Bodi previden pri uporabi zunanjih skript, saj lahko upočasnijo nalaganje strani ali povzročijo varnostne ranljivosti.
+Zunanji skripti lahko upočasnijo nalaganje strani ali povzročijo varnostne ranljivosti.
 
 :::
 
@@ -82,77 +82,76 @@ Bodi previden pri uporabi zunanjih skript, saj lahko upočasnijo nalaganje stran
 
 ### Kaj so vtičniki?
 
-Vtičniki razširjajo funkcionalnost Light Portala. Dodajo lahko nove tipe blokov, omogočajo integracijo z drugimi modifikacijami in nudijo dodatne funkcije.
+Vtičniki razširijo Light Portal z vrstami blokov, integracijami z drugimi razširitvami in dodatnimi funkcijami.
 
-Glej [Upravljanje vtičnikov](./plugins/manage.md) za podrobnosti.
+Glej [Upravljanje vtičnikov](./plugins/manage.md).
 
-### Kako namestim nov vtičnik?
+### Kako namestim dodaten vtičnik?
 
-Glej [Namestitev dodatnih vtičnikov](./plugins/manage#installing-additional-plugins).
+Glej [Namestitev dodatnih vtičnikov](./plugins/manage.md#installing-additional-plugins).
 
 ---
 
-## Oblikovanje in teme
+## Videz in teme
 
 ### Kako spremenim videz portala?
 
-Light Portal uporablja isto temo kot preostali del foruma. Lahko pa spremeniš postavitev začetne strani.
+Light Portal uporablja isto temo kot forum. Razporeditev začetne strani lahko prilagodiš.
 
-1. **CSS**: Create a file `portal_custom.css` in the `Themes/default/css` folder
-2. **Layouts**: Create a custom front page layout in the `Themes/default/portal_layouts` folder
+1. Ustvari `portal_custom.css` v `Themes/default/css`.
+2. Ustvari postavitev začetne strani v `Themes/default/portal_layouts`.
 
-See [Create Custom Layouts](./how-to/create-layout.md) for details.
-
----
-
-## Troubleshooting
-
-### Page isn't displaying
-
-Check:
-
-1. Page status (enabled/disabled)
-2. Correct URL (slug)
-3. Visibility settings (Access and placement tab in page settings)
-
-### Block isn't displaying
-
-Check:
-
-1. Whether the block is enabled
-2. Which panel it is assigned to
-3. Visibility settings (Access and placement tab in block settings)
-
-### Errors after update
-
-1. Clear the forum cache and browser cache
-2. Enable weekly table optimization in the **Miscellaneous** tab in portal settings
-3. Reinstall/update plugins if necessary
-
-### Where can I find error logs?
-
-Light Portal logs are in the standard SMF logs. You can also enable debug mode in the portal settings.
+Glej [Ustvari postavitve po meri](./how-to/create-layout.md).
 
 ---
 
-## Development
+## Odpravljanje težav
 
-### How do I create my own plugin?
+### Stran se ne prikaže
 
-See [Add Plugin](./plugins/create-new.md).
+Preveri naslednje.
 
-### Where can I find documentation on hooks?
+1. Stanje strani (omogočena ali onemogočena)
+2. URL in identifikator strani
+3. Vidnost na zavihku za dostop in postavitev strani
 
-See [Portal Hooks](./plugins/all-hooks.md).
+### Blok se ne prikaže
+
+Preveri naslednje.
+
+1. Ali je blok omogočen
+2. Na kateri plošči je blok
+3. Vidnost na zavihku za dostop in postavitev bloka
+
+### Napake po posodobitvi
+
+1. Preveri, ali so bili Light Portal in nameščeni vtičniki [posodobljeni skupaj](./getting-started/updating.md).
+2. Počisti predpomnilnik foruma in brskalnika.
+
+### Kje so dnevniki napak?
+
+Light Portal uporablja običajne dnevnike SMF. Razhroščevanje lahko omogočiš v nastavitvah portala.
 
 ---
 
-## Need Help?
+## Razvoj
 
-If you didn't find the answer to your question:
+### Kako ustvarim svoj vtičnik?
 
-1. Search the [support forum](https://www.simplemachines.org/community/index.php?topic=572393.0)
-2. Create a new post describing your problem
-3. Attach screenshots and error logs
+Glej [Dodaj vtičnik](./plugins/create-new.md).
 
-Or use the comment section right on this page.
+### Kje je dokumentacija kavljev?
+
+Glej [Kavlji portala](./plugins/all-hooks.md).
+
+---
+
+## Potrebuješ pomoč?
+
+Če nisi našel odgovora, upoštevaj te korake.
+
+1. Poišči rešitev na [forumu za podporo](https://www.simplemachines.org/community/index.php?topic=572393.0).
+2. Ustvari novo objavo in opiši težavo.
+3. Priloži posnetke zaslona in dnevnike napak.
+
+Uporabiš lahko tudi komentarje na tej strani.

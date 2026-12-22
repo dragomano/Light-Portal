@@ -26,6 +26,8 @@ Blade — это мощный шаблонизатор, который пред�
 - `simple.blade.php` - Минималистичный дизайн
 - `modern.blade.php` - Современный стиль
 - `featured_grid.blade.php` - Сетка с выделенным контентом
+- `journal.blade.php` - Избранные статьи перед остальным списком
+- `chronicle.blade.php` - Статьи, сгруппированные по датам
 
 ### Фрагменты
 
@@ -47,49 +49,48 @@ Blade — это мощный шаблонизатор, который пред�
 
 Помимо существующих макетов главной страницы, вы всегда можете добавить свой собственный.
 
-Для этого создайте файл `custom.blade.php` в директории `/Themes/default/portal_layouts`:
+Создайте `custom.blade.php` в `/Themes/default/portal_layouts`. На больших экранах этот пример показывает статьи в две колонки и использует встроенные фрагменты для карточек, изображений и пагинации.
 
-```php:line-numbers {6,16}
+```blade
 @extends('partials.base')
 
 @section('content')
-	<!-- <div> @dump($context['user']) </div> -->
-
-	<div class="lp_frontpage_articles article_custom">
-		@include('partials.pagination')
+	<div class="lp_frontpage_articles article_view">
+		@include('partials.pagination', ['position' => 'top'])
 
 		@foreach ($context['lp_frontpage_articles'] as $article)
-			<div class="
-				col-xs-12 col-sm-6 col-md-4
-				col-lg-{{ $context['lp_frontpage_num_columns'] }}
-				col-xl-{{ $context['lp_frontpage_num_columns'] }}
-			">
-				<figure class="noticebox">
-					{!! parse_bbc('[code]' . print_r($article, true) . '[/code]') !!}
-				</figure>
+			<div class="col-xs-12 col-md-6">
+				<article class="roundframe{{ $article['css_class'] ?? '' }}">
+					@include('partials.image', ['article' => $article])
+					@include('partials.card', ['article' => $article])
+				</article>
 			</div>
 		@endforeach
 
 		@include('partials.pagination', ['position' => 'bottom'])
 	</div>
 @endsection
-
-<style>
-.article_custom {
-	// Your CSS
-}
-</style>
 ```
 
-После этого в настройках портала появится макет главной страницы под названием `Custom`:
+В настройках портала откройте **Главная страница → Карточки статей** и выберите **Custom** в поле **Шаблон оформления карточек статей**.
 
-![Выбираем кастомный макет](set_custom_template.png)
+![Выбор пользовательского макета](set_custom_template.png)
 
-Вы можете создать столько макетов, сколько захотите. Используйте `debug.blade.php` и другие макеты в директории `/Themes/default/LightPortal/layouts` в качестве примеров.
+В качестве примеров используйте встроенные макеты из `/Themes/default/LightPortal/layouts`. Для других форматов включите подходящий шаблонизатор, например **LatteLayouts** или **TwigLayouts**. Эти плагины регистрируют расширение файла и шаблонизатор через [layoutExtensions](../plugins/all-hooks.md#layoutextensions) и [frontLayouts](../plugins/all-hooks.md#frontlayouts).
 
 ## Кастомизация CSS
 
 Вы можете легко изменить внешний вид чего угодно, добавив свои стили. Просто создайте новый файл под названием `portal_custom.css` в директории `Themes/default/css` и поместите туда свой CSS.
+
+```css
+/*
+  Акцентный цвет, общий для плагинов портала. Укажите любой цвет CSS, чтобы изменить его во всех плагинах.
+  Удалите это свойство, чтобы сохранить стандартный оранжевый цвет темы (#ff9400).
+*/
+:root {
+	--lp-accent: #4a90d9;
+}
+```
 
 :::tip Совет
 

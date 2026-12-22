@@ -15,12 +15,9 @@ In questa sezione, puoi creare una pagina del portale con il contenuto di cui ha
 - **HTML**: Contenuto raw HTML
 - **PHP**: Codice PHP eseguibile (solo per gli amministratori)
 
-### Blocchi basati su plugin
+### Formati di contenuto aggiunti dai plugin
 
-I plugin possono estendere la funzionalità aggiungendo nuovi tipi di pagine o stati. Esempi:
-
-- **Markdown**: Abilitata Markdown per il contenuto
-- **BlogMode**: aggiunge un nuova voce di "blog" per visualizzare le pagine in una sezione di menu separata
+Abilita un plugin di analisi del contenuto per aggiungere un formato al menu di creazione delle pagine. Ad esempio, **Markdown** consente di scrivere pagine con la sintassi Markdown.
 
 ## Scheda contenuto
 
@@ -29,7 +26,7 @@ Qui puoi configurare:
 - titolo
 - contenuto
 
-![Content tab](content_tab.png)
+![Scheda contenuto](content_tab.png)
 
 ## Scheda accesso e posizionamento
 
@@ -38,11 +35,11 @@ Qui puoi configurare:
 - stato — inattivo, attivo o non approvato
 - permessi — specifica chi può vedere questa pagina
 - categoria — se ti piace mantenere le cose organizzate
-- tipo — predefinito, interno o bozza
+- Tipo — predefinito, interno o bozza. **BlogMode** aggiunge l’opzione **Voce del blog** per gli utenti autorizzati a pubblicare sul blog.
 
-![Access tab](access_tab.png)
+![Scheda accesso e posizionamento](access_tab.png)
 
-## Scheda SEO
+## Scheda SEO {#seo-tab}
 
 Qui puoi configurare:
 
@@ -50,7 +47,7 @@ Qui puoi configurare:
 - descrizione — Il meta description
 - tags — verranno visualizzati come tag di pagina e meta keywords
 
-![SEO tab](seo_tab.png)
+![Scheda SEO](seo_tab.png)
 
 ## Messa a punto
 
@@ -62,4 +59,4 @@ Qui puoi configurare:
 - mostra le pagine correlate
 - commenti — puoi consentirli o negarli separatamente per ciascuna pagina
 
-![Tuning tab](tuning_tab.png)
+![Scheda di configurazione](tuning_tab.png)

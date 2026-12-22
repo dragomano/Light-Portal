@@ -20,7 +20,7 @@ Die Lokomotive des Portals. Fähigkeit zur Anpassung der Interaktion mit Änderu
 
 ## Artikel
 
-Cards on the front page that display the content set in the settings: forum boards or topics, pages, images, etc.
+Karten auf der Startseite zeigen die in den Einstellungen ausgewählten Inhalte, etwa Forenbereiche, Themen, Seiten oder Bilder.
 
 ## Kategorie
 
@@ -28,4 +28,4 @@ Kategorien werden benötigt, um die Portalseiten zu kategorisieren. Sie können 
 
 ## Tag
 
-Auch Tags sind so konzipiert, dass Portalseiten kategorisiert werden. Sie sind auch die Schlüsselwörter, die im "Keywords"-Meta-Tag verwendet werden.
+Auch Tags sind so konzipiert, dass Portalseiten kategorisiert werden. Sie sind auch die Schlüsselwörter, die im Meta-Tag `keywords` verwendet werden.

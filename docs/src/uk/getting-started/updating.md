@@ -5,14 +5,16 @@ order: 2
 
 # Оновлення
 
-If the changelog contains no specific update instructions for the latest version, you can update by extracting the `Themes` and `Sources` directories to your forum root, overwriting existing files.
+Оновлюйте Light Portal разом зі встановленими плагінами. Використовуйте випуски плагінів, сумісні з версією Light Portal, яку ви встановлюєте. Якщо підтримуєте власний плагін, перед оновленням адаптуйте його до поточного [API плагінів](../plugins/create-new.md) і [хуків порталу](../plugins/all-hooks.md).
 
-However, for a clean installation, we recommend uninstalling the current version first.
+Якщо в журналі змін немає особливих інструкцій для останньої версії, розпакуйте `Themes` і `Sources` у кореневий каталог форуму, замінивши наявні файли.
+
+Для чистого встановлення радимо спочатку видалити поточну версію.
 
 :::info Примітка
 
-If the new version can be installed without removing the previous one, the "Upgrade" button will appear instead of the "Install" button:
+Якщо нову версію можна встановити поверх попередньої, замість кнопки «Встановити» з’явиться кнопка «Оновити».
 
-![Updating](upgrade.png)
+![Оновлення порталу](upgrade.png)
 
 :::

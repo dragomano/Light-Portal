@@ -1,29 +1,29 @@
 ---
-description: Navodila za migracijo z drugih portalov na Light Portal
+description: Vodnik za selitev z drugih portalov SMF na Light Portal
 ---
 
-# Migracija na Light Portal
+# Selitev na Light Portal
 
-Prehod na nov portal je pomemben korak. Ta vodnik ti bo pomagal prenesti vsebino iz drugih portalov za SMF v Light Portal.
+Prehod na nov portal je pomemben korak. V tem vodniku izveš, kako preneseš vsebino drugih portalov SMF na Light Portal.
 
 ## Priprava
 
 ### Varnostna kopija
 
-Pred začetkom migracije naredi popolno varnostno kopijo:
+Pred selitvijo pripravi popolno varnostno kopijo.
 
-- Forum database
-- Forum files (`Themes`, `Sources`)
+- Podatkovna baza foruma
+- Datoteke foruma (`Themes` in `Sources`)
 
-:::warning Warning
+:::warning Opozorilo
 
-Never start migration on a live forum without first testing on a local server or test site.
+Selitev preizkusi na krajevnem strežniku ali testnem spletišču, preden jo izvedeš na delujočem forumu.
 
 :::
 
-### Audit your current content
+### Pregled trenutne vsebine
 
-Make a list of what needs to be migrated:
+Pripravi seznam vsebine, ki jo želiš prenesti.
 
 - Bloki
 - Strani
@@ -31,35 +31,35 @@ Make a list of what needs to be migrated:
 
 :::info Opomba
 
-Only blocks and pages with PHP/HTML/BBCode content types are supported for import. Other block types will need to be created manually.
+TinyPortal in EhPortal podpirata uvoz prilagojenih blokov BBCode, HTML in PHP. Uvoznik ezPortal podpira bloke HTML in PHP, strani pa uvozi kot HTML. Nepodprte bloke znova ustvari v Light Portal.
 
 :::
 
-### Removing previous portal
+### Odstranitev prejšnjega portala
 
-Leave the tables created by the previous portal in the database — they are needed for import.
+Tabele prejšnjega portala ohrani v podatkovni bazi, ker so potrebne za uvoz.
 
-## Migrating from TinyPortal
+## Selitev iz TinyPortal
 
-1. Install and activate the TinyPortalMigration plugin
-2. Go to the desired section — **Blocks**, **Pages**, or **Categories**, then select **Import from TinyPortal**
+1. Namesti in omogoči vtičnik TinyPortalMigration.
+2. Odpri **Bloki**, **Strani** ali **Kategorije** in izberi **Uvozi iz TinyPortal**.
 
-## Migrating from EhPortal (SimplePortal)
+## Selitev iz EhPortal (SimplePortal)
 
-1. Install and activate the EhPortalMigration plugin
-2. Go to the desired section — **Blocks**, **Pages**, or **Categories**, then select **Import from EhPortal**
+1. Namesti in omogoči vtičnik EhPortalMigration.
+2. Odpri **Bloki**, **Strani** ali **Kategorije** in izberi **Uvozi iz EhPortal**.
 
-## Migrating from EzPortal
+## Selitev iz ezPortal
 
-1. Install and activate the EzPortalMigration plugin
-2. Go to the desired section — **Blocks** or **Pages**, then select **Import from EzPortal**
+1. Namesti in omogoči vtičnik EzPortalMigration.
+2. Odpri **Bloki** ali **Strani** in izberi **Uvozi iz ezPortal**.
 
-## Additional Help
+## Dodatna pomoč
 
-If you encounter difficulties during migration:
+Če se med selitvijo pojavijo težave, upoštevaj te korake.
 
-1. Search for a solution in the [support forum](https://www.simplemachines.org/community/index.php?topic=572393.0)
-2. Create a new post describing your problem
-3. Attach screenshots and error logs
+1. Poišči rešitev na [forumu za podporo](https://www.simplemachines.org/community/index.php?topic=572393.0).
+2. Ustvari novo objavo in opiši težavo.
+3. Priloži posnetke zaslona in dnevnike napak.
 
-Or use the comment section right on this page.
+Uporabiš lahko tudi komentarje na tej strani.

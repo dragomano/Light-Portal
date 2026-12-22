@@ -5,7 +5,7 @@ order: 2
 
 # Blok ekle
 
-Bir blok eklemek için, üzerine tıklamanız yeterlidir. Başlangıçta, üç tür blok oluşturabilirsiniz: PHP, HTML ve BBCode. Eğer başka türlere ihtiyacınız varsa, önce [gerekli eklentileri](../plugins/manage) `block` türünde etkinleştirin.
+Blok eklemek için blok oluşturma menüsünden bir tür seçin. Blok türleri veya içerik biçimleri ekleyen [eklentileri etkinleştirebilirsiniz](../plugins/manage).
 
 Blok türüne bağlı olarak, farklı sekmelerde çeşitli ayarlar mevcut olacaktır.
 
@@ -39,7 +39,7 @@ Burada yapılandırabilirsiniz:
 - not
 - içerik (sadece bazı bloklar için)
 
-![Content tab](content_tab.png)
+![İçerik sekmesi](content_tab.png)
 
 ## Erişim ve yerleştirme sekmesi
 
@@ -49,18 +49,18 @@ Burada yapılandırabilirsiniz:
 - izinler
 - alanlar
 
-![Access tab](access_tab.png)
+![Erişim ve yerleştirme sekmesi](access_tab.png)
 
 ## Görünüm sekmesi
 
-Burada blok görünüm seçeneklerini ayarlayabilirsiniz.
+Blok türü destekliyorsa başlığı ve içeriği biçimlendirmek için **Başlık CSS sınıfı** ve **İçerik CSS sınıfı** seçeneklerini kullanın. Her iki listede vurgu ve kontrast stilleri vardır.
 
-![Appearance tab](appearance_tab.png)
+![Görünüm sekmesi](appearance_tab.png)
 
 ## Ayar sekmesi
 
 Bloklara özgü ayarlayıcılar genellikle **Ayarlar** sekmesinde mevcuttur.
 
-![Tuning tab](tuning_tab.png)
+![Ayar sekmesi](tuning_tab.png)
 
 Eklentiler, geliştiricilerin niyetlerine bağlı olarak bu bölümlerden herhangi birine kendi özelleştirmelerini ekleyebilir.

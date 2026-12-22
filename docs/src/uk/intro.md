@@ -10,4 +10,4 @@ description: Привітання читачам документації
 
 ---
 
-Have any questions or suggestions? Feel free to post them on [the support topic](https://www.simplemachines.org/community/index.php?topic=572393.0) or right here — I’ll get back to you as soon as I can.
+Маєте запитання або пропозиції? Напишіть у [темі підтримки](https://www.simplemachines.org/community/index.php?topic=572393.0) або в коментарях до цієї сторінки. Я відповім, щойно зможу.

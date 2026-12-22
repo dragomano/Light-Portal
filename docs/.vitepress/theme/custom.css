@@ -54,6 +54,10 @@ html[lang='ru'] {
   max-width: 100% !important;
 }
 
+.VPLastUpdated > bdi::after {
+  content: '\00a0';
+}
+
 .DocSearch-Button .DocSearch-Button-Key:first-child:after {
   content: '/';
 }

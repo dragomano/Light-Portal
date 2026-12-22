@@ -1,8 +1,8 @@
 ---
-title: Changelog
+title: Historial de cambios
 description: Información sobre las versiones de Light Portal
 layout: page
-releases: Publicaciones
+releases: Versiones
 ---
 
 <script setup>

@@ -8,7 +8,7 @@ Un elenco di concetti di base utilizzati in Light Portal.
 
 ## blocco
 
-I blocchi sono elementi `a parte` che contengono al loro interno contenuti personalizzati o altri contenuti predefiniti. Proprio come alcune case sono costituite da mattoni e pavimenti, le pagine del tuo portale possono contenere molti blocchi disposti su pannelli diversi.
+I blocchi sono elementi `aside` che contengono al loro interno contenuti personalizzati o altri contenuti predefiniti. Proprio come alcune case sono costituite da mattoni e pavimenti, le pagine del tuo portale possono contenere molti blocchi disposti su pannelli diversi.
 
 ## pagina
 

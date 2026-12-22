@@ -1,66 +1,66 @@
 ---
-description: Breve descripción de la interfaz de creación de plugins
+description: Kurzbeschreibung der Blockerstellung
 order: 2
 ---
 
-# Añadir complemento
+# Block hinzufügen
 
-Um einen Block hinzuzufügen, klicken Sie einfach darauf. Zunächst können Sie Blöcke von drei Typen erstellen: PHP, HTML und BBCode. Wenn Sie andere benötigen, aktivieren Sie zuerst [die erforderlichen Plugins](../plugins/manage) vom Typ `block`.
+Wählen Sie im Erstellungsmenü einen Blocktyp aus. Sie können [Plugins aktivieren](../plugins/manage), die weitere Blocktypen oder Inhaltsformate bereitstellen.
 
-Dependiendo del tipo de bloque, varias configuraciones estarán disponibles, diseminadas a través de diferentes pestañas.
+Je nach Blocktyp stehen auf den Reitern unterschiedliche Einstellungen zur Verfügung.
 
-## Block types
+## Blocktypen
 
-### Built-in content types
+### Integrierte Inhaltsformate
 
-- **BBC**: Allows BBCode markup for content
-- **HTML**: Raw HTML content
-- **PHP**: Executable PHP code (admin only)
+- **BBC** — Inhalt mit BBCode-Auszeichnung
+- **HTML** — HTML-Quelltext
+- **PHP** — Ausführbarer PHP-Code (nur für Administratoren)
 
-### Plugin-based blocks
+### Blöcke aus Plugins
 
-Blocks from plugins extend functionality. Examples:
+Plugin-Blöcke erweitern das Portal. Beispiele.
 
-- **Markdown**: Enables Markdown syntax for content
-- **ArticleList**: Displays articles from topics/pages with customizable display options
-- **Calculator**: Interactive calculator widget
-- **BoardStats**: Forum board statistics
-- **News**: Latest announcements
-- **Polls**: Active forum polls
-- **RecentPosts**: Recent forum activity
-- **UserInfo**: Current user details
-- **WhosOnline**: Online users list
+- **Markdown** — Unterstützt Markdown-Syntax
+- **ArticleList** — Zeigt Artikel aus Themen oder Seiten mit anpassbarer Darstellung
+- **Calculator** — Interaktiver Taschenrechner
+- **BoardStats** — Statistiken der Forenbereiche
+- **News** — Neueste Ankündigungen
+- **Polls** — Aktive Forenumfragen
+- **RecentPosts** — Neueste Aktivitäten im Forum
+- **UserInfo** — Informationen zum aktuellen Benutzer
+- **WhosOnline** — Liste der Benutzer, die online sind
 
-## Content tab
+## Inhalt
 
-Aquí puede configurar:
+Hier können Sie Folgendes einstellen.
 
-- titel
-- nota
-- contenido (sólo para algunos bloques)
+- Titel
+- Notiz
+- Inhalt (nur für bestimmte Blöcke)
 
-![Content tab](content_tab.png)
+![Reiter „Inhalt“](content_tab.png)
 
-## Pestaña de acceso y colocación
+## Zugriff und Platzierung
 
-Aquí puede configurar:
+Hier können Sie Folgendes einstellen.
 
-- colocación
-- permisos
-- áreas
+- Platzierung
+- Berechtigungen
+- Bereiche
 
-![Access tab](access_tab.png)
+![Reiter „Zugriff und Platzierung“](access_tab.png)
 
-## Darstellungs-Tab
+## Darstellung
 
-Here you can configure the block appearance options.
+Falls der Blocktyp dies unterstützt, gestalten Sie Kopfzeile und Inhalt über **CSS-Klasse des Titels** und **CSS-Klasse des Inhalts**. Beide Auswahllisten bieten Akzent- und Kontraststile.
 
-![Appearance tab](appearance_tab.png)
+![Reiter „Darstellung“](appearance_tab.png)
 
-## Tuning tab
+## Feineinstellungen
 
-Los sintonizadores específicos de bloques están normalmente disponibles en la pestaña **Ajuste**.
+Blockspezifische Optionen finden Sie in der Regel unter **Feineinstellungen**.
 
-![Tuning tab](tuning_tab.png)
+![Reiter „Feineinstellungen“](tuning_tab.png)
 
-Los plugins pueden añadir sus propias personalizaciones a cualquiera de estas secciones, dependiendo de las intenciones de los desarrolladores.
+Je nach Absicht der Entwickler können Plugins jeden dieser Bereiche um eigene Anpassungen ergänzen.

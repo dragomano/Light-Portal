@@ -26,6 +26,8 @@ Układy określają ogólną strukturę strony głównej. Znajdują się w katal
 - `simple.blade.php` – Minimalistyczny projekt
 - `modern.blade.php` – Współczesna stylistyka
 - `featured_grid.blade.php` – Siatka z wyróżnionymi treściami
+- `journal.blade.php` - Wyróżnione artykuły, a po nich reszta listy
+- `chronicle.blade.php` - Artykuły pogrupowane według daty
 
 ### Elementy częściowe
 
@@ -47,49 +49,48 @@ Elementy szablonów wielokrotnego użytku przechowywane w katalogu `/Themes/defa
 
 Oprócz istniejących układów strony głównej zawsze możesz dodać własny.
 
-Aby to zrobić, utwórz plik "custom.blade.php" w katalogu "/Themes/default/portal_layouts":
+Utwórz `custom.blade.php` w `/Themes/default/portal_layouts`. Przykład wyświetla dwie kolumny na większych ekranach i korzysta z wbudowanych fragmentów kart, ilustracji i paginacji.
 
-```php:line-numbers {6,16}
+```blade
 @extends('partials.base')
 
 @section('content')
-	<!-- <div> @dump($context['user']) </div> -->
-
-	<div class="lp_frontpage_articles article_custom">
-		@include('partials.pagination')
+	<div class="lp_frontpage_articles article_view">
+		@include('partials.pagination', ['position' => 'top'])
 
 		@foreach ($context['lp_frontpage_articles'] as $article)
-			<div class="
-				col-xs-12 col-sm-6 col-md-4
-				col-lg-{{ $context['lp_frontpage_num_columns'] }}
-				col-xl-{{ $context['lp_frontpage_num_columns'] }}
-			">
-				<figure class="noticebox">
-					{!! parse_bbc('[code]' . print_r($article, true) . '[/code]') !!}
-				</figure>
+			<div class="col-xs-12 col-md-6">
+				<article class="roundframe{{ $article['css_class'] ?? '' }}">
+					@include('partials.image', ['article' => $article])
+					@include('partials.card', ['article' => $article])
+				</article>
 			</div>
 		@endforeach
 
 		@include('partials.pagination', ['position' => 'bottom'])
 	</div>
 @endsection
-
-<style>
-.article_custom {
-	// Your CSS
-}
-</style>
 ```
 
-Następnie w ustawieniach portalu pojawi się nowy układ strony głównej — `Custom`:
+W ustawieniach portalu otwórz **Strona główna → Karty artykułów** i wybierz **Custom** w opcji **Układ szablonu kart artykułów**.
 
-![Select custom template](set_custom_template.png)
+![Wybór własnego szablonu](set_custom_template.png)
 
-Możesz stworzyć tyle takich układów, ile chcesz. Użyj "debug.blade.php" i innych układów w katalogu "/Themes/default/LightPortal/layouts" jako przykładów.
+Skorzystaj z wbudowanych układów w `/Themes/default/LightPortal/layouts` jako przykładów. Dla innych formatów włącz odpowiedni mechanizm renderowania, np. **LatteLayouts** lub **TwigLayouts**. Wtyczki rejestrują rozszerzenie pliku i mechanizm przez [layoutExtensions](../plugins/all-hooks.md#layoutextensions) i [frontLayouts](../plugins/all-hooks.md#frontlayouts).
 
 ## Dostosowywanie CSS
 
 Możesz z łatwością zmienić wygląd dowolnego elementu, dodając własne style. Wystarczy utworzyć nowy plik o nazwie `portal_custom.css` w katalogu `Themes/default/css` i umieścić w nim swój kod CSS.
+
+```css
+/*
+  Wspólny kolor akcentu wtyczek portalu. Ustaw dowolny kolor CSS, aby zmienić go we wszystkich wtyczkach.
+  Usuń właściwość, aby zachować domyślny pomarańczowy kolor motywu (#ff9400).
+*/
+:root {
+	--lp-accent: #4a90d9;
+}
+```
 
 :::tip Porada
 

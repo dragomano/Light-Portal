@@ -5,62 +5,62 @@ order: 2
 
 # Agregar bloque
 
-Para agregar un bloque, simplemente haz clic en él. Inicialmente, puedes crear bloques de tres tipos: PHP, HTML y BBCode. Si necesitas otros, primero [habilita los complementos necesarios](../plugins/manage) del tipo `block`.
+Para añadir un bloque, selecciona su tipo en el menú de creación. Puedes [activar complementos](../plugins/manage) que añadan tipos de bloque o formatos de contenido.
 
 Dependiendo del tipo de bloque, varias configuraciones estarán disponibles, diseminadas a través de diferentes pestañas.
 
-## Block types
+## Tipos de bloque
 
-### Built-in content types
+### Formatos de contenido integrados
 
-- **BBC**: Allows BBCode markup for content
-- **HTML**: Raw HTML content
-- **PHP**: Executable PHP code (admin only)
+- **BBC** — Contenido con marcado BBCode
+- **HTML** — Contenido HTML sin procesar
+- **PHP** — Código PHP ejecutable (solo administradores)
 
-### Plugin-based blocks
+### Bloques añadidos por complementos
 
-Blocks from plugins extend functionality. Examples:
+Los bloques de complementos amplían las funciones del portal. Algunos ejemplos.
 
-- **Markdown**: Enables Markdown syntax for content
-- **ArticleList**: Displays articles from topics/pages with customizable display options
-- **Calculator**: Interactive calculator widget
-- **BoardStats**: Forum board statistics
-- **News**: Latest announcements
-- **Polls**: Active forum polls
-- **RecentPosts**: Recent forum activity
-- **UserInfo**: Current user details
-- **WhosOnline**: Online users list
+- **Markdown** — Admite la sintaxis Markdown
+- **ArticleList** — Muestra artículos a partir de temas o páginas con opciones de presentación
+- **Calculator** — Calculadora interactiva
+- **BoardStats** — Estadísticas de las secciones del foro
+- **News** — Últimos anuncios
+- **Polls** — Encuestas activas del foro
+- **RecentPosts** — Actividad reciente del foro
+- **UserInfo** — Datos del usuario actual
+- **WhosOnline** — Lista de usuarios conectados
 
-## Content tab
+## Contenido
 
-Aquí puede configurar:
+Aquí puedes configurar lo siguiente.
 
 - título
 - nota
 - contenido (sólo para algunos bloques)
 
-![Content tab](content_tab.png)
+![Pestaña de contenido](content_tab.png)
 
-## Pestaña de acceso y colocación
+## Acceso y ubicación
 
-Aquí puede configurar:
+Aquí puedes configurar lo siguiente.
 
 - colocación
 - permisos
 - áreas
 
-![Access tab](access_tab.png)
+![Pestaña de acceso y ubicación](access_tab.png)
 
-## Pestaña Apariencia
+## Apariencia
 
-Here you can configure the block appearance options.
+Si el tipo de bloque lo admite, usa **Clase CSS del título** y **Clase CSS del contenido** para dar estilo al encabezado y al cuerpo. Ambos selectores ofrecen estilos de acento y contraste.
 
-![Appearance tab](appearance_tab.png)
+![Pestaña de apariencia](appearance_tab.png)
 
-## Tuning tab
+## Ajustes
 
 Los sintonizadores específicos de bloques están normalmente disponibles en la pestaña **Ajuste**.
 
-![Tuning tab](tuning_tab.png)
+![Pestaña de ajustes](tuning_tab.png)
 
 Los plugins pueden añadir sus propias personalizaciones a cualquiera de estas secciones, dependiendo de las intenciones de los desarrolladores.

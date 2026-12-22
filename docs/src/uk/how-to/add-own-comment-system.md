@@ -2,15 +2,12 @@
 description: Інструкції щодо того, як додати власні коментарі для сторінок порталу
 ---
 
-# Add own comment system
+# Підключення системи коментарів
 
-Suppose you're not happy with the default commenting system and you decide to integrate an external service.
+Установіть і ввімкніть плагін коментарів, сумісний із вашою версією Light Portal. Серед доступних — Disqus, FacebookComments, Giscus, TelegramComments і VkComments.
 
-Виберіть і увімкніть один з віджетів коментарів:
+1. Відкрийте налаштування плагіна та введіть дані, потрібні сервісу.
+2. У розділі **Портал → Налаштування → Сторінки й блоки** виберіть постачальника в полі **Показувати коментарі сторінки** та збережіть налаштування.
+3. На вкладці **Налаштування** кожної потрібної сторінки ввімкніть **Дозволити коментарі** та збережіть сторінку.
 
-- Disqus
-- FacebookComments
-- Giscus
-- VkComments
-
-Change plugin settings to suit your needs, then go to _Portal => Settings => Pages and blocks_ area, look for the option labelled **Show page comments** and select your desired variant. Нарешті, збережіть налаштування.
+Для створення власного плагіна коментарів дивіться хуки [commentProviders](../plugins/all-hooks.md#commentproviders) і [comments](../plugins/all-hooks.md#comments).

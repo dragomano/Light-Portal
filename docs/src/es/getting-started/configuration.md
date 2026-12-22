@@ -12,11 +12,11 @@ No describiremos en detalle cada una de las configuraciones disponibles, sólo m
 
 ## Configuración general
 
-In this section, you can fully customize the portal front page, enable standalone mode, and change user permissions to access portal items.
+Aquí puedes personalizar la página principal del portal, activar el modo independiente y definir los permisos de acceso.
 
-### Settings for the front page and articles
+### Ajustes de la página principal y los artículos {#settings-for-the-front-page-and-articles}
 
-To change the content of the portal home page, select the appropriate "the portal front page" mode:
+Para cambiar el contenido de la página principal, selecciona el modo correspondiente en el ajuste de página principal del portal.
 
 - Desactivado
 - Página especificada (solo se mostrará la página seleccionada)
@@ -28,11 +28,11 @@ To change the content of the portal home page, select the appropriate "the porta
 
 ### Modo independiente
 
-This is a mode where you can specify your own home page, and remove unnecessary items from the main menu (user list, calendar, etc.). Vea `portal.php` en la raíz del foro por ejemplo.
+En este modo puedes definir tu propia página de inicio y quitar del menú principal los elementos que no necesites, como la lista de usuarios o el calendario. Consulta `portal.php` en la raíz del foro para ver un ejemplo.
 
 ### Permisos
 
-Aquí simplemente nota que la OMS puede y que puede hacer con los diversos elementos (bloques y páginas) del portal.
+Define quién puede acceder a los bloques y las páginas del portal y qué puede hacer con ellos.
 
 ## Páginas y bloques
 
@@ -42,7 +42,7 @@ En esta sección, puede cambiar la configuración general de las páginas y los 
 
 En esta sección, puede cambiar algunas de las configuraciones para los paneles del portal existentes y personalizar la dirección de los bloques en estos paneles.
 
-![Panels](panels.png)
+![Paneles del portal](panels.png)
 
 ## Varios
 
@@ -50,8 +50,8 @@ En esta sección, puede cambiar varias configuraciones auxiliares del portal, qu
 
 ### Modo de compatibilidad
 
-- El valor del parámetro **acción** del portal - puedes cambiar esta opción para usar el Portal de Luz junto con otras modificaciones similares. Luego se abrirá la página de inicio en la dirección especificada.
-- El parámetro **página** para las páginas del portal - ver arriba. Similarly, for portal pages - change the parameter and they will open with different URLs.
+- Cambia el parámetro `action` para usar Light Portal junto con otras modificaciones similares. La página principal se abrirá en la dirección indicada.
+- Igual que con `action`, cambia el parámetro `page` para que las páginas del portal se abran en URL diferentes.
 
 ### Mantenimiento
 

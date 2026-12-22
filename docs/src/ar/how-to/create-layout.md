@@ -1,98 +1,99 @@
 ---
-description: Comprehensive guide to Light Portal's template system, Blade templating, layouts, and themes
+description: دليل نظام القوالب والتخطيطات والقوالب المرئية في Light Portal
 ---
 
-# Create custom layouts
+# إنشاء تخطيطات مخصصة
 
-Light Portal uses a flexible template system based on [BladeOne](https://github.com/EFTEC/BladeOne), a standalone implementation of Laravel's Blade templating engine. This system allows you to customize the appearance and structure of your portal through layouts, themes, and reusable components.
+يستخدم Light Portal نظام قوالب قائمًا على [BladeOne](https://github.com/EFTEC/BladeOne)، وهو تنفيذ مستقل لمحرك Blade من Laravel. تتيح التخطيطات والقوالب والمكوّنات القابلة لإعادة الاستخدام تخصيص مظهر البوابة وبنيتها.
 
-## Template system
+## نظام القوالب
 
-### Blade templating engine
+### محرك قوالب Blade
 
-Blade is a powerful templating engine that provides clean, readable syntax for mixing PHP with HTML. Key features:
+Blade محرّك قوالب قوي يتيح الجمع بين PHP وHTML بصيغة واضحة وسهلة القراءة. ومن أهم مزاياه ما يلي.
 
-- **Template Inheritance**: Use `@extends` and `@section` directives to create layout hierarchies
-- **Includes**: Reuse components with `@include` directives
-- **Control Structures**: PHP-like syntax with `@if`, `@foreach`, `@while`, etc.
+- **وراثة القوالب** — أنشئ تسلسل التخطيطات عبر `@extends` و`@section`.
+- **التضمين** — أعد استخدام المكوّنات عبر `@include`.
+- **التحكم** — استخدم `@if` و`@foreach` و`@while` بصيغة تشبه PHP.
 
-See detailed information about Blade markup [here](https://github.com/EFTEC/BladeOne/wiki/Template-variables).
+راجع [توثيق صيغة Blade](https://github.com/EFTEC/BladeOne/wiki/Template-variables).
 
-### Layouts
+### التخطيطات
 
-Layouts define the overall structure of your front page. Located in `/Themes/default/LightPortal/layouts/`, they determine how front page articles are arranged. Examples include:
+تحدّد ملفات `/Themes/default/LightPortal/layouts/` بنية الصفحة الرئيسية وترتيب المقالات. فيما يلي بعض الأمثلة.
 
-- `default.blade.php` - Standard grid layout
-- `simple.blade.php` - Minimalist design
-- `modern.blade.php` - Contemporary styling
-- `featured_grid.blade.php` - Highlighted content grid
+- `default.blade.php` — شبكة قياسية
+- `simple.blade.php` — تصميم مبسّط
+- `modern.blade.php` — نمط عصري
+- `featured_grid.blade.php` — شبكة للمحتوى المميز
+- `journal.blade.php` - المقالات المميزة ثم بقية القائمة
+- `chronicle.blade.php` - مقالات مرتبة حسب التاريخ
 
-### Partials
+### القوالب الجزئية
 
-Reusable template components stored in `/Themes/default/LightPortal/layouts/partials/`:
+توجد مكوّنات القوالب القابلة لإعادة الاستخدام في `/Themes/default/LightPortal/layouts/partials/`.
 
-- `base.blade.php` - Main layout wrapper
-- `card.blade.php` - Article card template
-- `pagination.blade.php` - Page navigation
-- `image.blade.php` - Image display component
+- `base.blade.php` — غلاف التخطيط الرئيسي
+- `card.blade.php` — قالب بطاقة المقال
+- `pagination.blade.php` — التنقل بين الصفحات
+- `image.blade.php` — عرض الصور
 
-### Themes and assets
+### القوالب المرئية والموارد
 
-- `/Themes/default/LightPortal`: Portal templates files
-- `/languages/LightPortal`: Localization files
-- `/css/light_portal`: CSS enhancements
-- `/scripts/light_portal`: JavaScript enhancements
+- `/Themes/default/LightPortal` — ملفات قوالب البوابة
+- `/languages/LightPortal` — ملفات الترجمة
+- `/css/light_portal` — إضافات CSS
+- `/scripts/light_portal` — إضافات JavaScript
 
-## Layout example
+## مثال على تخطيط
 
-In addition to existing front page layouts, you can always add your own.
+يمكنك إضافة تخطيطاتك إلى التخطيطات المدمجة للصفحة الرئيسية.
 
-للقيام بذلك، أنشئ ملف `custom.blade.php` في دليل `/Themes/default/portal_layouts`:
+أنشئ `custom.blade.php` في `/Themes/default/portal_layouts`. يعرض المثال المقالات في عمودين على الشاشات الكبيرة ويعيد استخدام قوالب البطاقة والصورة والتنقل بين الصفحات.
 
-```php:line-numbers {6,16}
+```blade
 @extends('partials.base')
 
 @section('content')
-	<!-- <div> @dump($context['user']) </div> -->
-
-	<div class="lp_frontpage_articles article_custom">
-		@include('partials.pagination')
+	<div class="lp_frontpage_articles article_view">
+		@include('partials.pagination', ['position' => 'top'])
 
 		@foreach ($context['lp_frontpage_articles'] as $article)
-			<div class="
-				col-xs-12 col-sm-6 col-md-4
-				col-lg-{{ $context['lp_frontpage_num_columns'] }}
-				col-xl-{{ $context['lp_frontpage_num_columns'] }}
-			">
-				<figure class="noticebox">
-					{!! parse_bbc('[code]' . print_r($article, true) . '[/code]') !!}
-				</figure>
+			<div class="col-xs-12 col-md-6">
+				<article class="roundframe{{ $article['css_class'] ?? '' }}">
+					@include('partials.image', ['article' => $article])
+					@include('partials.card', ['article' => $article])
+				</article>
 			</div>
 		@endforeach
 
 		@include('partials.pagination', ['position' => 'bottom'])
 	</div>
 @endsection
-
-<style>
-.article_custom {
-	// Your CSS
-}
-</style>
 ```
 
-After that you will see a new front page layout - `Custom` - on the portal settings:
+في إعدادات البوابة، افتح **الصفحة الرئيسية ← بطاقات المقالات** واختر **مخصص** ضمن **تخطيط قالب بطاقات المقالات**.
 
-![Select custom template](set_custom_template.png)
+![اختيار قالب مخصص](set_custom_template.png)
 
-يمكنك إنشاء أكبر عدد من التخطيطات كما تريد. استخدم `debug.blade.php` و مخططات أخرى في دليل `/Themes/default/LightPortal/layouts` كأمثلة.
+استعن بالتخطيطات المدمجة في `/Themes/default/LightPortal/layouts`. لتنسيقات أخرى، فعّل محركًا مناسبًا مثل **LatteLayouts** أو **TwigLayouts**. تسجل هذه الإضافات امتداد الملف والمحرك عبر [layoutExtensions](../plugins/all-hooks.md#layoutextensions) و[frontLayouts](../plugins/all-hooks.md#frontlayouts).
 
-## CSS customizing
+## تخصيص CSS
 
-You can easily change the look of anything by adding your own styles. Just create a new file called `portal_custom.css` in the `Themes/default/css` directory and put your CSS there.
+يمكنك تغيير مظهر أي عنصر بسهولة بإضافة أنماطك الخاصة. أنشئ ملفًا جديدًا باسم `portal_custom.css` في المجلد `Themes/default/css` وأضف إليه شيفرة CSS الخاصة بك.
+
+```css
+/*
+  لون التمييز المشترك بين إضافات البوابة. حدّد أي لون CSS لتطبيقه عليها جميعًا.
+  أزل الخاصية للإبقاء على اللون البرتقالي الافتراضي للقالب (#ff9400).
+*/
+:root {
+	--lp-accent: #4a90d9;
+}
+```
 
 :::tip نصيحة
 
-If you have created your own front page template and want to share it with the developer and other users, use https://codepen.io/pen/ or other similar resources.
+لمشاركة قالبك مع المطوّر والمستخدمين، استخدم https://codepen.io/pen/ أو أداة مشابهة.
 
 :::

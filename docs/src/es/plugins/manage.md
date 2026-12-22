@@ -11,12 +11,12 @@ Puede cambiar entre mostrar plugins en 1 columna (por defecto) o 2 columnas si l
 
 Si desea cambiar la configuración del plugin, haga clic en el engranaje junto al botón de alternar plugin.
 
-![Manage plugins](manage_plugins.png)
+![Administrar complementos](manage_plugins.png)
 
-## Instalando plugins adicionales
+## Instalando plugins adicionales {#installing-additional-plugins}
 
 Algunos plugins no están incluidos en el portal, necesitan ser instalados por separado. Estos plugins se dividen en descargas y bonificaciones disponibles para los patrocinadores de proyectos.
 
-![Download additional plugins](download_plugins.png)
+![Descargar complementos adicionales](download_plugins.png)
 
-The separate plugin package can be installed in the Plugin Import section. Pero también puedes simplemente extraer la carpeta del plugin del archivo descargado y moverla al directorio `Sources/LightPortal/Plugins`.
+Puedes instalar un paquete de complemento por separado en la sección **Importar complementos**. También puedes extraer la carpeta del complemento del archivo descargado y moverla a `Sources/LightPortal/Plugins`.

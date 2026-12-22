@@ -1,9 +1,9 @@
 ---
-title: Ejemplos del sitio
-description: Información sobre sitios usando el plugin Light Portal
+title: Beispielseiten
+description: Informationen zu Websites, die Light Portal verwenden
 layout: page
-subtitle: Sites utilisant Light Portal
-lead: Si quieres añadir tu sitio a esta lista, simplemente envíame un mensaje a través de <em>Admin -> Portal -> Configuración -> Comentarios</em> área en tu foro.
+subtitle: Websites mit Light Portal
+lead: Wenn Sie Ihre Website zur Liste hinzufügen möchten, senden Sie mir in Ihrem Forum über <em>Administration → Portal → Einstellungen → Feedback</em> eine Nachricht.
 ---
 
 <ExampleArea />

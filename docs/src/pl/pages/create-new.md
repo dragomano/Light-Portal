@@ -15,12 +15,9 @@ W tej sekcji możesz utworzyć stronę portalu zawierającą potrzebne treści.
 - **HTML**: Nieprzetworzona treść HTML
 - **PHP**: Kod PHP do wykonania (tylko dla administratorów)
 
-### Strony oparte na wtyczkach
+### Formaty treści dodawane przez wtyczki
 
-Wtyczki mogą rozszerzać funkcjonalność poprzez dodawanie nowych typów stron lub statusów. Przykłady:
-
-- **Markdown**: Włącza obsługę składni Markdown dla treści
-- **BlogMode**: Dodaje nowy typ „Wpis na blogu” służący do wyświetlania stron w osobnej sekcji menu
+Włącz wtyczkę parsera, aby dodać format do menu tworzenia stron. Na przykład **Markdown** umożliwia pisanie stron w składni Markdown.
 
 ## Karta zawartości
 
@@ -29,7 +26,7 @@ Tutaj możesz skonfigurować:
 - tytuł
 - zawartość
 
-![Content tab](content_tab.png)
+![Karta zawartości](content_tab.png)
 
 ## Karta dostępu i rozmieszczenia
 
@@ -38,11 +35,11 @@ Tutaj możesz skonfigurować:
 - status — nieaktywny, aktywny lub niezatwierdzony
 - uprawnienia — określ kto uzyska dostęp do Twojej strony
 - kategoria — jeśli chcesz, aby rzeczy były zorganizowane
-- typ — domyślny, wewnętrzny lub roboczy
+- Typ — domyślny, wewnętrzny lub szkic. **BlogMode** dodaje opcję **Wpis na blogu** dla osób uprawnionych do publikowania wpisów.
 
-![Access tab](access_tab.png)
+![Karta dostępu i rozmieszczenia](access_tab.png)
 
-## SEO tab
+## Karta SEO {#seo-tab}
 
 Tutaj możesz skonfigurować:
 
@@ -50,7 +47,7 @@ Tutaj możesz skonfigurować:
 - opis – opis meta
 - tagi — będą wyświetlane jako znaczniki strony i słowa kluczowe meta
 
-![SEO tab](seo_tab.png)
+![Karta SEO](seo_tab.png)
 
 ## Karta tuning
 
@@ -62,4 +59,4 @@ Tutaj możesz skonfigurować:
 - wyświetl powiązane strony
 - Komentarze — możesz zezwolić lub odmówić ich oddzielnie dla każdej strony
 
-![Tuning tab](tuning_tab.png)
+![Karta dostrajania](tuning_tab.png)

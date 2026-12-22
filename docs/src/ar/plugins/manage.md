@@ -11,12 +11,12 @@ order: 1
 
 إذا كنت ترغب في تغيير إعدادات الإضافة، انقر على العتاد بجوار زر تبديل الإضافة.
 
-![Manage plugins](manage_plugins.png)
+![إدارة الإضافات](manage_plugins.png)
 
-## تثبيت إضافات إضافية
+## تثبيت إضافات إضافية {#installing-additional-plugins}
 
 بعض الإضافات غير مدرجة في البوابة، يجب تثبيتها بشكل منفصل. وتقسم هذه الإضافات إلى إضافات يمكن تنزيلها ومكافآت متاحة لمقدمي المشاريع.
 
-![Download additional plugins](download_plugins.png)
+![تنزيل إضافات أخرى](download_plugins.png)
 
-The separate plugin package can be installed in the Plugin Import section. لكن يمكنك أيضًا استخراج مجلد المكون الإضافي من الأرشيف الذي تم تنزيله ونقله إلى الدليل `Sources/LightPortal/Plugins`.
+يمكن تثبيت حزمة الإضافة المنفصلة من قسم **استيراد الإضافات**. ويمكنك أيضًا استخراج مجلد الإضافة من الأرشيف الذي نزّلته ونقله إلى `Sources/LightPortal/Plugins`.

@@ -1,11 +1,11 @@
 ---
-description: Krótki opis interfejsu tworzenia wtyczek
+description: Krótki opis interfejsu tworzenia bloków
 order: 2
 ---
 
 # Dodaj wtyczkę
 
-Aby dodać blok, po prostu kliknij. Na początku możesz tworzyć bloki trzech typów: PHP, HTML i BBCode. Jeśli potrzebujesz innych, najpierw [włącz niezbędne wtyczki](../plugins/manage) typu `block`.
+Aby dodać blok, wybierz jego typ w menu tworzenia bloków. Możesz [włączyć wtyczki](../plugins/manage) dodające typy bloków lub formaty treści.
 
 W zależności od typu bloku dostępne będą różne ustawienia, rozprzestrzeniane na różne karty.
 
@@ -35,11 +35,11 @@ Bloki ze wtyczek rozszerzają funkcjonalność. Przykłady:
 
 Tutaj możesz skonfigurować:
 
-- title
-- note
+- tytuł
+- notatka
 - zawartość (tylko dla niektórych bloków)
 
-![Content tab](content_tab.png)
+![Karta zawartości](content_tab.png)
 
 ## Karta dostępu i rozmieszczenia
 
@@ -49,18 +49,18 @@ Tutaj możesz skonfigurować:
 - uprawnienia
 - obszary
 
-![Access tab](access_tab.png)
+![Karta dostępu i rozmieszczenia](access_tab.png)
 
 ## Karta wyglądu
 
-W tym miejscu można skonfigurować opcje wyglądu bloku.
+Jeśli typ bloku to obsługuje, ustaw **Klasę CSS tytułu** i **Klasę CSS treści**, aby nadać styl nagłówkowi i treści. Obie listy zawierają style akcentowe i kontrastowe.
 
-![Appearance tab](appearance_tab.png)
+![Karta wyglądu](appearance_tab.png)
 
 ## Karta tuning
 
 Tunery specyficzne dla bloku są zazwyczaj dostępne na karcie **Tuning**.
 
-![Tuning tab](tuning_tab.png)
+![Karta dostrajania](tuning_tab.png)
 
 Wtyczki mogą dodawać własne dostosowania do każdej z tych sekcji, w zależności od intencji programistów.

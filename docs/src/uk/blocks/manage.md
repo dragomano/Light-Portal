@@ -5,11 +5,11 @@ order: 1
 
 # Керування блоками
 
-This section shows all the portal blocks that are set up, whether they're enabled or disabled. The blocks are sorted by panel.
+У цьому розділі показано всі налаштовані блоки, увімкнені й вимкнені, згруповані за панелями.
 
-For each block, we see its icon, title or description, type, output panel, priority, and a list of available actions.
+Для кожного блока показано іконку, заголовок або опис, тип, панель, пріоритет і доступні дії.
 
-![Manage blocks](manage_blocks.png)
+![Керування блоками](manage_blocks.png)
 
 Наступні дії доступні для кожного блоку:
 

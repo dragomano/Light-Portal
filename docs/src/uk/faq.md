@@ -1,78 +1,78 @@
 ---
-title: FAQ
-description: Frequently Asked Questions about Light Portal
+title: Часті запитання
+description: Часті запитання — Light Portal
 ---
 
-# Frequently Asked Questions
+# Часті запитання
 
-Here are answers to the most popular questions about Light Portal.
+Тут зібрано відповіді на найпоширеніші запитання про Light Portal.
 
-## General questions
+## Загальні запитання
 
-### Which versions of SMF are supported?
+### Які версії SMF підтримуються?
 
-See [Installation](./getting-started/installation.md).
+Див. [Встановлення](./getting-started/installation.md).
 
-### Where can I download Light Portal?
+### Де завантажити Light Portal?
 
-See [Installation](./getting-started/installation.md).
+Див. [Встановлення](./getting-started/installation.md).
 
 ---
 
-## Installation and Setup
+## Встановлення й налаштування
 
-### How do I install Light Portal?
+### Як установити Light Portal?
 
-See [Installation](./getting-started/installation.md).
+Див. [Встановлення](./getting-started/installation.md).
 
-### How do I make the portal the front page?
+### Як зробити портал головною сторінкою?
 
-See [Portal Settings](./getting-started/configuration#settings-for-the-front-page-and-articles).
+Див. [Налаштування порталу](./getting-started/configuration.md#settings-for-the-front-page-and-articles).
 
-### Can I use Light Portal alongside another portal?
+### Чи можна використовувати Light Portal разом з іншим порталом?
 
-Yes, you can try combining two portals.
+Можна спробувати використовувати обидва портали одночасно.
 
-1. Install Light Portal without removing the previous portal
-2. Go to **Settings** → **Miscellaneous** and change the `action`/`page` parameters to differ from the other portal
+1. Установіть Light Portal, зберігши попередній портал.
+2. Перейдіть у **Налаштування → Різне** і задайте для `action` та `page` значення, відмінні від налаштувань іншого порталу.
 
 ---
 
 ## Сторінки
 
-### How do I create a new page?
+### Як створити сторінку?
 
-See [Add Page](./pages/create-new.md).
+Див. [Додати сторінку](./pages/create-new.md).
 
-### How do I configure SEO for pages?
+### Як налаштувати SEO сторінок?
 
-See [SEO Tab](./pages/create-new#seo-tab).
+Див. [Вкладка SEO](./pages/create-new.md#seo-tab).
 
-### What are categories and tags?
+### Що таке категорії й теги?
 
-See [Glossary](./glossary.md)
+Див. [Словник](./glossary.md).
 
-You can create categories in **Portal** → **Categories** and tags in **Portal** → **Tags**.
+Створюйте категорії в **Портал → Категорії**, а теги в **Портал → Теги**.
 
 ---
 
 ## Блоки
 
-### How do I add a block?
+### Як додати блок?
 
-See [Add Block](./blocks/create-new.md).
+Див. [Додати блок](./blocks/create-new.md).
 
-### How do I reorder blocks?
+### Як змінити порядок блоків?
 
-In the block management section, drag blocks to the desired order.
+У розділі керування блоками перетягніть їх у потрібному порядку.
 
-### Can I use JavaScript in blocks?
+### Чи можна використовувати JavaScript у блоках?
 
-Yes, use an HTML-type block for this.
+Так, використовуйте блок типу HTML.
 
-:::warning Warning
+:::warning Увага
 
-Be careful with external scripts — they can slow down page loading or create security vulnerabilities.
+Сторонні скрипти можуть сповільнити завантаження сторінки або спричинити вразливості.
 
 :::
 
@@ -80,79 +80,78 @@ Be careful with external scripts — they can slow down page loading or create s
 
 ## Плагіни
 
-### What are plugins?
+### Що таке плагіни?
 
-Plugins extend Light Portal functionality. They can add new block types, integrate with other modifications, and provide additional features.
+Плагіни розширюють можливості Light Portal, додаючи типи блоків, інтеграції з іншими модифікаціями та нові функції.
 
-See [Manage Plugins](./plugins/manage.md) for details.
+Див. [Керування плагінами](./plugins/manage.md).
 
-### How do I install an additional plugin?
+### Як установити додатковий плагін?
 
-See [Installing additional plugins](./plugins/manage#installing-additional-plugins).
-
----
-
-## Design and Themes
-
-### How do I change the portal appearance?
-
-Light Portal uses the same theme as the rest of the forum. However, you can change the front page layout.
-
-1. **CSS**: Create a file `portal_custom.css` in the `Themes/default/css` folder
-2. **Layouts**: Create a custom front page layout in the `Themes/default/portal_layouts` folder
-
-See [Create Custom Layouts](./how-to/create-layout.md) for details.
+Див. [Встановлення додаткових плагінів](./plugins/manage.md#installing-additional-plugins).
 
 ---
 
-## Troubleshooting
+## Оформлення й теми
 
-### Page isn't displaying
+### Як змінити вигляд порталу?
 
-Check:
+Light Portal використовує тему форуму. Макет головної сторінки можна налаштувати.
 
-1. Page status (enabled/disabled)
-2. Correct URL (slug)
-3. Visibility settings (Access and placement tab in page settings)
+1. Створіть `portal_custom.css` у `Themes/default/css`.
+2. Створіть власний макет головної сторінки в `Themes/default/portal_layouts`.
 
-### Block isn't displaying
-
-Check:
-
-1. Whether the block is enabled
-2. Which panel it is assigned to
-3. Visibility settings (Access and placement tab in block settings)
-
-### Errors after update
-
-1. Clear the forum cache and browser cache
-2. Enable weekly table optimization in the **Miscellaneous** tab in portal settings
-3. Reinstall/update plugins if necessary
-
-### Where can I find error logs?
-
-Light Portal logs are in the standard SMF logs. You can also enable debug mode in the portal settings.
+Див. [Створити власний макет](./how-to/create-layout.md).
 
 ---
 
-## Development
+## Усунення несправностей
 
-### How do I create my own plugin?
+### Сторінка не відображається
 
-See [Add Plugin](./plugins/create-new.md).
+Перевірте таке.
 
-### Where can I find documentation on hooks?
+1. Стан сторінки (увімкнена чи вимкнена)
+2. Правильність адреси й слага
+3. Видимість на вкладці доступу й розташування
 
-See [Portal Hooks](./plugins/all-hooks.md).
+### Блок не відображається
+
+Перевірте таке.
+
+1. Чи ввімкнений блок
+2. До якої панелі його призначено
+3. Видимість на вкладці доступу й розташування блока
+
+### Помилки після оновлення
+
+1. Переконайтеся, що Light Portal і встановлені плагіни [оновлено разом](./getting-started/updating.md).
+2. Очистьте кеш форуму та браузера.
+
+### Де знайти журнали помилок?
+
+Light Portal використовує стандартні журнали SMF. У налаштуваннях порталу можна ввімкнути режим налагодження.
 
 ---
 
-## Need Help?
+## Розробка
 
-If you didn't find the answer to your question:
+### Як створити власний плагін?
 
-1. Search the [support forum](https://www.simplemachines.org/community/index.php?topic=572393.0)
-2. Create a new post describing your problem
-3. Attach screenshots and error logs
+Див. [Додати плагін](./plugins/create-new.md).
 
-Or use the comment section right on this page.
+### Де знайти документацію про хуки?
+
+Див. [Хуки порталу](./plugins/all-hooks.md).
+
+---
+
+## Потрібна допомога?
+
+Якщо не знайшли відповіді, виконайте такі кроки.
+
+1. Пошукайте рішення на [форумі підтримки](https://www.simplemachines.org/community/index.php?topic=572393.0).
+2. Створіть нову тему й опишіть проблему.
+3. Додайте знімки екрана та журнали помилок.
+
+Можна також написати коментар на цій сторінці.

@@ -7,28 +7,23 @@ order: 2
 
 Eklentiler, Light Portal'ın yeteneklerini genişleten uzantılardır. Kendi eklentinizi oluşturmak için aşağıdaki talimatları izleyin.
 
-## PluginType enum
+## PluginType numaralandırması
 
-Daha iyi tür güvenliği ve IDE desteği için, `tür` parametresi için dizge değerleri kullanmak yerine `PluginType` enum türünü kullanabilirsiniz:
+`PluginAttribute` içinde `PluginType` değerlerini kullanın. `type` alanına bir değer veya dizi verin. Tür belirtilmemiş ve devralınmamışsa `PluginType::OTHER` kullanılır.
 
 ```php
 use LightPortal\Enums\PluginType;
+use LightPortal\Plugins\Plugin;
 use LightPortal\Plugins\PluginAttribute;
 
-// Instead of: #[PluginAttribute(type: 'editor')]
-#[PluginAttribute(type: PluginType::EDITOR)]
-
-// Instead of: #[PluginAttribute(type: 'block')]
-#[PluginAttribute(type: PluginType::BLOCK)]
-
-// Instead of: #[PluginAttribute(type: 'other')]
-#[PluginAttribute(type: PluginType::OTHER)]
-
-// Or simply omit the type parameter since OTHER is default:
-#[PluginAttribute]
+#[PluginAttribute(type: PluginType::PARSER)]
+class MyFormat extends Plugin
+{
+    // contentTypes ve parseContent kancalarını burada uygulayın.
+}
 ```
 
-Kullanılabilir PluginType değerleri:
+Kullanılabilir PluginType değerleri
 
 - `PluginType::ARTICLE` - Makale içeriğini işlemek için
 - `PluginType::BLOCK` - Bloklar için
@@ -47,11 +42,30 @@ Kullanılabilir PluginType değerleri:
 
 `Block`, `Editor`, `GameBlock` veya `SSIBlock` sınıflarını genişleten eklentiler için tür kalıtım yoluyla otomatik olarak aktarılır ve özel olarak belirtilmesi gerekmez.
 
+## Oyun bloklarını derleme
+
+Light Portal, `@dragomano/memory-game` ve `@dragomano/chess-board` paketlerini `pnpm-lock.yaml` dosyasındaki sürümlerde kurar. Arayüzler [Memory](https://github.com/dragomano/memory-game) ve [ChessBoard](https://github.com/dragomano/chess-board) depolarında geliştirilir.
+
+Bağımlılıkları kurmak ve forum dosyalarını derlemek için Light Portal deposunun kökünde şu komutları çalıştırın.
+
+```sh
+pnpm install --frozen-lockfile
+pnpm run build:apps
+```
+
+Derleme portal bağdaştırıcılarıyla oyunları birleştirerek `src/Sources/LightPortal/Plugins/Memory` ve `src/Sources/LightPortal/Plugins/ChessBoard` dizinlerine yazar. ChessBoard stil dosyası, SVG grafikleri, Stockfish worker’ı ve WASM dosyasını içerir.
+
+Elle güncellerken derlenen dosyaları ve ilgili PHP değişikliklerini forumdaki `Sources/LightPortal` altında eşleşen yollara kopyalayın. Eklentiler dosyaları [`addBundled()`](./all-hooks.md#prepareassets) ile kaydeder. Etkin eklentiler yüklenirken varsayılan temadaki kopyalar yenilenir.
+
+Oyun metinleri ilgili deponun `locales/` dizinindeki JSON dosyalarındadır. Eklenti adları, açıklamaları ve blok ayarı etiketleri PHP eklentilerinin `langs/` dosyalarındadır. Portal, arayüzleri başlatırken güncel dili ve blok ayarlarını iletir.
+
 :::info Not
 
-Kendi eklentilerinizi oluşturmak için **PluginMaker**'ı yardımcı olarak kullanabilirsiniz. Bunu _Yönetici -> Portal ayarları -> Eklentiler_ sayfasından indirin ve etkinleştirin.
+**PluginMaker** eklentisini kurup etkinleştirin ve iskelet oluşturmak için **Portal → Eklentiler → Eklenti ekle** bölümünü açın.
 
-![Create a new plugin with PluginMaker](create_plugin.png)
+![PluginMaker ile yeni eklenti oluşturma](create_plugin.png)
+
+Boş veya alınmış eklenti adı gibi doğrulama hataları sayfa yeniden yüklenmeden formun hemen üstünde görünür.
 
 :::
 
@@ -73,7 +87,7 @@ Kendi eklentilerinizi oluşturmak için **PluginMaker**'ı yardımcı olarak kul
 | `icons`                         | Arayüz öğelerini değiştirmek veya blok başlıklarında kullanmak için yeni simge kütüphaneleri ekleyen eklentiler. |
 | `seo`                           |                                                                  Forumu ağda görünürlüğünü etkileyen eklentiler. |
 | `other`                         |                                                              Yukarıdaki kategorilerle ilgili olmayan eklentiler. |
-| `games`                         |                                                                 Bir çeşit oyun içerikli blok ekleyen eklentiler. |
+| `games` | Genellikle oyun bloğu ekleyen eklentiler. |
 
 ## Eklenti dizini oluşturma
 
@@ -110,10 +124,22 @@ class HelloWorld extends Plugin
         echo 'Hello world!';
     }
 
-    // Other hooks and custom methods
+    // Diğer kancalar ve özel metotlar
 }
 
 ```
+
+## Eklenti ayarları ve çevirileri
+
+Kayıtlı ayarları `$this->context` üzerinden okuyun. Alanları [addSettings](./all-hooks.md#addsettings) kancasında kaydedin ve eksik ayarların varsayılanlarını `$this->addDefaultValues()` ile yazın.
+
+`langs/` içindeki her dosya bir çeviri dizisi döndürür. Portal önce `langs/english.php` dosyasını yükler, sonra kullanıcının dilindeki çevirileri uygular. Sonuç eklenti içinde `$this->txt` üzerinden okunur.
+
+Etiketleri ve notları biçimlendirmek için `getDisplayTexts()` yöntemini yeniden tanımlayın. `parent::getDisplayTexts()` ile başlayın ve güncel diziyi döndürün. Ayrı bir işleyici ayarları `app(ConfigHandler::class)->get($pluginName)` ile, çevirileri `app(LangHandler::class)->get($pluginName)` ile okuyabilir. İki hizmet de `LightPortal\Plugins` içindedir. `$pluginName` snake_case biçimindedir.
+
+Şablonlara ayarları veya çevirileri görünüm parametresi olarak geçirin. Blade örneği çevirileri `$pluginTxt` olarak geçirir.
+
+Ayrıştırıcıları [contentTypes](./all-hooks.md#contenttypes), yorum sağlayıcılarını [commentProviders](./all-hooks.md#commentproviders) ile kaydedin.
 
 ## SSI
 
@@ -147,9 +173,9 @@ class TopTopics extends SsiBlock
 }
 ```
 
-## Blade şablonları
+## Blade şablonları {#blade-templates}
 
-Eklentiniz Blade işaretlemesi ile birb şablon kullanabilir. Örneğin:
+Eklenti Blade sözdizimiyle yazılmış bir şablon kullanabilir. Aşağıda bir örnek yer alıyor.
 
 ```php:line-numbers {16,20}
 <?php declare(strict_types=1);
@@ -171,27 +197,28 @@ class Calculator extends Block
 
     public function prepareContent(Event $e): void
     {
-        echo $this->view(params: ['id' => $e->args->id]);
+        echo $this->view(params: ['id' => $e->args->id, 'pluginTxt' => $this->txt]);
     }
 }
 ```
 
-**Yönergeler:**
+**Talimatlar**
 
-1. Eğer halihazırda mevcut değilse, eklenti dizininde `views` adında alt bir klasör oluşturun.
-2. Şu içerikli `default.blade.php` dosyasını oluşturun:
+1. Yoksa eklenti dizininde `views` alt dizinini oluşturun.
+2. `langs/english.php` dosyasında `title` çevirisini tanımlayın.
+3. `views/default.blade.php` dosyasını aşağıdaki içerikle oluşturun.
 
 ```blade
 <div class="some-class-{{ $id }}">
-    {{-- Your blade markup --}}
+    {{ $pluginTxt['title'] }}
 </div>
 
 <style>
-// CSS Kodlarınız
+/* CSS kodunuz */
 </style>
 
 <script>
-// JS Kodlarınız
+// JavaScript kodunuz
 </script>
 ```
 
@@ -233,9 +260,11 @@ class CarbonDate extends Plugin
       "nesbot/carbon": "^3.0"
     },
     "config": {
-      "optimize-autoloader": true
+      "optimize-autoloader": true,
+      "platform": {
+        "php": "8.2"
+      }
     }
 }
 ```
-
 :::

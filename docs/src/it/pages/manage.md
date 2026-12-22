@@ -5,11 +5,11 @@ order: 1
 
 # Gestisci pagine
 
-Questa sezione mostra tutte le pagine che hai creato che puoi modificare. Puoi cercarli con il loro titolo o slug.
+Qui trovi le pagine che hai creato e puoi modificare. Cerca per titolo o slug. L’elenco si filtra mentre scrivi, senza ricaricare la pagina, e mostra il numero di risultati. `*` corrisponde a qualsiasi testo e `?` a un carattere. Ad esempio, `col*r` trova `color-conversion`. Gli altri caratteri, inclusi `%` e `_`, vengono cercati alla lettera.
 
-Ogni pagina mostra il suo ID, la creazione o l'ultima data aggiornata, il conteggio delle visualizzazioni, il conteggio dei commenti, il tipo di pagina, lo slug e il titolo. Vedi anche un elenco di azioni che puoi fare con esso.
+Per ogni pagina sono visibili ID, data di creazione o dell’ultimo aggiornamento, numero di visualizzazioni e commenti, tipo, slug e titolo, oltre alle azioni disponibili.
 
-![Manage pages](manage_pages.png)
+![Gestire le pagine](manage_pages.png)
 
 Per ciascuna pagina sono disponibili le seguenti azioni:
 
@@ -17,4 +17,4 @@ Per ciascuna pagina sono disponibili le seguenti azioni:
 - Modifica - cambia le impostazioni per questa specifica pagina
 - Elimina
 
-Sono disponibili anche azioni di massa.
+Puoi anche applicare azioni di gruppo alle pagine. Seleziona le pagine con le relative caselle, scegli la modifica dello stato o l’eliminazione e applica l’azione. L’elenco si aggiorna subito senza ricaricare la pagina.

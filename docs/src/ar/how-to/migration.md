@@ -1,65 +1,65 @@
 ---
-description: Guide to migrating to Light Portal from other portals
+description: دليل الانتقال من بوابات SMF الأخرى إلى Light Portal
 ---
 
-# Migrating to Light Portal
+# الانتقال إلى Light Portal
 
-Moving to a new portal is an important step. This guide will help you migrate content from other SMF portals to Light Portal.
+الانتقال إلى بوابة جديدة خطوة مهمة. يساعدك هذا الدليل على نقل المحتوى من بوابات SMF الأخرى إلى Light Portal.
 
-## Preparation
+## التحضير
 
-### Backup
+### النسخ الاحتياطي
 
-Before starting migration, make a full backup:
+أنشئ نسخة احتياطية كاملة قبل الانتقال.
 
-- Forum database
-- Forum files (`Themes`, `Sources`)
+- قاعدة بيانات المنتدى
+- ملفات المنتدى (`Themes` و`Sources`)
 
-:::warning Warning
+:::warning تحذير
 
-Never start migration on a live forum without first testing on a local server or test site.
+اختبر الانتقال على خادم محلي أو موقع تجريبي قبل تنفيذه على المنتدى الفعلي.
 
 :::
 
-### Audit your current content
+### مراجعة المحتوى الحالي
 
-Make a list of what needs to be migrated:
+أعدّ قائمة بما تريد نقله.
 
-- كتل
+- الكتل
 - الصفحات
 - الفئات
 
 :::info ملاحظة
 
-Only blocks and pages with PHP/HTML/BBCode content types are supported for import. Other block types will need to be created manually.
+يستورد TinyPortal وEhPortal الكتل المخصصة بتنسيقات BBCode وHTML وPHP. تستورد أداة ezPortal كتل HTML وPHP وتحول الصفحات إلى HTML. أعد إنشاء الكتل غير المدعومة في Light Portal.
 
 :::
 
-### Removing previous portal
+### إزالة البوابة السابقة
 
-Leave the tables created by the previous portal in the database — they are needed for import.
+احتفظ بجداول البوابة السابقة في قاعدة البيانات لاستيراد المحتوى.
 
-## Migrating from TinyPortal
+## الانتقال من TinyPortal
 
-1. Install and activate the TinyPortalMigration plugin
-2. Go to the desired section — **Blocks**, **Pages**, or **Categories**, then select **Import from TinyPortal**
+1. ثبّت وفعّل إضافة TinyPortalMigration.
+2. افتح **الكتل** أو **الصفحات** أو **الفئات**، ثم اختر **استيراد من TinyPortal**.
 
-## Migrating from EhPortal (SimplePortal)
+## الانتقال من EhPortal (SimplePortal)
 
-1. Install and activate the EhPortalMigration plugin
-2. Go to the desired section — **Blocks**, **Pages**, or **Categories**, then select **Import from EhPortal**
+1. ثبّت وفعّل إضافة EhPortalMigration.
+2. افتح **الكتل** أو **الصفحات** أو **الفئات**، ثم اختر **استيراد من EhPortal**.
 
-## Migrating from EzPortal
+## الانتقال من ezPortal
 
-1. Install and activate the EzPortalMigration plugin
-2. Go to the desired section — **Blocks** or **Pages**, then select **Import from EzPortal**
+1. ثبّت وفعّل إضافة EzPortalMigration.
+2. انتقل إلى **الكتل** أو **الصفحات**، ثم اختر **استيراد من ezPortal**.
 
-## Additional Help
+## مساعدة إضافية
 
-If you encounter difficulties during migration:
+إذا واجهت مشكلة أثناء الانتقال، اتبع الخطوات التالية.
 
-1. Search for a solution in the [support forum](https://www.simplemachines.org/community/index.php?topic=572393.0)
-2. Create a new post describing your problem
-3. Attach screenshots and error logs
+1. ابحث عن حل في [منتدى الدعم](https://www.simplemachines.org/community/index.php?topic=572393.0).
+2. انشر موضوعًا جديدًا يصف المشكلة.
+3. أرفق لقطات الشاشة وسجلات الأخطاء.
 
-Or use the comment section right on this page.
+يمكنك أيضًا استخدام التعليقات في هذه الصفحة.

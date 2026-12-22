@@ -5,11 +5,11 @@ order: 1
 
 # Blöcke verwalten
 
-This section shows all the portal blocks that are set up, whether they're enabled or disabled. The blocks are sorted by panel.
+Dieser Bereich zeigt alle eingerichteten Blöcke nach Panel sortiert, unabhängig von ihrem Status.
 
-For each block, we see its icon, title or description, type, output panel, priority, and a list of available actions.
+Zu jedem Block sehen Sie Symbol, Titel oder Beschreibung, Typ, Panel, Priorität und verfügbare Aktionen.
 
-![Manage blocks](manage_blocks.png)
+![Blöcke verwalten](manage_blocks.png)
 
 Die folgenden Aktionen sind für jeden Block verfügbar:
 

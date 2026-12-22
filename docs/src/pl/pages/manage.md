@@ -5,11 +5,11 @@ order: 1
 
 # Zarządzaj stronami
 
-W tej sekcji wyświetlane są wszystkie utworzone przez Ciebie strony, które możesz edytować. Można je wyszukiwać według tytułu lub nazwy.
+Ta lista zawiera strony, które utworzyłeś i możesz edytować. Wyszukuj według tytułu lub identyfikatora w adresie URL. Lista filtruje się w trakcie pisania, bez przeładowania strony, i pokazuje liczbę wyników. `*` oznacza dowolny tekst, a `?` jeden znak. Na przykład `col*r` znajduje `color-conversion`. Pozostałe znaki, w tym `%` i `_`, są wyszukiwane dosłownie.
 
-Na każdej stronie wyświetlane są: jej ID, data utworzenia lub ostatniej aktualizacji, liczba wyświetleń, liczba komentarzy, typ strony, nazwa oraz tytuł. Zobaczysz też listę czynności, które możesz dzięki temu wykonać.
+Przy każdej stronie znajdziesz jej identyfikator, datę utworzenia lub ostatniej aktualizacji, liczbę wyświetleń i komentarzy, typ, identyfikator w adresie URL i tytuł oraz dostępne działania.
 
-![Manage pages](manage_pages.png)
+![Zarządzanie stronami](manage_pages.png)
 
 Dla każdej strony dostępne są następujące działania:
 
@@ -17,4 +17,4 @@ Dla każdej strony dostępne są następujące działania:
 - Edytuj — zmień wybraną stronę
 - Usuń
 
-Masowe akcje ze stronami są również dostępne.
+Możesz też wykonywać operacje zbiorcze na stronach. Zaznacz pola wyboru obok wybranych stron, wybierz zmianę stanu lub usunięcie i zastosuj działanie. Lista zaktualizuje się od razu bez przeładowania.

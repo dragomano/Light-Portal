@@ -1,28 +1,18 @@
 import { defineConfig } from 'vitepress'
+
 export default defineConfig({
-  lang: 'tr',
-  // https://gist.github.com/Josantonius/b455e315bc7f790d14b136d61d9ae469
+  lang: 'tr', // https://gist.github.com/Josantonius/b455e315bc7f790d14b136d61d9ae469
   description: 'Light Portal Çevrimiçi Dokümantasyonu',
   themeConfig: {
     nav: [
-      {
-        text: 'Ana Sayfa',
-        link: '/',
-      },
-      {
-        text: 'Giriş',
-        link: '/intro',
-      },
-      {
-        text: 'Örnekler',
-        link: '/examples',
-      },
-      {
-        text: 'Değişiklik günlüğü',
-        link: '/changelog',
-      },
+      { text: 'Ana Sayfa', link: '/' },
+      { text: 'Giriş', link: '/intro' },
+      { text: 'Örnekler', link: '/examples' },
+      { text: 'Değişiklik günlüğü', link: '/changelog' },
     ],
-    outline: { label: 'Bu sayfada' },
+    outline: {
+      label: 'Bu sayfada',
+    },
     docFooter: {
       prev: 'Önceki sayfa',
       next: 'Sonraki sayfa',
@@ -33,12 +23,12 @@ export default defineConfig({
     sidebarMenuLabel: 'Menü',
     returnToTopLabel: 'Başa dön',
     langMenuLabel: 'Dili değiştir',
-    lastUpdatedText: 'Son güncelleme',
+    lastUpdated: { text: 'Son güncelleme' },
     notFound: {
       title: 'SAYFA BULUNAMADI',
       quote: 'Ama eğer yönünü değiştirmezsen ve aramaya devam edersen, gittiğin yere varabilirsin.',
       linkLabel: 'ana sayfaya git',
-      linkText: 'Beni eve götür',
+      linkText: 'Ana sayfaya dön',
     },
     search: {
       options: {

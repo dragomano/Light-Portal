@@ -20,7 +20,7 @@ La locomotora del portal. Capacidad de personalizar la interacción con modifica
 
 ## artículo
 
-Cards on the front page that display the content set in the settings: forum boards or topics, pages, images, etc.
+Tarjetas de la página principal que muestran el contenido elegido en los ajustes, como secciones, temas, páginas o imágenes.
 
 ## categoría
 
@@ -28,4 +28,4 @@ Las categorías son necesarias para categorizar las páginas del portal. Sin emb
 
 ## etiqueta
 
-Las etiquetas también están diseñadas para clasificar las páginas del portal. También son las palabras clave utilizadas en la meta etiqueta 'keywords'.
+Las etiquetas también están diseñadas para clasificar las páginas del portal. También son las palabras clave utilizadas en la etiqueta meta `keywords`.

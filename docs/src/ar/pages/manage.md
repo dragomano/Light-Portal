@@ -5,11 +5,11 @@ order: 1
 
 # إدارة الصفحات
 
-This section shows all the pages you've created that you can edit. You can search for them by their title or slug.
+يعرض هذا القسم الصفحات التي أنشأتها ويمكنك تعديلها. ابحث بالعنوان أو بالاسم المختصر. تُصفّى القائمة أثناء الكتابة دون إعادة تحميل الصفحة، ويظهر عدد النتائج. يطابق `*` أي نص، ويطابق `?` حرفًا واحدًا. مثلًا، يجد `col*r` الصفحة `color-conversion`. تُطابق بقية المحارف حرفيًا، بما فيها `%` و`_`.
 
-Each page shows its ID, creation or last updated date, view count, comment count, page type, slug, and title. You also see a list of actions you can do with it.
+تعرض كل صفحة معرّفها وتاريخ إنشائها أو آخر تحديث لها وعدد المشاهدات والتعليقات ونوعها واسمها المختصر وعنوانها، بالإضافة إلى إجراءات إدارتها.
 
-![Manage pages](manage_pages.png)
+![إدارة الصفحات](manage_pages.png)
 
 الإجراءات التالية متاحة لكل صفحة:
 
@@ -17,4 +17,4 @@ Each page shows its ID, creation or last updated date, view count, comment count
 - تعديل — تغيير الصفحة المحددة
 - حذف
 
-الإجراءات الجماعية مع الصفحات متاحة أيضا.
+يمكنك تنفيذ إجراء على عدة صفحات دفعة واحدة. حدّد الصفحات المطلوبة بخانات الاختيار، واختر تغيير الحالة أو الحذف، ثم طبّق الإجراء. تُحدَّث القائمة فورًا دون إعادة تحميل الصفحة.

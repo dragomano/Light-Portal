@@ -1,78 +1,78 @@
 ---
-title: FAQ
-description: Frequently Asked Questions about Light Portal
+title: الأسئلة الشائعة
+description: الأسئلة الشائعة — Light Portal
 ---
 
-# Frequently Asked Questions
+# الأسئلة الشائعة
 
-Here are answers to the most popular questions about Light Portal.
+إجابات عن أكثر الأسئلة شيوعًا حول Light Portal.
 
-## General questions
+## أسئلة عامة
 
-### Which versions of SMF are supported?
+### ما إصدارات SMF المدعومة؟
 
-See [Installation](./getting-started/installation.md).
+راجع [التثبيت](./getting-started/installation.md).
 
-### Where can I download Light Portal?
+### أين أنزّل Light Portal؟
 
-See [Installation](./getting-started/installation.md).
+راجع [التثبيت](./getting-started/installation.md).
 
 ---
 
-## Installation and Setup
+## التثبيت والإعداد
 
-### How do I install Light Portal?
+### كيف أثبّت Light Portal؟
 
-See [Installation](./getting-started/installation.md).
+راجع [التثبيت](./getting-started/installation.md).
 
-### How do I make the portal the front page?
+### كيف أجعل البوابة الصفحة الرئيسية؟
 
-See [Portal Settings](./getting-started/configuration#settings-for-the-front-page-and-articles).
+راجع [إعدادات البوابة](./getting-started/configuration.md#settings-for-the-front-page-and-articles).
 
-### Can I use Light Portal alongside another portal?
+### هل يمكن تشغيل Light Portal مع بوابة أخرى؟
 
-Yes, you can try combining two portals.
+يمكنك تجربة تشغيل البوابتين معًا.
 
-1. Install Light Portal without removing the previous portal
-2. Go to **Settings** → **Miscellaneous** and change the `action`/`page` parameters to differ from the other portal
+1. ثبّت Light Portal مع الإبقاء على البوابة السابقة.
+2. انتقل إلى **الإعدادات ← متفرقات** وغيّر المعاملين `action` و`page` لتمييزهما عن البوابة الأخرى.
 
 ---
 
 ## الصفحات
 
-### How do I create a new page?
+### كيف أنشئ صفحة جديدة؟
 
-See [Add Page](./pages/create-new.md).
+راجع [إضافة صفحة](./pages/create-new.md).
 
-### How do I configure SEO for pages?
+### كيف أضبط SEO للصفحات؟
 
-See [SEO Tab](./pages/create-new#seo-tab).
+راجع [تبويب SEO](./pages/create-new.md#seo-tab).
 
-### What are categories and tags?
+### ما الفئات والوسوم؟
 
-See [Glossary](./glossary.md)
+راجع [المسرد](./glossary.md).
 
-You can create categories in **Portal** → **Categories** and tags in **Portal** → **Tags**.
+أنشئ الفئات في **البوابة ← الفئات** والوسوم في **البوابة ← الوسوم**.
 
 ---
 
-## كتل
+## الكتل
 
-### How do I add a block?
+### كيف أضيف كتلة؟
 
-See [Add Block](./blocks/create-new.md).
+راجع [إضافة كتلة](./blocks/create-new.md).
 
-### How do I reorder blocks?
+### كيف أعيد ترتيب الكتل؟
 
-In the block management section, drag blocks to the desired order.
+اسحب الكتل إلى الترتيب المطلوب في قسم إدارة الكتل.
 
-### Can I use JavaScript in blocks?
+### هل يمكن استخدام JavaScript في الكتل؟
 
-Yes, use an HTML-type block for this.
+نعم، استخدم كتلة من نوع HTML.
 
-:::warning Warning
+:::warning تحذير
 
-Be careful with external scripts — they can slow down page loading or create security vulnerabilities.
+قد تُبطئ البرامج الخارجية تحميل الصفحة أو تؤدي إلى ثغرات أمنية.
 
 :::
 
@@ -80,79 +80,78 @@ Be careful with external scripts — they can slow down page loading or create s
 
 ## الإضافات
 
-### What are plugins?
+### ما الإضافات؟
 
-Plugins extend Light Portal functionality. They can add new block types, integrate with other modifications, and provide additional features.
+توسّع الإضافات إمكانات Light Portal. يمكنها إضافة أنواع كتل ودمج تعديلات أخرى وإتاحة وظائف إضافية.
 
-See [Manage Plugins](./plugins/manage.md) for details.
+راجع [إدارة الإضافات](./plugins/manage.md).
 
-### How do I install an additional plugin?
+### كيف أثبّت إضافة أخرى؟
 
-See [Installing additional plugins](./plugins/manage#installing-additional-plugins).
-
----
-
-## Design and Themes
-
-### How do I change the portal appearance?
-
-Light Portal uses the same theme as the rest of the forum. However, you can change the front page layout.
-
-1. **CSS**: Create a file `portal_custom.css` in the `Themes/default/css` folder
-2. **Layouts**: Create a custom front page layout in the `Themes/default/portal_layouts` folder
-
-See [Create Custom Layouts](./how-to/create-layout.md) for details.
+راجع [تثبيت إضافات أخرى](./plugins/manage.md#installing-additional-plugins).
 
 ---
 
-## Troubleshooting
+## التصميم والقوالب
 
-### Page isn't displaying
+### كيف أغيّر مظهر البوابة؟
 
-Check:
+يستخدم Light Portal قالب المنتدى نفسه، ويمكنك تغيير تخطيط الصفحة الرئيسية.
 
-1. Page status (enabled/disabled)
-2. Correct URL (slug)
-3. Visibility settings (Access and placement tab in page settings)
+1. أنشئ ملف `portal_custom.css` في `Themes/default/css`.
+2. أنشئ تخطيطًا مخصصًا في `Themes/default/portal_layouts`.
 
-### Block isn't displaying
-
-Check:
-
-1. Whether the block is enabled
-2. Which panel it is assigned to
-3. Visibility settings (Access and placement tab in block settings)
-
-### Errors after update
-
-1. Clear the forum cache and browser cache
-2. Enable weekly table optimization in the **Miscellaneous** tab in portal settings
-3. Reinstall/update plugins if necessary
-
-### Where can I find error logs?
-
-Light Portal logs are in the standard SMF logs. You can also enable debug mode in the portal settings.
+راجع [إنشاء تخطيطات مخصصة](./how-to/create-layout.md).
 
 ---
 
-## Development
+## استكشاف المشكلات وإصلاحها
 
-### How do I create my own plugin?
+### الصفحة لا تظهر
 
-See [Add Plugin](./plugins/create-new.md).
+تحقق مما يلي.
 
-### Where can I find documentation on hooks?
+1. حالة الصفحة (مفعّلة أو معطّلة)
+2. صحة الرابط والاسم المختصر
+3. إعدادات الظهور في تبويب الوصول والموضع
 
-See [Portal Hooks](./plugins/all-hooks.md).
+### الكتلة لا تظهر
+
+تحقق مما يلي.
+
+1. هل الكتلة مفعّلة؟
+2. ما اللوحة التي تحتويها؟
+3. إعدادات الظهور في تبويب الوصول والموضع للكتلة
+
+### الأخطاء بعد التحديث
+
+1. تحقق من [تحديث Light Portal وإضافاته المثبتة معًا](./getting-started/updating.md).
+2. امسح ذاكرة التخزين المؤقت للمنتدى والمتصفح.
+
+### أين أجد سجلات الأخطاء؟
+
+تظهر سجلات Light Portal في سجلات SMF القياسية. يمكنك تفعيل وضع تصحيح الأخطاء في إعدادات البوابة.
 
 ---
 
-## Need Help?
+## التطوير
 
-If you didn't find the answer to your question:
+### كيف أنشئ إضافة خاصة؟
 
-1. Search the [support forum](https://www.simplemachines.org/community/index.php?topic=572393.0)
-2. Create a new post describing your problem
-3. Attach screenshots and error logs
+راجع [إنشاء إضافة](./plugins/create-new.md).
 
-Or use the comment section right on this page.
+### أين أجد توثيق الخطافات؟
+
+راجع [خطافات البوابة](./plugins/all-hooks.md).
+
+---
+
+## هل تحتاج إلى مساعدة؟
+
+إذا لم تجد إجابة عن سؤالك، اتبع ما يلي.
+
+1. ابحث عن حل في [منتدى الدعم](https://www.simplemachines.org/community/index.php?topic=572393.0).
+2. انشر موضوعًا جديدًا يصف المشكلة.
+3. أرفق لقطات الشاشة وسجلات الأخطاء.
+
+يمكنك أيضًا استخدام التعليقات في هذه الصفحة.

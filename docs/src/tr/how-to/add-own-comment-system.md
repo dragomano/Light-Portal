@@ -2,15 +2,12 @@
 description: Portal sayfaları için özel yorumlar ekleme talimatları
 ---
 
-# Özel yorum sistemi ekle
+# Yorum sistemi ekleme
 
-Varsayalım ki varsayılan yorum sisteminden memnun değilsiniz ve harici bir hizmet entegre etmeyi tercih ediyorsunuz.
+Light Portal sürümünüzle uyumlu bir yorum eklentisini kurup etkinleştirin. Disqus, FacebookComments, Giscus, TelegramComments ve VkComments kullanılabilir eklentiler arasındadır.
 
-Yorum kutu eklentilerinden birini seçin ve etkinleştirin:
+1. Eklenti ayarlarını açın ve hizmetin istediği bilgileri girin.
+2. **Portal → Ayarlar → Sayfalar ve bloklar** bölümünde **Sayfa yorumlarını göster** seçeneğinden sağlayıcıyı seçip kaydedin.
+3. Widget’ı göstereceğiniz her sayfanın **İnce ayar** sekmesinde **Yorumlara izin ver** seçeneğini etkinleştirip sayfayı kaydedin.
 
-- Disqus
-- FacebookComments
-- Giscus
-- VkComments
-
-Eklenti ayarlarını ihtiyaçlarınıza göre değiştirin, ardından _Portal => Ayarlar => Sayfa ve bloklar_ alanına gidin, **Sayfa yorumlarını göster** etiketli seçeneği arayın ve istediğiniz seçeneği seçin. Son olarak, ayarlarınızı kaydedin.
+Kendi yorum eklentinizi oluşturmak için [commentProviders](../plugins/all-hooks.md#commentproviders) ve [comments](../plugins/all-hooks.md#comments) kancalarına bakın.

@@ -1,28 +1,18 @@
 import { defineConfig } from 'vitepress'
+
 export default defineConfig({
-  lang: 'de',
-  // https://gist.github.com/Josantonius/b455e315bc7f790d14b136d61d9ae469
+  lang: 'de', // https://gist.github.com/Josantonius/b455e315bc7f790d14b136d61d9ae469
   description: 'Light Portal Online-Dokumentation',
   themeConfig: {
     nav: [
-      {
-        text: 'Zuhause',
-        link: '/',
-      },
-      {
-        text: 'Einführung',
-        link: '/intro',
-      },
-      {
-        text: 'Beispiele',
-        link: '/examples',
-      },
-      {
-        text: 'Changelog',
-        link: '/changelog',
-      },
+      { text: 'Startseite', link: '/' },
+      { text: 'Einführung', link: '/intro' },
+      { text: 'Beispiele', link: '/examples' },
+      { text: 'Changelog', link: '/changelog' },
     ],
-    outline: { label: 'Auf dieser Seite' },
+    outline: {
+      label: 'Auf dieser Seite',
+    },
     docFooter: {
       prev: 'Vorherige Seite',
       next: 'Nächste Seite',
@@ -33,13 +23,12 @@ export default defineConfig({
     sidebarMenuLabel: 'Menü',
     returnToTopLabel: 'Zurück nach oben',
     langMenuLabel: 'Sprache ändern',
-    lastUpdatedText: 'Last updated',
+    lastUpdated: { text: 'Zuletzt aktualisiert' },
     notFound: {
       title: 'SEITE NICHT GEFUNDEN',
-      quote:
-        'Aber wenn man seine Richtung nicht ändert, und wenn man weiter sucht, kann man am Ende wohin man sich bewegt.',
-      linkLabel: 'nach Hause gehen',
-      linkText: 'Nimm mich nach Hause',
+      quote: 'Aber wenn Sie Ihre Richtung nicht ändern und weitersuchen, landen Sie vielleicht dort, wohin Sie unterwegs sind.',
+      linkLabel: 'Zur Startseite',
+      linkText: 'Zurück zur Startseite',
     },
     search: {
       options: {

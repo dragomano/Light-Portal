@@ -12,11 +12,11 @@ outline: [ 2, 3 ]
 
 ## الإعدادات العامة
 
-In this section, you can fully customize the portal front page, enable standalone mode, and change user permissions to access portal items.
+هنا يمكنك تخصيص الصفحة الرئيسية وتفعيل الوضع المستقل وتعديل أذونات الوصول إلى عناصر البوابة.
 
-### Settings for the front page and articles
+### إعدادات الصفحة الرئيسية والمقالات {#settings-for-the-front-page-and-articles}
 
-To change the content of the portal home page, select the appropriate "the portal front page" mode:
+لتغيير محتوى الصفحة الرئيسية، اختر الوضع المناسب في إعداد الصفحة الرئيسية للبوابة.
 
 - معطل
 - الصفحة المحددة (سيتم عرض الصفحة المحددة فقط)
@@ -28,11 +28,11 @@ To change the content of the portal home page, select the appropriate "the porta
 
 ### الوضع المستقل
 
-This is a mode where you can specify your own home page, and remove unnecessary items from the main menu (user list, calendar, etc.). انظر `portal.php` في المنتدى الجذر على سبيل المثال.
+يتيح لك هذا الوضع تحديد صفحتك الرئيسية وإزالة العناصر غير اللازمة من القائمة الرئيسية، مثل قائمة الأعضاء والتقويم. راجع مثلًا ملف `portal.php` في المجلد الجذر للمنتدى.
 
 ### الأذونات
 
-هنا يمكنك فقط ملاحظة منظمة الصحة العالمية و يمكن أن تفعل ما تفعله مع العناصر المختلفة (الكتل والصفحات) للبوابة.
+تحدّد هنا من يمكنه الوصول إلى عناصر البوابة، مثل الكتل والصفحات، وما الإجراءات المسموح بها لكل مستخدم.
 
 ## الصفحات والكتل
 
@@ -42,7 +42,7 @@ This is a mode where you can specify your own home page, and remove unnecessary 
 
 في هذا القسم، يمكنك تغيير بعض الإعدادات لوحات المدخل الموجودة وتخصيص اتجاه الكتل في هذه اللوحات.
 
-![Panels](panels.png)
+![لوحات البوابة](panels.png)
 
 ## متنوعات
 
@@ -50,8 +50,8 @@ This is a mode where you can specify your own home page, and remove unnecessary 
 
 ### وضع التوافق
 
-- قيمة معلمة **action** للبوابة - يمكنك تغيير هذا الإعداد لاستخدام Light Portal بالتزامن مع تعديلات مشابهة أخرى. ثم ستفتح الصفحة الرئيسية على العنوان المحدد.
-- معلمة **page** لصفحات البوابة - انظر أعلاه. Similarly, for portal pages - change the parameter and they will open with different URLs.
+- غيّر معامل `action` لاستخدام Light Portal مع تعديلات مشابهة. ستفتح الصفحة الرئيسية على العنوان الذي تحدّده.
+- كما في حالة معامل `action`، غيّر معامل `page` لكي تُفتح صفحات البوابة على عناوين URL مختلفة.
 
 ### صيانة
 

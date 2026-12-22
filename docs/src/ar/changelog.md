@@ -1,5 +1,5 @@
 ---
-title: تغيير
+title: سجل التغييرات
 description: معلومات عن إصدارات Light Portal
 layout: page
 releases: الإصدارات

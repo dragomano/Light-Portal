@@ -7,51 +7,65 @@ order: 2
 
 Plugins zijn de extensies die de mogelijkheden van de Light Portaal uitbreiden. Volg de onderstaande instructies om je eigen plugin aan te maken.
 
-## PluginType enum
+## Enumeratie PluginType
 
-For better type safety and IDE support, you can use the `PluginType` enum instead of string values for the `type` parameter:
+Gebruik gevallen uit `PluginType` in `PluginAttribute`. Geef één geval of een array door aan `type`. Zonder opgegeven of geërfd type geldt `PluginType::OTHER`.
 
 ```php
 use LightPortal\Enums\PluginType;
+use LightPortal\Plugins\Plugin;
 use LightPortal\Plugins\PluginAttribute;
 
-// Instead of: #[PluginAttribute(type: 'editor')]
-#[PluginAttribute(type: PluginType::EDITOR)]
-
-// Instead of: #[PluginAttribute(type: 'block')]
-#[PluginAttribute(type: PluginType::BLOCK)]
-
-// Instead of: #[PluginAttribute(type: 'other')]
-#[PluginAttribute(type: PluginType::OTHER)]
-
-// Or simply omit the type parameter since OTHER is default:
-#[PluginAttribute]
+#[PluginAttribute(type: PluginType::PARSER)]
+class MyFormat extends Plugin
+{
+    // Implementeer hier de hooks contentTypes en parseContent.
+}
 ```
 
-Available PluginType values:
+Waarden van PluginType
 
-- `PluginType::ARTICLE` - For processing article content
-- `PluginType::BLOCK` - For blocks
-- `PluginType::BLOCK_OPTIONS` - For block options
-- `PluginType::COMMENT` - For comment systems
-- `PluginType::EDITOR` - For editors
-- `PluginType::FRONTPAGE` - For frontpage modifications
-- `PluginType::GAMES` - For games
-- `PluginType::ICONS` - For icon libraries
-- `PluginType::IMPEX` - For import/export
-- `PluginType::OTHER` - Default type (can be omitted)
-- `PluginType::PAGE_OPTIONS` - For page options
-- `PluginType::PARSER` - For parsers
-- `PluginType::SEO` - For SEO
-- `PluginType::SSI` - For blocks with SSI functions
+- `PluginType::ARTICLE` — Artikelinhoud verwerken
+- `PluginType::BLOCK` — Blokken
+- `PluginType::BLOCK_OPTIONS` — Blokopties
+- `PluginType::COMMENT` — Reactiesystemen
+- `PluginType::EDITOR` — Editors
+- `PluginType::FRONTPAGE` — Aanpassingen aan de startpagina
+- `PluginType::GAMES` — Spellen
+- `PluginType::ICONS` — Pictogrambibliotheken
+- `PluginType::IMPEX` — Importeren en exporteren
+- `PluginType::OTHER` — Standaardtype, mag worden weggelaten
+- `PluginType::PAGE_OPTIONS` — Paginaopties
+- `PluginType::PARSER` — Parsers
+- `PluginType::SEO` — Zoekmachineoptimalisatie
+- `PluginType::SSI` — Blokken met SSI-functies
 
-For plugins extending `Block`, `Editor`, `GameBlock`, or `SSIBlock` classes, the type is automatically inherited and doesn't need to be specified explicitly.
+Plugins die `Block`, `Editor`, `GameBlock` of `SSIBlock` uitbreiden, erven het type automatisch. Je hoeft het type dus niet expliciet op te geven.
+
+## Spelblokken bouwen
+
+Light Portal installeert de gepubliceerde pakketten `@dragomano/memory-game` en `@dragomano/chess-board` in de versies uit `pnpm-lock.yaml`. De interfaces worden onderhouden in [Memory](https://github.com/dragomano/memory-game) en [ChessBoard](https://github.com/dragomano/chess-board).
+
+Voer deze opdrachten uit vanuit de hoofdmap van de Light Portal-repository om afhankelijkheden te installeren en forumbestanden te bouwen.
+
+```sh
+pnpm install --frozen-lockfile
+pnpm run build:apps
+```
+
+De build combineert de adapters met de spellen en schrijft naar `src/Sources/LightPortal/Plugins/Memory` en `src/Sources/LightPortal/Plugins/ChessBoard`. ChessBoard bevat een stijlblad, SVG-sprites, de Stockfish-worker en het WASM-bestand.
+
+Kopieer bij een handmatige update de gebouwde bestanden en PHP-wijzigingen naar de bijbehorende paden onder `Sources/LightPortal` van het forum. [`addBundled()`](./all-hooks.md#prepareassets) registreert meegeleverde bestanden en werkt de kopieën in het standaardthema bij wanneer actieve plugins laden.
+
+Bewerk spelteksten in de JSON-bestanden in `locales/` van de spelrepository. Pluginnamen, beschrijvingen en labels voor blokinstellingen staan in `langs/` van de PHP-plugins. Het portal geeft de taal en blokinstellingen mee wanneer de interfaces worden gekoppeld.
 
 :::info Notitie
 
-U kunt de **PluginMaker** gebruiken als helper om uw eigen plugins te maken. Download en schakel het in op de pagina _Admin -> Portal instellingen -> Plugins_.
+Installeer en activeer **PluginMaker**. Open **Portal → Plugins → Plugin toevoegen** om een basisstructuur te genereren.
 
-![Create a new plugin with PluginMaker](create_plugin.png)
+![Een nieuwe plugin maken met PluginMaker](create_plugin.png)
+
+Validatiefouten, bijvoorbeeld een lege of dubbele naam, verschijnen boven het formulier zonder de pagina opnieuw te laden.
 
 :::
 
@@ -73,7 +87,7 @@ Momenteel zijn de volgende plugins beschikbaar:
 | `icons`                         |                    Plugins die nieuwe icoonbibliotheken toevoegen om interface elementen te vervangen of om te gebruiken in blok headers |
 | `seo`                           |                        Plugins die de zichtbaarheid van het forum op het netwerk op de een of andere manier beïnvloeden. |
 | `other`                         |                                               Plugins die niet gerelateerd zijn aan een van de bovenstaande categorieën. |
-| `games`                         |                                                               Plugins that typically add a block with some kind of game. |
+| `games` | Plugins die doorgaans een spelblok toevoegen. |
 
 ## Aanmaken van een plugin map
 
@@ -110,14 +124,26 @@ class HelloWorld extends Plugin
         echo 'Hello world!';
     }
 
-    // Other hooks and custom methods
+    // Andere hooks en aangepaste methoden
 }
 
 ```
 
+## Plugininstellingen en vertalingen
+
+Lees de opgeslagen instellingen uit `$this->context`. Registreer velden in [addSettings](./all-hooks.md#addsettings) en sla ontbrekende standaardwaarden op met `$this->addDefaultValues()`.
+
+Elk taalbestand in `langs/` geeft een array met vertalingen terug. Het portal laadt `langs/english.php` als basis en past daarna de vertalingen van de gebruiker toe. Lees de catalogus binnen de plugin via `$this->txt`.
+
+Overschrijf `getDisplayTexts()` om labels en opmerkingen op te maken. Begin met `parent::getDisplayTexts()` en geef de bijgewerkte array terug. Een aparte handler leest instellingen via `app(ConfigHandler::class)->get($pluginName)` en vertalingen via `app(LangHandler::class)->get($pluginName)`. Beide services staan in `LightPortal\Plugins` en `$pluginName` is de naam in snake_case.
+
+Geef instellingen of vertalingen als viewparameters door aan een sjabloon. Het Blade-voorbeeld geeft vertalingen door als `$pluginTxt`.
+
+Registreer parsers via [contentTypes](./all-hooks.md#contenttypes) en reactieaanbieders via [commentProviders](./all-hooks.md#commentproviders).
+
 ## SSI
 
-Als de plugin gegevens moet ophalen met behulp van SSI-functies, gebruik dan de ingebouwde `getFromSsi(string $function, ...$params)` methode. Als parameter `$functionmoet u de naam van een van de functies invullen in het bestand **SSI.php**, zonder prefix `ssi_\`. Bijvoorbeeld:
+Gebruik de ingebouwde methode `getFromSsi(string $function, ...$params)` als je plugin gegevens nodig heeft via SSI. Geef in `$function` de naam van een functie uit `SSI.php` op, zonder het voorvoegsel `ssi_`. Hieronder staat een voorbeeld.
 
 ```php:line-numbers {17}
 <?php declare(strict_types=1);
@@ -147,9 +173,9 @@ class TopTopics extends SsiBlock
 }
 ```
 
-## Blade templates
+## Blade-sjablonen {#blade-templates}
 
-Your plugin can use a template with Blade markup. Bijvoorbeeld:
+Je plugin kan een sjabloon met Blade-syntaxis gebruiken. Hieronder zie je een voorbeeld.
 
 ```php:line-numbers {16,20}
 <?php declare(strict_types=1);
@@ -171,27 +197,28 @@ class Calculator extends Block
 
     public function prepareContent(Event $e): void
     {
-        echo $this->view(params: ['id' => $e->args->id]);
+        echo $this->view(params: ['id' => $e->args->id, 'pluginTxt' => $this->txt]);
     }
 }
 ```
 
-**Instructions:**
+**Instructies**
 
-1. Create the `views` subdirectory inside your plugin directory if it doesn't exist.
-2. Create the file `default.blade.php` with the following content:
+1. Maak zo nodig de submap `views` in de pluginmap.
+2. Definieer de vertaling `title` in `langs/english.php`.
+3. Maak `views/default.blade.php` met de volgende inhoud.
 
 ```blade
 <div class="some-class-{{ $id }}">
-    {{-- Your blade markup --}}
+    {{ $pluginTxt['title'] }}
 </div>
 
 <style>
-// Your CSS
+/* Je CSS-code */
 </style>
 
 <script>
-// Your JS
+// Je JavaScript-code
 </script>
 ```
 
@@ -233,9 +260,11 @@ class CarbonDate extends Plugin
       "nesbot/carbon": "^3.0"
     },
     "config": {
-      "optimize-autoloader": true
+      "optimize-autoloader": true,
+      "platform": {
+        "php": "8.2"
+      }
     }
 }
 ```
-
 :::

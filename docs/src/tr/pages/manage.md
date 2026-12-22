@@ -5,11 +5,11 @@ order: 1
 
 # Sayfaları yönet
 
-Bu bölüm daha önce oluşturduğunuz ve düzenleyebileceğiniz tüm sayfaları gösterir. Başlıkları veya takma adlarıyla onları arayabilirsiniz.
+Burada oluşturduğunuz ve düzenleyebildiğiniz sayfalar listelenir. Başlığa veya kısa ada göre arayın. Liste yazarken sayfa yeniden yüklenmeden süzülür ve eşleşme sayısını gösterir. `*` herhangi bir metinle, `?` tek bir karakterle eşleşir. Örneğin `col*r`, `color-conversion` sonucunu bulur. `%` ve `_` dahil diğer karakterler olduğu gibi aranır.
 
-Her sayfanın kendi ID'si, ne zaman oluşturulduğu ve güncellendiği, ne kadar görüntülendiği, ne kadar yorumu olduğu, ne tür bir sayfa olduğu, takma adı ve başlığı vardır. Ayrıca onunla ne işlemler yapabileceğinizin bir listesini görürsünüz.
+Her sayfanın kimliği, oluşturulma veya son güncellenme tarihi, görüntülenme ve yorum sayıları, türü, kısa adı, başlığı ve kullanılabilir işlemleri gösterilir.
 
-![Manage pages](manage_pages.png)
+![Sayfaları yönetme](manage_pages.png)
 
 Her sayfa için aşağıdaki eylemler mevcuttur:
 
@@ -17,4 +17,4 @@ Her sayfa için aşağıdaki eylemler mevcuttur:
 - Düzenle — seçilen sayfayı değiştirme
 - Silme
 
-Sayfalarla toplu eylemler de mevcuttur.
+Sayfalarda toplu işlem de yapabilirsiniz. İlgili sayfaların onay kutularını işaretleyin, durum değiştirme veya silme işlemini seçip uygulayın. Liste sayfa yeniden yüklenmeden hemen güncellenir.

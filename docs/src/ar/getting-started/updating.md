@@ -5,14 +5,16 @@ order: 2
 
 # التحديث
 
-If the changelog contains no specific update instructions for the latest version, you can update by extracting the `Themes` and `Sources` directories to your forum root, overwriting existing files.
+حدّث Light Portal وإضافاته المثبتة معًا. استخدم إصدارات الإضافات المتوافقة مع إصدار البوابة الذي ستثبته. إذا كنت تدير إضافة خاصة، فحدّثها لتوافق [واجهة الإضافات](../plugins/create-new.md) و[خطافات البوابة](../plugins/all-hooks.md) الحالية قبل الترقية.
 
-However, for a clean installation, we recommend uninstalling the current version first.
+إذا لم يتضمن سجل التغييرات تعليمات خاصة بالإصدار الأخير، فاستخرج مجلدي `Themes` و`Sources` إلى جذر المنتدى مع استبدال الملفات الحالية.
+
+للتثبيت النظيف، يُستحسن إزالة الإصدار الحالي أولًا.
 
 :::info ملاحظة
 
-If the new version can be installed without removing the previous one, the "Upgrade" button will appear instead of the "Install" button:
+إذا أمكن تثبيت الإصدار الجديد مع بقاء السابق، فسيظهر زر «ترقية» بدلًا من زر «تثبيت».
 
-![Updating](upgrade.png)
+![تحديث البوابة](upgrade.png)
 
 :::

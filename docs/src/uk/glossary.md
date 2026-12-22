@@ -20,7 +20,7 @@ description: Список основних понять, які використ
 
 ## стаття
 
-Cards on the front page that display the content set in the settings: forum boards or topics, pages, images, etc.
+Картки на головній сторінці показують вибраний у налаштуваннях вміст, наприклад розділи форуму, теми, сторінки чи зображення.
 
 ## категорія
 

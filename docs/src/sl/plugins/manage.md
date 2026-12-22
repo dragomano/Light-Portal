@@ -11,12 +11,12 @@ Lahko preklopiš med prikazom vtičnikov v eni kolumni (privzeto) ali dveh kolum
 
 Če želiš spremeniti nastavitve vtičnika, klikni na zobnik poleg stikala vtičnika.
 
-![Manage plugins](manage_plugins.png)
+![Upravljanje vtičnikov](manage_plugins.png)
 
-## Namestitev dodatnih vtičnikov
+## Namestitev dodatnih vtičnikov {#installing-additional-plugins}
 
 Nekateri vtičniki niso vključeni v portal, potrebno jih je namestiti ločeno. Taki vtičniki so razdeljeni na prenosljive in pa bonus vtičnike, ki so na voljo sponzorjem projekta.
 
-![Download additional plugins](download_plugins.png)
+![Prenos dodatnih vtičnikov](download_plugins.png)
 
-Ločen paket vtičnika je mogoče namestiti v razdelku Plugin Import. Lahko pa tudi preprosto izvlečeš mapo vtičnika iz prenesenega arhiva in jo premakneš v mapo `Sources/LightPortal/Plugins`.
+Ločen paket vtičnika lahko namestiš v razdelku **Uvoz vtičnikov**. Lahko pa mapo vtičnika razširiš iz prenesenega arhiva in jo premakneš v `Sources/LightPortal/Plugins`.

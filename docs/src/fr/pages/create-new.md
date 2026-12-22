@@ -5,56 +5,53 @@ order: 2
 
 # Ajouter une page
 
-In this section, you can create a portal page with the content you need.
+Cette section permet de créer une page de portail avec le contenu voulu.
 
-## Page types
+## Types de pages
 
-### Built-in content types
+### Formats de contenu intégrés
 
-- **BBC**: Allows BBCode markup for content
-- **HTML**: Raw HTML content
-- **PHP**: Executable PHP code (admin only)
+- **BBC** — Contenu avec balisage BBCode
+- **HTML** — Contenu HTML brut
+- **PHP** — Code PHP exécutable (administrateurs uniquement)
 
-### Plugin-based pages
+### Formats de contenu ajoutés par les plugins
 
-Plugins can extend the functionality by adding new page types or statuses. Examples:
+Activez un plugin d’analyse de contenu pour ajouter un format au menu de création des pages. Par exemple, **Markdown** permet de rédiger des pages dans ce format.
 
-- **Markdown**: Enables Markdown syntax for content
-- **BlogMode**: Adds a new "Blog entry" type for displaying pages in a separate menu section
+## Contenu
 
-## Content tab
-
-Ici, vous pouvez configurer :
+Vous pouvez configurer les éléments suivants.
 
 - Titre:
 - contenu
 
-![Content tab](content_tab.png)
+![Onglet Contenu](content_tab.png)
 
-## Onglet d'accès et de placement
+## Accès et placement
 
-Ici, vous pouvez configurer :
+Vous pouvez configurer les éléments suivants.
 
-- status — inactive, active, or unapproved
+- État — inactif, actif ou en attente d’approbation
 - permissions — spécifiez qui va accéder à votre page
-- catégorie — si vous aimez garder les choses organisées
-- type — default, internal, or draft
+- Catégorie — pour organiser les pages
+- Type — par défaut, interne ou brouillon. **BlogMode** ajoute l’option **Billet de blog** pour les personnes autorisées à publier des billets.
 
-![Access tab](access_tab.png)
+![Onglet Accès et placement](access_tab.png)
 
-## SEO tab
+## Onglet SEO {#seo-tab}
 
-Ici, vous pouvez configurer :
+Vous pouvez configurer les éléments suivants.
 
 - slug — est la partie de l'URL de la page (`?page=slug`)
 - description — la méta description
 - tags — seront affichés en tant que balises de page et les mots-clés méta
 
-![SEO tab](seo_tab.png)
+![Onglet SEO](seo_tab.png)
 
-## Tuning tab
+## Réglages
 
-Ici, vous pouvez configurer :
+Vous pouvez configurer les éléments suivants.
 
 - date et heure de publication — la page peut être publiée sur un calendrier
 - afficher le titre — peut être désactivé si vous avez votre propre en-tête sur la page
@@ -62,4 +59,4 @@ Ici, vous pouvez configurer :
 - afficher les pages liées
 - commentaires — vous pouvez les autoriser ou les refuser séparément pour chaque page
 
-![Tuning tab](tuning_tab.png)
+![Onglet Réglages](tuning_tab.png)

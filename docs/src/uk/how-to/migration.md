@@ -1,65 +1,65 @@
 ---
-description: Guide to migrating to Light Portal from other portals
+description: Посібник із переходу на Light Portal з інших порталів SMF
 ---
 
-# Migrating to Light Portal
+# Перехід на Light Portal
 
-Moving to a new portal is an important step. This guide will help you migrate content from other SMF portals to Light Portal.
+Перехід на новий портал — важливий крок. Цей посібник допоможе перенести вміст з інших порталів SMF на Light Portal.
 
-## Preparation
+## Підготовка
 
-### Backup
+### Резервна копія
 
-Before starting migration, make a full backup:
+Перед переходом створіть повну резервну копію.
 
-- Forum database
-- Forum files (`Themes`, `Sources`)
+- База даних форуму
+- Файли форуму (`Themes` і `Sources`)
 
-:::warning Warning
+:::warning Увага
 
-Never start migration on a live forum without first testing on a local server or test site.
+Перевірте міграцію на локальному сервері або тестовому сайті, перш ніж виконувати її на робочому форумі.
 
 :::
 
-### Audit your current content
+### Перевірка поточного вмісту
 
-Make a list of what needs to be migrated:
+Складіть перелік того, що потрібно перенести.
 
 - Блоки
 - Сторінки
-- Рубрики
+- Категорії
 
 :::info Примітка
 
-Only blocks and pages with PHP/HTML/BBCode content types are supported for import. Other block types will need to be created manually.
+Із TinyPortal та EhPortal можна імпортувати власні блоки BBCode, HTML і PHP. Засіб імпорту ezPortal підтримує блоки HTML і PHP та переносить сторінки як HTML. Створіть непідтримувані блоки заново в Light Portal.
 
 :::
 
-### Removing previous portal
+### Видалення попереднього порталу
 
-Leave the tables created by the previous portal in the database — they are needed for import.
+Залиште таблиці попереднього порталу в базі даних. Вони потрібні для імпорту.
 
-## Migrating from TinyPortal
+## Перехід із TinyPortal
 
-1. Install and activate the TinyPortalMigration plugin
-2. Go to the desired section — **Blocks**, **Pages**, or **Categories**, then select **Import from TinyPortal**
+1. Установіть і ввімкніть плагін TinyPortalMigration.
+2. Відкрийте **Блоки**, **Сторінки** або **Категорії** та виберіть **Імпорт із TinyPortal**.
 
-## Migrating from EhPortal (SimplePortal)
+## Перехід із EhPortal (SimplePortal)
 
-1. Install and activate the EhPortalMigration plugin
-2. Go to the desired section — **Blocks**, **Pages**, or **Categories**, then select **Import from EhPortal**
+1. Установіть і ввімкніть плагін EhPortalMigration.
+2. Відкрийте **Блоки**, **Сторінки** або **Категорії** та виберіть **Імпорт із EhPortal**.
 
-## Migrating from EzPortal
+## Перехід із ezPortal
 
-1. Install and activate the EzPortalMigration plugin
-2. Go to the desired section — **Blocks** or **Pages**, then select **Import from EzPortal**
+1. Установіть і ввімкніть плагін EzPortalMigration.
+2. Відкрийте **Блоки** або **Сторінки** й виберіть **Імпорт з ezPortal**.
 
-## Additional Help
+## Додаткова допомога
 
-If you encounter difficulties during migration:
+Якщо під час переходу виникли труднощі, виконайте такі кроки.
 
-1. Search for a solution in the [support forum](https://www.simplemachines.org/community/index.php?topic=572393.0)
-2. Create a new post describing your problem
-3. Attach screenshots and error logs
+1. Пошукайте рішення на [форумі підтримки](https://www.simplemachines.org/community/index.php?topic=572393.0).
+2. Створіть нову тему й опишіть проблему.
+3. Додайте знімки екрана та журнали помилок.
 
-Or use the comment section right on this page.
+Можна також написати коментар на цій сторінці.

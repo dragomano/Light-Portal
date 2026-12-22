@@ -5,14 +5,16 @@ order: 2
 
 # Bijwerken
 
-If the changelog contains no specific update instructions for the latest version, you can update by extracting the `Themes` and `Sources` directories to your forum root, overwriting existing files.
+Werk Light Portal en de geïnstalleerde plugins tegelijk bij. Gebruik pluginversies die compatibel zijn met de versie van Light Portal die je wilt installeren. Onderhoud je een eigen plugin, pas deze dan vóór de upgrade aan de huidige [plugin-API](../plugins/create-new.md) en [portalhooks](../plugins/all-hooks.md) aan.
 
-However, for a clean installation, we recommend uninstalling the current version first.
+Staan er geen specifieke instructies voor de nieuwste versie in het wijzigingslogboek, pak dan `Themes` en `Sources` uit in de hoofdmap van het forum en overschrijf de bestaande bestanden.
+
+Verwijder voor een schone installatie eerst de huidige versie.
 
 :::info Notitie
 
-If the new version can be installed without removing the previous one, the "Upgrade" button will appear instead of the "Install" button:
+Kun je de nieuwe versie over de oude heen installeren, dan verschijnt de knop ‘Upgraden’ in plaats van ‘Installeren’.
 
-![Updating](upgrade.png)
+![Het portaal bijwerken](upgrade.png)
 
 :::

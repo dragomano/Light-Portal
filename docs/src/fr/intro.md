@@ -10,4 +10,4 @@ Bienvenue dans le guide de démarrage rapide de Light Portal !
 
 ---
 
-Have any questions or suggestions? Feel free to post them on [the support topic](https://www.simplemachines.org/community/index.php?topic=572393.0) or right here — I’ll get back to you as soon as I can.
+Pour toute question ou suggestion, écrivez sur le [sujet d’assistance](https://www.simplemachines.org/community/index.php?topic=572393.0) ou dans les commentaires de cette page. Je vous répondrai dès que possible.

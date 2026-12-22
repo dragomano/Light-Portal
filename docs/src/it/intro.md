@@ -6,7 +6,7 @@ description: Un saluto ai lettori della documentazione
 
 Benvenuti nella documentazione italiana di Light Portal!
 
-> Light Portal è una mod che trasforma il tuo forum [SMF](https://www.simplemachines.org) in un semplice portale con blocchi e pagine.
+> Light Portal è una mod che trasforma il tuo forum [SMF](https://www.simplemachines.org) in un portale semplice e comodo da usare, con blocchi e pagine.
 
 ---
 

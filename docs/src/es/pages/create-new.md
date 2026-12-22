@@ -5,56 +5,53 @@ order: 2
 
 # Añadir página
 
-In this section, you can create a portal page with the content you need.
+En esta sección puedes crear una página con el contenido que necesites.
 
-## Page types
+## Tipos de página
 
-### Built-in content types
+### Formatos de contenido integrados
 
-- **BBC**: Allows BBCode markup for content
-- **HTML**: Raw HTML content
-- **PHP**: Executable PHP code (admin only)
+- **BBC** — Contenido con marcado BBCode
+- **HTML** — Contenido HTML sin procesar
+- **PHP** — Código PHP ejecutable (solo administradores)
 
-### Plugin-based pages
+### Formatos de contenido añadidos por complementos
 
-Plugins can extend the functionality by adding new page types or statuses. Examples:
+Activa un complemento de análisis de contenido para añadir un formato al menú de creación de páginas. Por ejemplo, **Markdown** permite escribir páginas con su sintaxis.
 
-- **Markdown**: Enables Markdown syntax for content
-- **BlogMode**: Adds a new "Blog entry" type for displaying pages in a separate menu section
+## Contenido
 
-## Content tab
-
-Aquí puede configurar:
+Aquí puedes configurar lo siguiente.
 
 - título
 - contenido
 
-![Content tab](content_tab.png)
+![Pestaña de contenido](content_tab.png)
 
-## Pestaña de acceso y colocación
+## Acceso y ubicación
 
-Aquí puede configurar:
+Aquí puedes configurar lo siguiente.
 
-- status — inactive, active, or unapproved
+- Estado — inactivo, activo o sin aprobar
 - permisos — especifica quién accederá a tu página
-- categoría— si te gusta mantener las cosas organizadas
-- type — default, internal, or draft
+- Categoría — para organizar las páginas
+- Tipo — predeterminado, interno o borrador. **BlogMode** añade la opción **Entrada de blog** para quienes tengan permiso para publicar entradas.
 
-![Access tab](access_tab.png)
+![Pestaña de acceso y ubicación](access_tab.png)
 
-## SEO tab
+## Pestaña SEO {#seo-tab}
 
-Aquí puede configurar:
+Aquí puedes configurar lo siguiente.
 
 - slug — es la parte de la URL de la página (`?page=slug`)
 - descripción — la meta descripción
 - tags — se mostrará como etiquetas de página y las palabras clave meta
 
-![SEO tab](seo_tab.png)
+![Pestaña SEO](seo_tab.png)
 
-## Tuning tab
+## Ajustes
 
-Aquí puede configurar:
+Aquí puedes configurar lo siguiente.
 
 - fecha y hora de publicación — la página puede publicarse en un horario
 - mostrar el título — puede desactivarse si tiene su propio encabezado en la página
@@ -62,4 +59,4 @@ Aquí puede configurar:
 - mostrar páginas relacionadas
 - comentarios — puede permitir o denegar por separado por cada página
 
-![Tuning tab](tuning_tab.png)
+![Pestaña de ajustes](tuning_tab.png)

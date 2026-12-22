@@ -15,7 +15,7 @@ hero:
       text: Konfiguracja
       link: ./getting-started/configuration
     - theme: brand
-      text: Portal Hooks
+      text: Haki portalu
       link: ./plugins/all-hooks
     - theme: alt
       text: Jak utworzyć własny układ strony głównej

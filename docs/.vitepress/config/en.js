@@ -23,7 +23,7 @@ export default defineConfig({
     sidebarMenuLabel: 'Menu',
     returnToTopLabel: 'Back to top',
     langMenuLabel: 'Change language',
-    lastUpdatedText: 'Last updated',
+    lastUpdated: { text: 'Last updated' },
     notFound: {
       title: 'PAGE NOT FOUND',
       quote: "But if you don't change your direction, and if you keep looking, you may end up where you are heading.",

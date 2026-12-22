@@ -7,51 +7,65 @@ order: 2
 
 Vtičniki so razširitve, ki povečajo zmogljivosti Light Portala. Za ustvarjanje lastnega vtičnika preprosto sledi spodnjim navodilom.
 
-## PluginType enum
+## Naštevanje PluginType
 
-Za večjo varnost tipov in podporo v IDE-ju lahko za parameter `type ` uporabiš `PluginType ` enum namesto nizov (string vrednosti):
+V `PluginAttribute` uporabi vrednosti `PluginType`. V `type` posreduj eno vrednost ali seznam vrednosti. Če tip ni določen ali podedovan, velja `PluginType::OTHER`.
 
 ```php
 use LightPortal\Enums\PluginType;
+use LightPortal\Plugins\Plugin;
 use LightPortal\Plugins\PluginAttribute;
 
-// Instead of: #[PluginAttribute(type: 'editor')]
-#[PluginAttribute(type: PluginType::EDITOR)]
-
-// Instead of: #[PluginAttribute(type: 'block')]
-#[PluginAttribute(type: PluginType::BLOCK)]
-
-// Instead of: #[PluginAttribute(type: 'other')]
-#[PluginAttribute(type: PluginType::OTHER)]
-
-// Or simply omit the type parameter since OTHER is default:
-#[PluginAttribute]
+#[PluginAttribute(type: PluginType::PARSER)]
+class MyFormat extends Plugin
+{
+    // Tukaj implementiraj kljuki contentTypes in parseContent.
+}
 ```
 
-Razpoložljive vrednosti PluginType:
+Vrednosti PluginType
 
-- PluginType::ARTICLE - za obdelavo vsebine člankov
-- PluginType::BLOCK - za bloke
-- PluginType::BLOCK_OPTIONS - za možnosti blokov
-- PluginType::COMMENT - za sistem komentarjev
-- PluginType::EDITOR - za urejevalnike
-- PluginType::FRONTPAGE - za spremembe začetne strani
-- PluginType::GAMES - za igre
-- PluginType::ICONS - za knjižnice ikon
-- PluginType::IMPEX - za uvoz/izvoz
-- PluginType::OTHER - privzeti tip (lahko se izpusti)
-- PluginType::PAGE_OPTIONS - za možnosti strani
-- PluginType::PARSER - za parserje
+- `PluginType::ARTICLE` - za obdelavo vsebine člankov
+- `PluginType::BLOCK` - za bloke
+- `PluginType::BLOCK_OPTIONS` - za možnosti blokov
+- `PluginType::COMMENT` - za sistem komentarjev
+- `PluginType::EDITOR` - za urejevalnike
+- `PluginType::FRONTPAGE` - za spremembe začetne strani
+- `PluginType::GAMES` - za igre
+- `PluginType::ICONS` - za knjižnice ikon
+- `PluginType::IMPEX` - za uvoz/izvoz
+- `PluginType::OTHER` - privzeti tip (lahko se izpusti)
+- `PluginType::PAGE_OPTIONS` - za možnosti strani
+- `PluginType::PARSER` - za parserje
 - `PluginType::SEO` - Za SEO
 - `PluginType::SSI` - Za bloke s SSI funkcijami
 
 Za vtičnike, ki razširjajo razrede `Block`, `Editor`, `GameBlock` ali `SSIBlock`, se tip samodejno deduje in ga ni treba izrecno določiti.
 
+## Gradnja igralnih blokov
+
+Light Portal namesti objavljena paketa `@dragomano/memory-game` in `@dragomano/chess-board` z različicama iz `pnpm-lock.yaml`. Vmesnika razvijajo v repozitorijih [Memory](https://github.com/dragomano/memory-game) in [ChessBoard](https://github.com/dragomano/chess-board).
+
+Ukaze za namestitev odvisnosti in gradnjo datotek foruma zaženi iz korena repozitorija Light Portal.
+
+```sh
+pnpm install --frozen-lockfile
+pnpm run build:apps
+```
+
+Gradnja združi vmesnike portala z igrama in piše v `src/Sources/LightPortal/Plugins/Memory` in `src/Sources/LightPortal/Plugins/ChessBoard`. ChessBoard vključuje slogovno datoteko, slike SVG, delavca Stockfish in datoteko WASM.
+
+Pri ročni posodobitvi kopiraj zgrajene datoteke in spremembe PHP na ustrezne poti v `Sources/LightPortal` na forumu. [`addBundled()`](./all-hooks.md#prepareassets) registrira priložene datoteke in osveži kopije v privzeti temi, ko se omogočeni vtičniki naložijo.
+
+Besedila v igrah uredi v JSON-datotekah `locales/` v repozitorijih iger. Imena, opisi in oznake nastavitev blokov so v `langs/` vtičnikov PHP. Portal vmesnikoma ob namestitvi posreduje trenutni jezik in nastavitve bloka.
+
 :::info Opomba
 
-Za lažje ustvarjanje lastnih vtičnikov lahko uporabiš **PluginMaker**. Prenesi in omogoči na strani _Admin -> Nastavitve portala -> Vtičniki_.
+Namesti in omogoči **PluginMaker**, nato odpri **Portal → Vtičniki → Dodaj vtičnik** za ustvarjanje osnovne strukture.
 
-![Create a new plugin with PluginMaker](create_plugin.png)
+![Ustvarjanje novega vtičnika z orodjem PluginMaker](create_plugin.png)
+
+Napake preverjanja, denimo prazno ali zasedeno ime, se pokažejo nad obrazcem brez ponovnega nalaganja.
 
 :::
 
@@ -73,7 +87,7 @@ Trenutno so na voljo naslednje vrste vtičnikov:
 | `icons`                         | Vtičniki, ki dodajo nove knjižnice ikon za zamenjavo elementov vmesnika ali za uporabo v naslovih blokov. |
 | `seo`                           |                                          Vtičniki, ki na nek način vplivajo na vidnost foruma na omrežju. |
 | `other`                         |                                        Vtičniki, ki niso povezani z nobeno od zgoraj navedenih kategorij. |
-| `games`                         |                                                      Vtičniki, ki običajno dodajo blok z neko vrsto igre. |
+| `games` | Vtičniki, ki običajno dodajo igralni blok. |
 
 ## Ustvarjanje mape za vtičnike
 
@@ -110,10 +124,22 @@ class HelloWorld extends Plugin
         echo 'Hello world!';
     }
 
-    // Other hooks and custom methods
+    // Druge kljuke in metode po meri
 }
 
 ```
+
+## Nastavitve in prevodi vtičnika
+
+Preberi shranjene nastavitve iz `$this->context`. Polja registriraj v [addSettings](./all-hooks.md#addsettings) in z `$this->addDefaultValues()` shrani manjkajoče privzete vrednosti.
+
+Vsaka datoteka v `langs/` vrne polje prevodov. Portal naloži `langs/english.php` kot osnovo in nanjo uveljavi prevode uporabnikovega jezika. Rezultat preberi prek `$this->txt`.
+
+Za oblikovanje oznak ali opomb prepiši `getDisplayTexts()`. Začni s `parent::getDisplayTexts()` in vrni posodobljeno polje. Ločen obdelovalnik prebere nastavitve z `app(ConfigHandler::class)->get($pluginName)` in prevode z `app(LangHandler::class)->get($pluginName)`. Storitvi sta v `LightPortal\Plugins`, `$pluginName` pa je ime v zapisu snake_case.
+
+Nastavitve ali prevode podaj kot parametre pogleda. Primer Blade uporablja `$pluginTxt` za prevode.
+
+Razčlenjevalnik registriraj prek [contentTypes](./all-hooks.md#contenttypes), ponudnika komentarjev pa prek [commentProviders](./all-hooks.md#commentproviders).
 
 ## SSI
 
@@ -147,9 +173,9 @@ class TopTopics extends SsiBlock
 }
 ```
 
-## Blade predloge
+## Predloge Blade {#blade-templates}
 
-Tvoj vtičnik lahko uporabi predlogo z Blade markup. Na primer:
+Vtičnik lahko uporablja predlogo v skladnji Blade. Spodaj je primer.
 
 ```php:line-numbers {16,20}
 <?php declare(strict_types=1);
@@ -171,27 +197,28 @@ class Calculator extends Block
 
     public function prepareContent(Event $e): void
     {
-        echo $this->view(params: ['id' => $e->args->id]);
+        echo $this->view(params: ['id' => $e->args->id, 'pluginTxt' => $this->txt]);
     }
 }
 ```
 
-**Navodila:**
+**Navodila**
 
-1. Ustvari podmapo `views` svoji mapi vtičnika, če še ne obstaja.
-2. Ustvari datoteko `default.blade.php` z naslednjo vsebino:
+1. Po potrebi ustvari podmapo `views` v mapi vtičnika.
+2. Določi prevod `title` v `langs/english.php`.
+3. Ustvari `views/default.blade.php` z naslednjo vsebino.
 
 ```blade
 <div class="some-class-{{ $id }}">
-    {{-- Tvoj Blade markup --}}
+    {{ $pluginTxt['title'] }}
 </div>
 
 <style>
-// Tvoja CSS-koda
+/* Tvoja koda CSS */
 </style>
 
 <script>
-// Tvoja JS-koda
+// Tvoja koda JavaScript
 </script>
 ```
 
@@ -233,9 +260,11 @@ class CarbonDate extends Plugin
       "nesbot/carbon": "^3.0"
     },
     "config": {
-      "optimize-autoloader": true
+      "optimize-autoloader": true,
+      "platform": {
+        "php": "8.2"
+      }
     }
 }
 ```
-
 :::

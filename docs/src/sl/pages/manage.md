@@ -5,11 +5,11 @@ order: 1
 
 # Upravljanje strani
 
-Ta razdelek prikazuje vse strani, ki si jih ustvaril in jih lahko urejaš. Iskanje je mogoče po naslovu ali identifikatorju strani.
+Tukaj so strani, ki si jih ustvaril in jih lahko urejaš. Išči po naslovu ali identifikatorju strani. Seznam se filtrira med tipkanjem brez ponovnega nalaganja in prikaže število zadetkov. `*` se ujema s poljubnim besedilom, `?` pa z enim znakom. Tako `col*r` najde `color-conversion`. Drugi znaki, tudi `%` in `_`, se iščejo dobesedno.
 
-Vsaka stran ima svoj ID, datum ustvarjanja ali zadnje posodobitve, število ogledov, število komentarjev, tip strani, identifikator in naslov. Prikazan je tudi seznam možnih akcij za vsako stran.
+Pri vsaki strani so prikazani ID, datum ustvarjanja ali zadnje posodobitve, število ogledov in komentarjev, vrsta, identifikator v naslovu URL in naslov ter razpoložljiva dejanja.
 
-![Manage pages](manage_pages.png)
+![Upravljanje strani](manage_pages.png)
 
 Za vsako stran so na voljo naslednja dejanja:
 
@@ -17,4 +17,4 @@ Za vsako stran so na voljo naslednja dejanja:
 - Uredi — spremeni izbrano stran
 - Izbriši
 
-Na voljo so tudi masovne akcije s stranmi.
+Dejanja lahko uporabiš tudi za več strani hkrati. S potrditvenimi polji označi želene strani, izberi spremembo stanja ali brisanje in uporabi dejanje. Seznam se takoj posodobi brez ponovnega nalaganja.

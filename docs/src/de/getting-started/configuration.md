@@ -12,11 +12,11 @@ Wir werden nicht im Detail jedes der verfügbaren Einstellungen beschreiben, wir
 
 ## Allgemeine Einstellungen
 
-In this section, you can fully customize the portal front page, enable standalone mode, and change user permissions to access portal items.
+Hier können Sie die Startseite anpassen, den eigenständigen Modus einschalten und die Zugriffsrechte für Portalelemente festlegen.
 
-### Settings for the front page and articles
+### Einstellungen für Startseite und Artikel {#settings-for-the-front-page-and-articles}
 
-To change the content of the portal home page, select the appropriate "the portal front page" mode:
+Wählen Sie für den Inhalt der Startseite den gewünschten Modus in der Einstellung für die Portal-Startseite.
 
 - Deaktiviert
 - Spezifische Seite (nur die ausgewählte Seite wird angezeigt)
@@ -28,11 +28,11 @@ To change the content of the portal home page, select the appropriate "the porta
 
 ### Autonomer Modus
 
-This is a mode where you can specify your own home page, and remove unnecessary items from the main menu (user list, calendar, etc.). Siehe zum Beispiel `portal.php` im Forum root .
+In diesem Modus können Sie eine eigene Startseite festlegen und nicht benötigte Einträge wie die Mitgliederliste oder den Kalender aus dem Hauptmenü entfernen. Als Beispiel dient `portal.php` im Stammverzeichnis des Forums.
 
 ### Berechtigungen
 
-Aquí simplemente nota que la OMS puede y que puede hacer con los diversos elementos (bloques y páginas) del portal.
+Legen Sie fest, wer auf Portalblöcke und -seiten zugreifen darf und welche Aktionen erlaubt sind.
 
 ## Seiten und Blöcke
 
@@ -42,7 +42,7 @@ In diesem Abschnitt können Sie die allgemeinen Einstellungen von Seiten und Bl�
 
 In diesem Abschnitt können Sie einige der Einstellungen für existierende Portal-Felder ändern und die Richtung der Blöcke in diesen Feldern an Ihre Bedürfnisse anpassen.
 
-![Panels](panels.png)
+![Portalpanels](panels.png)
 
 ## Sonstiges
 
@@ -50,9 +50,9 @@ Ihn diesem Abschnitt können Sie diverse zusätzliche Einstellungen des Portals 
 
 ### Kompatibilitätsmodus
 
-- Der Wert des **action**-Parameters des Portals – Sie können diese Einstellung ändern, um Light Portal zusammen mit anderen, ähnlichen Modifikationen zu nutzen. Die Hauptseite ist dann unter der angegebenen Adresse erreichbar.
-- Der **page**-Parameter für Portalseiten – siehe oben. Similarly, for portal pages - change the parameter and they will open with different URLs.
+- Ändern Sie den Parameter `action`, um Light Portal zusammen mit ähnlichen Modifikationen zu verwenden. Die Startseite wird dann unter der angegebenen Adresse geöffnet.
+- Ändern Sie den Parameter `page` analog zu `action`, damit Portalseiten unter anderen URLs erreichbar sind.
 
 ### Wartung
 
-- Wöchentliche Optimierung der Portalseiten – aktivieren Sie diese Option, damit einmal wöchentlich leere Zeilen aus den Datenbanktabellen des Portals entfernt und die Tabellen optimiert werden.
+- Wöchentliche Optimierung der Portaltabellen – aktivieren Sie diese Option, damit einmal pro Woche Zeilen mit leeren Werten aus den Datenbanktabellen des Portals entfernt und die Tabellen optimiert werden.

@@ -26,6 +26,8 @@ Düzenler ön sayfanızın genel yapısını belirler. `/Themes/default/LightPor
 - `simple.blade.php` - Minimalist tasarım
 - `modern.blade.php` - Çağda stillendirme
 - `featured_grid.blade.php` - Vurgulanmış içerik ızgarası
+- `journal.blade.php` - Öne çıkan yazılar ve ardından listenin geri kalanı
+- `chronicle.blade.php` - Tarihe göre gruplandırılmış yazılar
 
 ### Parçalı
 
@@ -47,49 +49,48 @@ Düzenler ön sayfanızın genel yapısını belirler. `/Themes/default/LightPor
 
 Mevcut ön sayfa düzenlerine ek olarak, her zaman kendi düzeninizi ekleyebilirsiniz.
 
-Bunu yapmak için, `/Themes/default/portal_layouts` dizininde `custom.blade.php` adlı bir dosya oluşturun:
+`/Themes/default/portal_layouts` dizininde `custom.blade.php` dosyasını oluşturun. Örnek, geniş ekranlarda iki sütun kullanır ve yerleşik kart, görsel ve sayfalama parçalarını yeniden kullanır.
 
-```php:line-numbers {6,16}
+```blade
 @extends('partials.base')
 
 @section('content')
-	<!-- <div> @dump($context['user']) </div> -->
-
-	<div class="lp_frontpage_articles article_custom">
-		@include('partials.pagination')
+	<div class="lp_frontpage_articles article_view">
+		@include('partials.pagination', ['position' => 'top'])
 
 		@foreach ($context['lp_frontpage_articles'] as $article)
-			<div class="
-				col-xs-12 col-sm-6 col-md-4
-				col-lg-{{ $context['lp_frontpage_num_columns'] }}
-				col-xl-{{ $context['lp_frontpage_num_columns'] }}
-			">
-				<figure class="noticebox">
-					{!! parse_bbc('[code]' . print_r($article, true) . '[/code]') !!}
-				</figure>
+			<div class="col-xs-12 col-md-6">
+				<article class="roundframe{{ $article['css_class'] ?? '' }}">
+					@include('partials.image', ['article' => $article])
+					@include('partials.card', ['article' => $article])
+				</article>
 			</div>
 		@endforeach
 
 		@include('partials.pagination', ['position' => 'bottom'])
 	</div>
 @endsection
-
-<style>
-.article_custom {
-	// Your CSS
-}
-</style>
 ```
 
-Bundan sonra, portal ayarlarında yeni bir ana sayfa düzeni - `Custom` - göreceksiniz:
+Portal ayarlarında **Ana sayfa → Yazı kartları** bölümünü açın ve **Yazı kartlarının şablon düzeni** alanında **Custom** seçeneğini seçin.
 
-![Select custom template](set_custom_template.png)
+![Özel şablon seçme](set_custom_template.png)
 
-İstediğiniz kadar böyle düzen oluşturabilirsiniz. `/Themes/default/LightPortal/layouts` dizinindeki `debug.blade.php` ve diğer düzenleri örnek olarak kullanın.
+`/Themes/default/LightPortal/layouts` dizinindeki yerleşik düzenleri örnek alın. Diğer biçimler için **LatteLayouts** veya **TwigLayouts** gibi uygun bir oluşturucu etkinleştirin. Bu eklentiler dosya uzantısını ve oluşturucuyu [layoutExtensions](../plugins/all-hooks.md#layoutextensions) ve [frontLayouts](../plugins/all-hooks.md#frontlayouts) ile kaydeder.
 
 ## CSS özelleştirme
 
 Herhangi bir şeyin görünümünü kendi stillerinizi ekleyerek kolayca değiştirebilirsiniz. Sadece `Themes/default/css` dizininde `portal_custom.css` adında yeni bir dosya oluşturun ve CSS kodlarınızı buraya koyun.
+
+```css
+/*
+  Portal eklentilerinin ortak vurgu rengi. Tüm eklentilerdeki rengi değiştirmek için herhangi bir CSS rengi belirtin.
+  Temanın varsayılan turuncu rengini (#ff9400) korumak için özelliği kaldırın.
+*/
+:root {
+	--lp-accent: #4a90d9;
+}
+```
 
 :::tip Tavsiye
 

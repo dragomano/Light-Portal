@@ -8,7 +8,7 @@ Liste des concepts de base utilisés dans Light Portal.
 
 ## Bloquer
 
-Les blocs sont des éléments `mis de côté` qui ont un contenu personnalisé ou un autre contenu prédéfini à l'intérieur d'eux. Tout comme certaines maisons sont composées de briques et de planchers, vos pages de portail peuvent contenir de nombreux blocs disposés sur différents panneaux.
+Les blocs sont des éléments `aside` qui ont un contenu personnalisé ou un autre contenu prédéfini à l'intérieur d'eux. Tout comme certaines maisons sont composées de briques et de planchers, vos pages de portail peuvent contenir de nombreux blocs disposés sur différents panneaux.
 
 ## page
 
@@ -20,7 +20,7 @@ La locomotive du portail. Possibilité de personnaliser l'interaction avec des m
 
 ## Article
 
-Cards on the front page that display the content set in the settings: forum boards or topics, pages, images, etc.
+Cartes de la page d’accueil qui affichent les contenus choisis dans les paramètres, par exemple sections, sujets, pages ou images.
 
 ## Catégorie
 

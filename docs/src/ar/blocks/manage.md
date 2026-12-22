@@ -1,17 +1,17 @@
 ---
-description: وصف منطقة إدارة الإضافات
+description: وصف قسم إدارة الكتل
 order: 1
 ---
 
 # إدارة المربعات البرمجية
 
-This section shows all the portal blocks that are set up, whether they're enabled or disabled. The blocks are sorted by panel.
+يعرض هذا القسم كل الكتل المعدة، سواء كانت مفعّلة أو معطّلة، مرتبة حسب اللوحة.
 
-For each block, we see its icon, title or description, type, output panel, priority, and a list of available actions.
+تظهر لكل كتلة أيقونتها وعنوانها أو وصفها ونوعها ولوحتها وأولويتها والإجراءات المتاحة.
 
-![Manage blocks](manage_blocks.png)
+![إدارة الكتل](manage_blocks.png)
 
-الإجراءات التالية متاحة لكل صفحة:
+الإجراءات التالية متاحة لكل كتلة:
 
 - تغيير الأولوية - داخل كل لوحة يمكنك إعداد ترتيب فردي من الكتل
 - تبديل الحالة (تمكين أو تعطيل)

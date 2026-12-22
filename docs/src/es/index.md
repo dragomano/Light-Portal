@@ -15,7 +15,7 @@ hero:
       text: Configuración
       link: ./getting-started/configuration
     - theme: brand
-      text: Portal Hooks
+      text: Hooks del portal
       link: ./plugins/all-hooks
     - theme: alt
       text: Cómo crear el propio diseño de la página principal

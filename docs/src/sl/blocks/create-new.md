@@ -5,7 +5,7 @@ order: 2
 
 # Dodaj blok
 
-Za dodajanje bloka preprosto klikni nanj. Sprva lahko ustvariš bloke treh vrst: PHP, HTML in BBCode. Če potrebuješ druge, najprej [omogoči potrebne vtičnike](../plugins/manage) vrste blok.
+Za dodajanje bloka izberi vrsto v meniju za ustvarjanje blokov. Lahko [omogočiš vtičnike](../plugins/manage), ki dodajo vrste blokov ali oblike vsebine.
 
 Glede na vrsto bloka bodo na voljo različne nastavitve, razporejene po različnih zavihkih.
 
@@ -35,11 +35,11 @@ Bloki iz vtičnikov razširjajo funkcionalnost. Primeri:
 
 Tukaj lahko nastaviš:
 
-- title
-- note
+- naslov
+- opomba
 - vsebina (samo za nekatere bloke)
 
-![Content tab](content_tab.png)
+![Zavihek za vsebino](content_tab.png)
 
 ## Zavihek za dostop in postavitev
 
@@ -49,18 +49,18 @@ Tukaj lahko nastaviš:
 - dovoljenja
 - območja
 
-![Access tab](access_tab.png)
+![Zavihek za dostop in postavitev](access_tab.png)
 
 ## Zavihek videza
 
-Tukaj lahko nastaviš možnosti videza bloka.
+Če vrsta bloka to podpira, oblikuj glavo in vsebino z možnostma **Razred CSS naslova** in **Razred CSS vsebine**. Oba izbirnika vključujeta poudarjene in kontrastne sloge.
 
-![Appearance tab](appearance_tab.png)
+![Zavihek videza](appearance_tab.png)
 
 ## Zavihek za prilagoditve
 
 Prilagoditveni orodja specifična za blok so običajno na voljo v zavihku **Prilagoditve**.
 
-![Tuning tab](tuning_tab.png)
+![Zavihek za prilagoditve](tuning_tab.png)
 
 Vtičniki lahko dodajo svoje prilagoditve kateremukoli od teh razdelkov, odvisno od namenov razvijalcev.

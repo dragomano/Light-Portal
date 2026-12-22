@@ -15,7 +15,7 @@ hero:
       text: Configuratie
       link: ./getting-started/configuration
     - theme: brand
-      text: Portal Hooks
+      text: Portalhooks
       link: ./plugins/all-hooks
     - theme: alt
       text: Hoe maak je eigen voorpagina lay-out

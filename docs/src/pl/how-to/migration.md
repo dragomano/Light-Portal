@@ -31,7 +31,7 @@ Sporządź listę elementów, które należy przenieść:
 
 :::info Uwaga
 
-Importowane mogą być wyłącznie bloki i strony o typach zawartości PHP, HTML lub BBCode. Pozostałe typy bloków trzeba będzie utworzyć ręcznie.
+TinyPortal i EhPortal obsługują import niestandardowych bloków BBCode, HTML i PHP. Importer ezPortal obsługuje bloki HTML i PHP oraz importuje strony jako HTML. Odtwórz nieobsługiwane bloki w Light Portal.
 
 :::
 
@@ -52,7 +52,7 @@ Proszę pozostawić w bazie danych tabele utworzone przez poprzedni portal — s
 ## Migracja z EzPortal
 
 1. Zainstaluj i aktywuj wtyczkę EzPortalMigration
-2. Przejdź do wybranej sekcji — **Bloki** lub **Strony**, a następnie wybierz opcję **Importuj z EzPortal**
+2. Przejdź do sekcji **Bloki** lub **Strony** i wybierz **Importuj z ezPortal**.
 
 ## Dodatkowa pomoc
 

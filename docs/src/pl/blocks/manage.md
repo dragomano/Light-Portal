@@ -1,5 +1,5 @@
 ---
-description: Opis obszaru zarządzania wtyczkami
+description: Opis sekcji zarządzania blokami
 order: 1
 ---
 
@@ -9,9 +9,9 @@ W tej sekcji wyświetlane są wszystkie skonfigurowane bloki portalu, niezależn
 
 W przypadku każdego bloku widzimy jego ikonę, tytuł lub opis, typ, panel wyjściowy, priorytet oraz listę dostępnych działań.
 
-![Manage blocks](manage_blocks.png)
+![Zarządzanie blokami](manage_blocks.png)
 
-Dla każdej strony dostępne są następujące działania:
+Dla każdego bloku dostępne są następujące działania:
 
 - Zmień priorytet, wewnątrz każdego panelu możesz ustawić kolejność bloków
 - Przełącz status (włącz lub wyłączone)

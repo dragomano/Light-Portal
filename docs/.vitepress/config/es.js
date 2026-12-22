@@ -1,28 +1,18 @@
 import { defineConfig } from 'vitepress'
+
 export default defineConfig({
-  lang: 'es',
-  // https://gist.github.com/Josantonius/b455e315bc7f790d14b136d61d9ae469
-  description: 'Documentación en línea Light Portal',
+  lang: 'es', // https://gist.github.com/Josantonius/b455e315bc7f790d14b136d61d9ae469
+  description: 'Documentación en línea de Light Portal',
   themeConfig: {
     nav: [
-      {
-        text: 'Inicio',
-        link: '/',
-      },
-      {
-        text: 'Introducción',
-        link: '/intro',
-      },
-      {
-        text: 'Ejemplos',
-        link: '/examples',
-      },
-      {
-        text: 'Changelog',
-        link: '/changelog',
-      },
+      { text: 'Inicio', link: '/' },
+      { text: 'Introducción', link: '/intro' },
+      { text: 'Ejemplos', link: '/examples' },
+      { text: 'Registro de cambios', link: '/changelog' },
     ],
-    outline: { label: 'En esta página' },
+    outline: {
+      label: 'En esta página',
+    },
     docFooter: {
       prev: 'Página anterior',
       next: 'Página siguiente',
@@ -33,12 +23,12 @@ export default defineConfig({
     sidebarMenuLabel: 'Menú',
     returnToTopLabel: 'Volver arriba',
     langMenuLabel: 'Cambiar idioma',
-    lastUpdatedText: 'Last updated',
+    lastUpdated: { text: 'Última actualización' },
     notFound: {
-      title: 'PAGO NO FUNCIONADO',
-      quote: 'Pero si no cambias de dirección, y si sigues mirando, puede que termines adonde vayas.',
-      linkLabel: 'ir a casa',
-      linkText: 'Llévame a casa',
+      title: 'PÁGINA NO ENCONTRADA',
+      quote: 'Pero si no cambias de dirección y sigues buscando, puede que acabes adonde te diriges.',
+      linkLabel: 'Ir al inicio',
+      linkText: 'Volver al inicio',
     },
     search: {
       options: {

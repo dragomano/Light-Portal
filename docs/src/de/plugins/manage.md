@@ -11,12 +11,12 @@ Sie können zwischen der Anzeige von Plugins in 1 Spalte (Standard) oder 2 Spalt
 
 Wenn Sie die Plugin-Einstellungen ändern möchten, klicken Sie auf das Zahnrad neben der Plugin-Schaltfläche.
 
-![Manage plugins](manage_plugins.png)
+![Plugins verwalten](manage_plugins.png)
 
-## Weitere Plugins werden installiert
+## Weitere Plugins werden installiert {#installing-additional-plugins}
 
 Einige Plugins sind nicht im Portal enthalten, sie müssen separat installiert werden. Solche Plugins sind in herunterladbare und Bonusse für Projektsponsoren aufgeteilt.
 
-![Download additional plugins](download_plugins.png)
+![Weitere Plugins herunterladen](download_plugins.png)
 
-The separate plugin package can be installed in the Plugin Import section. Aber Sie können auch einfach den Plugin-Ordner aus dem heruntergeladenen Archiv extrahieren und in das Verzeichnis `Sources/LightPortal/Plugins` verschieben.
+Ein separates Plugin-Paket können Sie im Bereich **Plugins importieren** installieren. Alternativ können Sie den Plugin-Ordner aus dem heruntergeladenen Archiv entpacken und nach `Sources/LightPortal/Plugins` verschieben.

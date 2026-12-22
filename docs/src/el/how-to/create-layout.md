@@ -26,6 +26,8 @@ description: Πλήρης οδηγός για το σύστημα προτύπω
 - `simple.blade.php` - Μινιμαλιστικός σχεδιασμός
 - `modern.blade.php` - Σύγχρονο στυλ
 - `featured_grid.blade.php` - Πλέγμα επισημασμένου περιεχομένου
+- `journal.blade.php` - Επιλεγμένα άρθρα πριν από την υπόλοιπη λίστα
+- `chronicle.blade.php` - Άρθρα ομαδοποιημένα κατά ημερομηνία
 
 ### Μερικά ακόμα
 
@@ -38,7 +40,7 @@ description: Πλήρης οδηγός για το σύστημα προτύπω
 
 ### Θέματα και στοιχεία
 
--
+- `/Themes/default/LightPortal` — Αρχεία προτύπων πύλης
 - `/languages/LightPortal`: Αρχεία τοπικής προσαρμογής
 - `/css/light_portal`: Βελτιώσεις CSS
 - `/scripts/light_portal`: Βελτιώσεις JavaScript
@@ -47,49 +49,48 @@ description: Πλήρης οδηγός για το σύστημα προτύπω
 
 Εκτός από τις υπάρχουσες διατάξεις αρχικής σελίδας, μπορείτε πάντα να προσθέσετε τις δικές σας.
 
-Για να το κάνετε αυτό, δημιουργήστε ένα αρχείο «custom.blade.php» στον κατάλογο «/Themes/default/portal_layouts»:
+Δημιουργήστε το `custom.blade.php` στον κατάλογο `/Themes/default/portal_layouts`. Το παράδειγμα δείχνει πλέγμα δύο στηλών σε μεγαλύτερες οθόνες και επαναχρησιμοποιεί τα ενσωματωμένα τμήματα κάρτας, εικόνας και σελιδοποίησης.
 
-```php:line-numbers {6,16}
+```blade
 @extends('partials.base')
 
 @section('content')
-	<!-- <div> @dump($context['user']) </div> -->
-
-	<div class="lp_frontpage_articles article_custom">
-		@include('partials.pagination')
+	<div class="lp_frontpage_articles article_view">
+		@include('partials.pagination', ['position' => 'top'])
 
 		@foreach ($context['lp_frontpage_articles'] as $article)
-			<div class="
-				col-xs-12 col-sm-6 col-md-4
-				col-lg-{{ $context['lp_frontpage_num_columns'] }}
-				col-xl-{{ $context['lp_frontpage_num_columns'] }}
-			">
-				<figure class="noticebox">
-					{!! parse_bbc('[code]' . print_r($article, true) . '[/code]') !!}
-				</figure>
+			<div class="col-xs-12 col-md-6">
+				<article class="roundframe{{ $article['css_class'] ?? '' }}">
+					@include('partials.image', ['article' => $article])
+					@include('partials.card', ['article' => $article])
+				</article>
 			</div>
 		@endforeach
 
 		@include('partials.pagination', ['position' => 'bottom'])
 	</div>
 @endsection
-
-<style>
-.article_custom {
-	// Your CSS
-}
-</style>
 ```
 
-Στη συνέχεια, θα δείτε μια νέα διάταξη αρχικής σελίδας - `Προσαρμοσμένη` - στις ρυθμίσεις της πύλης:
+Στις ρυθμίσεις πύλης ανοίξτε **Αρχική σελίδα → Κάρτες άρθρων** και επιλέξτε **Custom** στη **Διάταξη προτύπου καρτών άρθρων**.
 
-![Select custom template](set_custom_template.png)
+![Επιλογή προσαρμοσμένου προτύπου](set_custom_template.png)
 
-Μπορείτε να δημιουργήσετε όσες τέτοιες διατάξεις θέλετε. Χρησιμοποιήστε το "debug.blade.php" και άλλες διατάξεις στον κατάλογο \`/Themes/default/LightPortal/layouts ως παραδείγματα.
+Δείτε τις ενσωματωμένες διατάξεις στο `/Themes/default/LightPortal/layouts`. Για άλλες μορφές, ενεργοποιήστε μηχανή απόδοσης όπως **LatteLayouts** ή **TwigLayouts**. Αυτά τα πρόσθετα δηλώνουν την επέκταση και τη μηχανή απόδοσης μέσω των [layoutExtensions](../plugins/all-hooks.md#layoutextensions) και [frontLayouts](../plugins/all-hooks.md#frontlayouts).
 
 ## Προσαρμογή CSS
 
 Μπορείτε εύκολα να αλλάξετε την εμφάνιση οποιουδήποτε πράγματος προσθέτοντας τα δικά σας στυλ. Απλώς δημιουργήστε ένα νέο αρχείο με το όνομα `portal_custom.css` στον κατάλογο `Themes/default/css` και τοποθετήστε το CSS σας εκεί.
+
+```css
+/*
+  Κοινό χρώμα έμφασης των προσθέτων της πύλης. Ορίστε οποιοδήποτε χρώμα CSS για να αλλάξετε το χρώμα σε όλα τα πρόσθετα.
+  Αφαιρέστε την ιδιότητα για να διατηρήσετε το προεπιλεγμένο πορτοκαλί του θέματος (#ff9400).
+*/
+:root {
+	--lp-accent: #4a90d9;
+}
+```
 
 :::tip Συμβουλή
 

@@ -15,7 +15,7 @@ hero:
       text: Configuration
       link: ./getting-started/configuration
     - theme: brand
-      text: Portal Hooks
+      text: Hooks du portail
       link: ./plugins/all-hooks
     - theme: alt
       text: Comment créer sa propre mise en page

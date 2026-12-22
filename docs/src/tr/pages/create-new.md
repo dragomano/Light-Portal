@@ -15,12 +15,9 @@ Bu bölümde, ihtiyaç duyduğunuz içerikle bir portal sayfası oluşturabilirs
 - **HTML**: İşlenmemiş HTML içeriği
 - **PHP**: Çalıştırılabilir PHP kodu (sadece admin)
 
-### Eklenti-tabanlı bloklar
+### Eklentilerin eklediği içerik biçimleri
 
-Eklentiler yeni sayfa türleri ve durumlar ekleyerek işlevselliği genişletebilir. Örnekler:
-
-- **Markdown**: İçerik için Markdown sözdizimini etkinleştirir
-- **BlogMode**: Sayfaları ayrı bir menü bölümünde göstermek için yeni bir "Blok girdisi" ekler
+Sayfa oluşturma menüsüne biçim eklemek için bir ayrıştırıcı eklenti etkinleştirin. Örneğin **Markdown**, sayfaları Markdown sözdizimiyle yazmanızı sağlar.
 
 ## İçerik sekmesi
 
@@ -29,7 +26,7 @@ Burada şunları yapılandırabilirsiniz:
 - başlık
 - içerik
 
-![Content tab](content_tab.png)
+![İçerik sekmesi](content_tab.png)
 
 ## Erişim ve yerleştirme sekmesi
 
@@ -38,11 +35,11 @@ Burada şunları yapılandırabilirsiniz:
 - durum — etkin değil, etkin veya onaylanmamış
 - izinler — sayfanıza kimin erişeceğini belirtin
 - kategori — işleri düzenli tutmak istiyorsanız
-- tür — varsayılan, dahili veya taslak
+- Tür — varsayılan, dahili veya taslak. **BlogMode**, blog yazısı yayımlama izni olan kullanıcılara **Blog yazısı** seçeneğini ekler.
 
-![Access tab](access_tab.png)
+![Erişim ve yerleştirme sekmesi](access_tab.png)
 
-## SEO sekmesi
+## SEO sekmesi {#seo-tab}
 
 Burada şunları yapılandırabilirsiniz:
 
@@ -50,7 +47,7 @@ Burada şunları yapılandırabilirsiniz:
 - açıklama — meta açıklama
 - etiketler — sayfa etiketleri ve meta anahtar kelimeler olarak görüntülenecektir
 
-![SEO tab](seo_tab.png)
+![SEO sekmesi](seo_tab.png)
 
 ## Ayar sekmesi
 
@@ -62,4 +59,4 @@ Burada şunları yapılandırabilirsiniz:
 - ilgili sayfaları göster
 - yorumlar — her sayfa için ayrı olarak izin verebilir veya reddedebilirsiniz
 
-![Tuning tab](tuning_tab.png)
+![Ayar sekmesi](tuning_tab.png)

@@ -1,29 +1,29 @@
 ---
-description: Guide to migrating to Light Portal from other portals
+description: Anleitung zum Wechsel von anderen SMF-Portalen zu Light Portal
 ---
 
-# Migrating to Light Portal
+# Zu Light Portal wechseln
 
-Moving to a new portal is an important step. This guide will help you migrate content from other SMF portals to Light Portal.
+Der Wechsel zu einem neuen Portal ist ein wichtiger Schritt. Diese Anleitung hilft Ihnen, Inhalte aus anderen SMF-Portalen zu Light Portal zu übertragen.
 
-## Preparation
+## Vorbereitung
 
-### Backup
+### Datensicherung
 
-Before starting migration, make a full backup:
+Erstellen Sie vor der Migration eine vollständige Sicherung.
 
-- Forum database
-- Forum files (`Themes`, `Sources`)
+- Datenbank des Forums
+- Dateien des Forums (`Themes`, `Sources`)
 
-:::warning Warning
+:::warning Warnung
 
-Never start migration on a live forum without first testing on a local server or test site.
+Testen Sie die Migration zuerst auf einem lokalen Server oder einer Testinstallation, bevor Sie sie im laufenden Forum ausführen.
 
 :::
 
-### Audit your current content
+### Vorhandene Inhalte prüfen
 
-Make a list of what needs to be migrated:
+Listen Sie auf, was übertragen werden soll.
 
 - Blöcke
 - Seiten
@@ -31,35 +31,35 @@ Make a list of what needs to be migrated:
 
 :::info Hinweis
 
-Only blocks and pages with PHP/HTML/BBCode content types are supported for import. Other block types will need to be created manually.
+TinyPortal und EhPortal unterstützen den Import von benutzerdefinierten BBCode-, HTML- und PHP-Blöcken. Der ezPortal-Importer übernimmt HTML- und PHP-Blöcke sowie Seiten als HTML. Legen Sie nicht unterstützte Blöcke in Light Portal neu an.
 
 :::
 
-### Removing previous portal
+### Bisheriges Portal entfernen
 
-Leave the tables created by the previous portal in the database — they are needed for import.
+Lassen Sie die Tabellen des bisherigen Portals in der Datenbank. Sie werden für den Import benötigt.
 
-## Migrating from TinyPortal
+## Migration von TinyPortal
 
-1. Install and activate the TinyPortalMigration plugin
-2. Go to the desired section — **Blocks**, **Pages**, or **Categories**, then select **Import from TinyPortal**
+1. Installieren und aktivieren Sie das Plugin TinyPortalMigration.
+2. Öffnen Sie **Blöcke**, **Seiten** oder **Kategorien** und wählen Sie **Aus TinyPortal importieren**.
 
-## Migrating from EhPortal (SimplePortal)
+## Migration von EhPortal (SimplePortal)
 
-1. Install and activate the EhPortalMigration plugin
-2. Go to the desired section — **Blocks**, **Pages**, or **Categories**, then select **Import from EhPortal**
+1. Installieren und aktivieren Sie das Plugin EhPortalMigration.
+2. Öffnen Sie **Blöcke**, **Seiten** oder **Kategorien** und wählen Sie **Aus EhPortal importieren**.
 
-## Migrating from EzPortal
+## Migration von ezPortal
 
-1. Install and activate the EzPortalMigration plugin
-2. Go to the desired section — **Blocks** or **Pages**, then select **Import from EzPortal**
+1. Installieren und aktivieren Sie das Plugin EzPortalMigration.
+2. Öffnen Sie **Blöcke** oder **Seiten** und wählen Sie **Aus ezPortal importieren**.
 
-## Additional Help
+## Weitere Hilfe
 
-If you encounter difficulties during migration:
+Bei Schwierigkeiten mit der Migration helfen diese Schritte.
 
-1. Search for a solution in the [support forum](https://www.simplemachines.org/community/index.php?topic=572393.0)
-2. Create a new post describing your problem
-3. Attach screenshots and error logs
+1. Suchen Sie im [Supportforum](https://www.simplemachines.org/community/index.php?topic=572393.0) nach einer Lösung.
+2. Erstellen Sie einen Beitrag, in dem Sie das Problem beschreiben.
+3. Fügen Sie Bildschirmfotos und Fehlerprotokolle bei.
 
-Or use the comment section right on this page.
+Alternativ können Sie direkt auf dieser Seite kommentieren.

@@ -1,8 +1,8 @@
 ---
-title: Cambios
-description: Información sobre las versiones de Light Portal
+title: Änderungsprotokoll
+description: Informationen zu den Versionen von Light Portal
 layout: page
-releases: Publicaciones
+releases: Versionen
 ---
 
 <script setup>

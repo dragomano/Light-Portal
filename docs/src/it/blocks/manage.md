@@ -1,5 +1,5 @@
 ---
-description: Descrizione dell'area di gestione dei plugin
+description: Descrizione della sezione di gestione dei blocchi
 order: 1
 ---
 
@@ -9,9 +9,9 @@ Questa sezione mostra tutti i blocchi del portale che sono configurati, sia che 
 
 Per ogni blocco, puoi vedere la sua icona, il titolo o la descrizione, il tipo, il pannello, la priorità e un elenco di azioni disponibili.
 
-![Manage blocks](manage_blocks.png)
+![Gestire i blocchi](manage_blocks.png)
 
-Per ciascuna pagina sono disponibili le seguenti azioni:
+Per ciascun blocco sono disponibili le seguenti azioni:
 
 - Ordinamento - all'interno di ciascun pannello è possibile impostare un ordine per i blocchi
 - Pulsante stato (abilitato o disabilitato)

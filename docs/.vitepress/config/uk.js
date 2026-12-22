@@ -1,28 +1,18 @@
 import { defineConfig } from 'vitepress'
+
 export default defineConfig({
-  lang: 'uk',
-  // https://gist.github.com/Josantonius/b455e315bc7f790d14b136d61d9ae469
+  lang: 'uk', // https://gist.github.com/Josantonius/b455e315bc7f790d14b136d61d9ae469
   description: 'Онлайн-документація Light Portal',
   themeConfig: {
     nav: [
-      {
-        text: 'Головна',
-        link: '/',
-      },
-      {
-        text: 'Вступ',
-        link: '/intro',
-      },
-      {
-        text: 'Приклади',
-        link: '/examples',
-      },
-      {
-        text: 'Список змін',
-        link: '/changelog',
-      },
+      { text: 'Головна', link: '/' },
+      { text: 'Вступ', link: '/intro' },
+      { text: 'Приклади', link: '/examples' },
+      { text: 'Список змін', link: '/changelog' },
     ],
-    outline: { label: 'На цій сторінці' },
+    outline: {
+      label: 'На цій сторінці',
+    },
     docFooter: {
       prev: 'Попередня сторінка',
       next: 'Наступна сторінка',
@@ -33,12 +23,12 @@ export default defineConfig({
     sidebarMenuLabel: 'Меню',
     returnToTopLabel: 'На початок',
     langMenuLabel: 'Змінити мову',
-    lastUpdatedText: 'Last updated',
+    lastUpdated: { text: 'Останнє оновлення' },
     notFound: {
-      title: 'СТОРІНКА НЕ ЗНАЙДЕНО',
+      title: 'СТОРІНКУ НЕ ЗНАЙДЕНО',
       quote: 'Але якщо ви не зміните напрямок і продовжите шукати, ви зможете потрапити туди, куди ви прямуєте.',
-      linkLabel: 'повернутися на додому',
-      linkText: 'Перейти на домашню сторінку',
+      linkLabel: 'Перейти на головну',
+      linkText: 'Повернутися на головну',
     },
     search: {
       options: {

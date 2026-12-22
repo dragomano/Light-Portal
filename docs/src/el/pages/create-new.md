@@ -5,22 +5,19 @@ order: 2
 
 # Προσθήκη σελίδας
 
-In this section, you can create a portal page with the content you need.
+Εδώ μπορείτε να δημιουργήσετε μια σελίδα της πύλης με το περιεχόμενο που χρειάζεστε.
 
-## Page types
+## Τύποι σελίδων
 
-### Built-in content types
+### Ενσωματωμένοι τύποι περιεχομένου
 
-- **BBC**: Allows BBCode markup for content
-- **HTML**: Raw HTML content
-- **PHP**: Executable PHP code (admin only)
+- **BBC** — Σήμανση BBCode
+- **HTML** — Ακατέργαστο περιεχόμενο HTML
+- **PHP** — Εκτελέσιμος κώδικας PHP (μόνο για διαχειριστές)
 
-### Plugin-based pages
+### Μορφές περιεχομένου από πρόσθετα
 
-Plugins can extend the functionality by adding new page types or statuses. Examples:
-
-- **Markdown**: Enables Markdown syntax for content
-- **Λειτουργία ιστολογίου**: Προσθέτει έναν νέο τύπο "Καταχώριση ιστολογίου" για την εμφάνιση σελίδων σε ξεχωριστή ενότητα μενού
+Ενεργοποιήστε ένα πρόσθετο ανάλυσης περιεχομένου για να προσθέσετε μια μορφή στο μενού δημιουργίας σελίδων. Για παράδειγμα, το **Markdown** επιτρέπει τη σύνταξη σελίδων σε Markdown.
 
 ## Καρτέλα περιεχομένου
 
@@ -29,20 +26,20 @@ Plugins can extend the functionality by adding new page types or statuses. Examp
 - τίτλος
 - περιεχόμενο
 
-![Content tab](content_tab.png)
+![Καρτέλα περιεχομένου](content_tab.png)
 
 ## Καρτέλα πρόσβασης και τοποθέτησης
 
 Εδώ μπορείτε να διαμορφώσετε:
 
-- status — inactive, active, or unapproved
+- κατάσταση — ανενεργή, ενεργή ή μη εγκεκριμένη
 - δικαιώματα — καθορίστε ποιος θα έχει πρόσβαση στη σελίδα σας
 - κατηγορία — αν σας αρέσει να κρατάτε τα πράγματα οργανωμένα
-- type — default, internal, or draft
+- Τύπος — προεπιλεγμένη, εσωτερική ή πρόχειρη. Το **BlogMode** προσθέτει την επιλογή **Ανάρτηση ιστολογίου** για χρήστες με το αντίστοιχο δικαίωμα δημοσίευσης.
 
-![Access tab](access_tab.png)
+![Καρτέλα πρόσβασης και τοποθέτησης](access_tab.png)
 
-## καρτέλα SEO
+## καρτέλα SEO {#seo-tab}
 
 Εδώ μπορείτε να διαμορφώσετε:
 
@@ -50,7 +47,7 @@ Plugins can extend the functionality by adding new page types or statuses. Examp
 - περιγραφή — η μετα-περιγραφή
 - ετικέτες — θα εμφανίζονται ως ετικέτες σελίδας και ως λέξεις-κλειδιά meta
 
-![SEO tab](seo_tab.png)
+![Καρτέλα SEO](seo_tab.png)
 
 ## Καρτέλα συντονισμού
 
@@ -62,4 +59,4 @@ Plugins can extend the functionality by adding new page types or statuses. Examp
 - εμφάνιση σχετικών σελίδων
 - σχόλια — μπορείτε να τα επιτρέψετε ή να τα απορρίψετε ξεχωριστά για κάθε σελίδα
 
-![Tuning tab](tuning_tab.png)
+![Καρτέλα ρυθμίσεων](tuning_tab.png)

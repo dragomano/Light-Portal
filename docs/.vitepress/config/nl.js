@@ -1,28 +1,18 @@
 import { defineConfig } from 'vitepress'
+
 export default defineConfig({
-  lang: 'nl',
-  // https://gist.github.com/Josantonius/b455e315bc7f790d14b136d61d9ae469
+  lang: 'nl', // https://gist.github.com/Josantonius/b455e315bc7f790d14b136d61d9ae469
   description: 'Light Portal Online Documentatie',
   themeConfig: {
     nav: [
-      {
-        text: 'Startpagina',
-        link: '/',
-      },
-      {
-        text: 'Introductie',
-        link: '/intro',
-      },
-      {
-        text: 'Voorbeelden',
-        link: '/examples',
-      },
-      {
-        text: 'Changelog',
-        link: '/changelog',
-      },
+      { text: 'Startpagina', link: '/' },
+      { text: 'Introductie', link: '/intro' },
+      { text: 'Voorbeelden', link: '/examples' },
+      { text: 'Changelog', link: '/changelog' },
     ],
-    outline: { label: 'Op deze pagina' },
+    outline: {
+      label: 'Op deze pagina',
+    },
     docFooter: {
       prev: 'Vorige pagina',
       next: 'Volgende pagina',
@@ -33,12 +23,12 @@ export default defineConfig({
     sidebarMenuLabel: 'Menu',
     returnToTopLabel: 'Terug naar boven',
     langMenuLabel: 'Taal wijzigen',
-    lastUpdatedText: 'Last updated',
+    lastUpdated: { text: 'Laatst bijgewerkt' },
     notFound: {
       title: 'PAGINA NIET GEVONDEN',
-      quote: 'Maar als je de richting niet verandert, en als je blijft kijken, kun je eindigen waar je naartoe gaat.',
-      linkLabel: 'ga naar huis',
-      linkText: 'Breng me naar huis',
+      quote: 'Maar als je niet van richting verandert en blijft zoeken, kun je eindigen waar je naartoe gaat.',
+      linkLabel: 'Naar de startpagina',
+      linkText: 'Terug naar de startpagina',
     },
     search: {
       options: {

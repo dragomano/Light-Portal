@@ -20,12 +20,12 @@ De locomotief van de portal. Mogelijkheid om de interactie met wijzigingen van d
 
 ## Artikel
 
-Cards on the front page that display the content set in the settings: forum boards or topics, pages, images, etc.
+Kaarten op de startpagina tonen de ingestelde inhoud, zoals forumonderdelen, onderwerpen, pagina’s of afbeeldingen.
 
 ## categorie
 
-Categorieën zijn nodig om de portalpagina's te categoriseren. Je kan het echter niet doen als je forum aan één onderwerp is gewijd.
+Categorieën zijn nodig om de portalpagina's te categoriseren. Je kunt ze weglaten als je forum aan één onderwerp is gewijd.
 
 ## label
 
-Labels zijn ook ontworpen om portalpagina's te categoriseren. Het zijn ook de trefwoorden die gebruikt worden in de 'trefwoorden' meta tag.
+Labels zijn ook ontworpen om portalpagina's te categoriseren. Het zijn ook de trefwoorden die gebruikt worden in de metatag `keywords`.

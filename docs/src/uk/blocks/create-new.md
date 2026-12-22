@@ -1,35 +1,35 @@
 ---
-description: Короткий опис інтерфейсу створення плагінів
+description: Короткий опис інтерфейсу створення блоків
 order: 2
 ---
 
 # Додати плагін
 
-Щоб додати блок, просто натисніть на нього. Спочатку ви можете створювати блоки трьох типів: PHP, HTML та BBCode. Якщо вам потрібні інші, спочатку [увімкніть необхідні плагіни](../plugins/manage) типу `block`.
+Щоб додати блок, виберіть його тип у меню створення блоків. Можна [увімкнути плагіни](../plugins/manage), які додають типи блоків або формати вмісту.
 
 В залежності від типу блоку, будуть доступні різні параметри, поширюються на різні вкладки.
 
-## Block types
+## Типи блоків
 
-### Built-in content types
+### Вбудовані формати вмісту
 
-- **BBC**: Allows BBCode markup for content
-- **HTML**: Raw HTML content
-- **PHP**: Executable PHP code (admin only)
+- **BBC** — Вміст із розміткою BBCode
+- **HTML** — Необроблений HTML
+- **PHP** — Виконуваний PHP-код (лише для адміністраторів)
 
-### Plugin-based blocks
+### Блоки, які додають плагіни
 
-Blocks from plugins extend functionality. Examples:
+Блоки плагінів розширюють можливості порталу. Кілька прикладів.
 
-- **Markdown**: Enables Markdown syntax for content
-- **ArticleList**: Displays articles from topics/pages with customizable display options
-- **Calculator**: Interactive calculator widget
-- **BoardStats**: Forum board statistics
-- **News**: Latest announcements
-- **Polls**: Active forum polls
-- **RecentPosts**: Recent forum activity
-- **UserInfo**: Current user details
-- **WhosOnline**: Online users list
+- **Markdown** — Підтримує синтаксис Markdown
+- **ArticleList** — Показує статті з тем або сторінок із налаштуваннями вигляду
+- **Calculator** — Інтерактивний калькулятор
+- **BoardStats** — Статистика розділів форуму
+- **News** — Останні оголошення
+- **Polls** — Активні опитування форуму
+- **RecentPosts** — Нещодавня активність на форумі
+- **UserInfo** — Дані поточного користувача
+- **WhosOnline** — Список користувачів онлайн
 
 ## Вкладка "Вміст"
 
@@ -39,7 +39,7 @@ Blocks from plugins extend functionality. Examples:
 - примітка
 - вміст (тільки для деяких блоків)
 
-![Content tab](content_tab.png)
+![Вкладка «Вміст»](content_tab.png)
 
 ## Вкладка доступу і розміщення
 
@@ -49,18 +49,18 @@ Blocks from plugins extend functionality. Examples:
 - дозволи
 - ділянки
 
-![Access tab](access_tab.png)
+![Вкладка доступу й розміщення](access_tab.png)
 
 ## Зовнішня вкладка
 
-Here you can configure the block appearance options.
+Якщо тип блока це підтримує, оформіть заголовок і вміст за допомогою параметрів **CSS-клас заголовка** та **CSS-клас вмісту**. Обидва списки містять акцентні й контрастні стилі.
 
-![Appearance tab](appearance_tab.png)
+![Вкладка оформлення](appearance_tab.png)
 
 ## Вкладка "Настройки"
 
 Тунери для блокування зазвичай доступні на вкладці **Настройки**.
 
-![Tuning tab](tuning_tab.png)
+![Вкладка налаштувань](tuning_tab.png)
 
 Плагіни можуть додавати власні налаштування у будь-який з цих розділів, в залежності від намірів розробників.

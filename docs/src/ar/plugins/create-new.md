@@ -7,51 +7,65 @@ order: 2
 
 الإضافات هي الإضافات التي توسع قدرات بوابة الضوء. لإنشاء البرنامج المساعد الخاص بك، فقط اتبع الإرشادات أدناه.
 
-## PluginType enum
+## قيم PluginType
 
-For better type safety and IDE support, you can use the `PluginType` enum instead of string values for the `type` parameter:
+استخدم قيم `PluginType` في `PluginAttribute`. مرّر قيمة واحدة أو مصفوفة إلى `type`. النوع الافتراضي عند غياب النوع المعلن أو الموروث هو `PluginType::OTHER`.
 
 ```php
 use LightPortal\Enums\PluginType;
+use LightPortal\Plugins\Plugin;
 use LightPortal\Plugins\PluginAttribute;
 
-// Instead of: #[PluginAttribute(type: 'editor')]
-#[PluginAttribute(type: PluginType::EDITOR)]
-
-// Instead of: #[PluginAttribute(type: 'block')]
-#[PluginAttribute(type: PluginType::BLOCK)]
-
-// Instead of: #[PluginAttribute(type: 'other')]
-#[PluginAttribute(type: PluginType::OTHER)]
-
-// Or simply omit the type parameter since OTHER is default:
-#[PluginAttribute]
+#[PluginAttribute(type: PluginType::PARSER)]
+class MyFormat extends Plugin
+{
+    // نفّذ الخطافين contentTypes وparseContent هنا.
+}
 ```
 
-Available PluginType values:
+قيم PluginType المتاحة
 
-- `PluginType::ARTICLE` - For processing article content
-- `PluginType::BLOCK` - For blocks
-- `PluginType::BLOCK_OPTIONS` - For block options
-- `PluginType::COMMENT` - For comment systems
-- `PluginType::EDITOR` - For editors
-- `PluginType::FRONTPAGE` - For frontpage modifications
-- `PluginType::GAMES` - For games
-- `PluginType::ICONS` - For icon libraries
-- `PluginType::IMPEX` - For import/export
-- `PluginType::OTHER` - Default type (can be omitted)
-- `PluginType::PAGE_OPTIONS` - For page options
-- `PluginType::PARSER` - For parsers
-- `PluginType::SEO` - For SEO
-- `PluginType::SSI` - For blocks with SSI functions
+- `PluginType::ARTICLE` — معالجة محتوى المقالات
+- `PluginType::BLOCK` — الكتل
+- `PluginType::BLOCK_OPTIONS` — خيارات الكتل
+- `PluginType::COMMENT` — أنظمة التعليقات
+- `PluginType::EDITOR` — المحررات
+- `PluginType::FRONTPAGE` — تعديلات الصفحة الرئيسية
+- `PluginType::GAMES` — الألعاب
+- `PluginType::ICONS` — مكتبات الأيقونات
+- `PluginType::IMPEX` — الاستيراد والتصدير
+- `PluginType::OTHER` — النوع الافتراضي، ويمكن حذفه
+- `PluginType::PAGE_OPTIONS` — خيارات الصفحات
+- `PluginType::PARSER` — محللات المحتوى
+- `PluginType::SEO` — تحسين محركات البحث
+- `PluginType::SSI` — كتل تستخدم دوال SSI
 
-For plugins extending `Block`, `Editor`, `GameBlock`, or `SSIBlock` classes, the type is automatically inherited and doesn't need to be specified explicitly.
+ترث الإضافات المشتقة من `Block` أو `Editor` أو `GameBlock` أو `SSIBlock` نوعها تلقائيًا. لا حاجة إلى التصريح بالنوع صراحةً.
+
+## بناء كتل الألعاب
+
+يثبّت Light Portal الحزمتين المنشورتين `@dragomano/memory-game` و`@dragomano/chess-board` بالإصدارين المثبتين في `pnpm-lock.yaml`. تُطوَّر واجهتا اللعب في مستودعي [Memory](https://github.com/dragomano/memory-game) و[ChessBoard](https://github.com/dragomano/chess-board).
+
+نفّذ الأوامر التالية من جذر مستودع Light Portal لتثبيت التبعيات وبناء ملفات المنتدى.
+
+```sh
+pnpm install --frozen-lockfile
+pnpm run build:apps
+```
+
+يجمّع البناء مهايئات البوابة مع اللعبتين ويكتب الملفات في `src/Sources/LightPortal/Plugins/Memory` و`src/Sources/LightPortal/Plugins/ChessBoard`. تشمل ملفات ChessBoard ورقة الأنماط ورسوم SVG وعامل Stockfish وملف WASM.
+
+للتحديث اليدوي، انسخ الملفات الناتجة وتغييرات PHP إلى المسارات المقابلة في `Sources/LightPortal` على المنتدى. تسجّل الإضافات الملفات المضمّنة عبر [`addBundled()`](./all-hooks.md#prepareassets)، ما يحدّث نسخ القالب الافتراضي عند تحميل الإضافات النشطة.
+
+عدّل نص اللعبة في ملفات JSON داخل `locales/` في مستودع اللعبة، وأسماء الإضافات وأوصافها وعناوين إعدادات الكتل في `langs/` لإضافات PHP. تمرّر البوابة اللغة الحالية وإعدادات الكتلة إلى الواجهة عند تهيئتها.
 
 :::info ملاحظة
 
-يمكنك استخدام **الإضافات** كمساعد لإنشاء الإضافات الخاصة بك. قم بتنزيله وتمكينه على صفحة _Admin -> إعدادات البوابة -> الإضافات_.
+ثبّت **PluginMaker** وفعّله، ثم افتح **البوابة ← الإضافات ← إضافة إضافة** لإنشاء بنية أولية.
 
-![Create a new plugin with PluginMaker](create_plugin.png)
+![إنشاء إضافة جديدة باستخدام PluginMaker](create_plugin.png)
+
+تظهر أخطاء التحقق فوق النموذج مباشرة دون إعادة تحميل الصفحة، مثل ترك الاسم فارغًا أو تكراره.
 
 :::
 
@@ -73,11 +87,11 @@ For plugins extending `Block`, `Editor`, `GameBlock`, or `SSIBlock` classes, the
 | `icons`                         |       الإضافات التي تضيف مكتبات الأيقونات الجديدة لاستبدال عناصر الواجهة أو لاستخدامها في رؤوس الكتل |
 | `seo`                           |                            الإضافات التي تؤثر بطريقة ما على بروز المنتدى على الشبكة. |
 | `other`                         |                                           الإضافات التي لا تتصل بأي من الفئات أعلاه. |
-| `games`                         |                           Plugins that typically add a block with some kind of game. |
+| `games` | إضافات تضيف عادة كتلة لعبة. |
 
 ## إنشاء دليل البرنامج المساعد
 
-أنشئ مجلدًا منفصلًا لملفات المكون الإضافي الخاصة بك، داخل `/Sources/LightPortal/Plugins`. على سبيل المثال، إذا كان البرنامج المساعد الخاص بك يسمى \`HelloWorld'، يجب أن تبدو بنية المجلد مثل هذا:
+أنشئ مجلدًا منفصلًا لملفات المكون الإضافي الخاصة بك، داخل `/Sources/LightPortal/Plugins`. على سبيل المثال، إذا كان البرنامج المساعد الخاص بك يسمى `HelloWorld`، يجب أن تبدو بنية المجلد مثل هذا:
 
 ```
 ...(Plugins)
@@ -110,14 +124,26 @@ class HelloWorld extends Plugin
         echo 'Hello world!';
     }
 
-    // Other hooks and custom methods
+    // خطافات أخرى وطرق مخصصة
 }
 
 ```
 
+## إعدادات الإضافة وترجماتها
+
+اقرأ الإعدادات من `$this->context`. سجّل الحقول في [addSettings](./all-hooks.md#addsettings) واستخدم `$this->addDefaultValues()` لحفظ قيم الإعدادات الناقصة.
+
+يعيد كل ملف في `langs/` مصفوفة ترجمات. تحمّل البوابة `langs/english.php` أساسًا ثم تستبدل القيم بترجمة لغة المستخدم. اقرأ الناتج داخل الإضافة عبر `$this->txt`.
+
+لتنسيق العناوين أو الملاحظات، أعد تعريف `getDisplayTexts()` بدءًا من `parent::getDisplayTexts()` وأعد المصفوفة المعدّلة. يمكن لمعالج مستقل قراءة الإعدادات عبر `app(ConfigHandler::class)->get($pluginName)` والترجمات عبر `app(LangHandler::class)->get($pluginName)`. الخدمتان في `LightPortal\Plugins` و`$pluginName` هو الاسم بنمط snake_case.
+
+مرّر الإعدادات والترجمات إلى القالب كمعاملات للعرض. يمرّر مثال Blade أدناه الترجمات في `$pluginTxt`.
+
+سجّل محلّل المحتوى عبر [contentTypes](./all-hooks.md#contenttypes) أو موفّر التعليقات عبر [commentProviders](./all-hooks.md#commentproviders).
+
 ## SSI
 
-إذا كان البرنامج المساعد يحتاج إلى استرداد أي بيانات باستخدام دوال SSI، استخدم طريقة `getFromSsi(السلسلة $function، ...$params)` المدمجة. كمعلمة `$function` يجب عليك تمرير اسم إحدى الدوال الواردة في الملف **SSI.php**، بدون بادئة `ssi_`. وعلى سبيل المثال:
+إذا كان البرنامج المساعد يحتاج إلى استرداد أي بيانات باستخدام دوال SSI، استخدم طريقة `getFromSsi(string $function, ...$params)` المدمجة. كمعلمة `$function` يجب عليك تمرير اسم إحدى الدوال الواردة في الملف **SSI.php**، بدون بادئة `ssi_`. وعلى سبيل المثال:
 
 ```php:line-numbers {17}
 <?php declare(strict_types=1);
@@ -147,9 +173,9 @@ class TopTopics extends SsiBlock
 }
 ```
 
-## Blade templates
+## قوالب Blade {#blade-templates}
 
-Your plugin can use a template with Blade markup. وعلى سبيل المثال:
+يمكن للإضافة استخدام قالب بمكوّنات Blade. إليك مثالًا.
 
 ```php:line-numbers {16,20}
 <?php declare(strict_types=1);
@@ -171,33 +197,34 @@ class Calculator extends Block
 
     public function prepareContent(Event $e): void
     {
-        echo $this->view(params: ['id' => $e->args->id]);
+        echo $this->view(params: ['id' => $e->args->id, 'pluginTxt' => $this->txt]);
     }
 }
 ```
 
-**Instructions:**
+**التعليمات**
 
-1. Create the `views` subdirectory inside your plugin directory if it doesn't exist.
-2. Create the file `default.blade.php` with the following content:
+1. أنشئ مجلد `views` داخل مجلد الإضافة إذا لم يكن موجودًا.
+2. عرّف ترجمة `title` في `langs/english.php`.
+3. أنشئ `views/default.blade.php` بالمحتوى التالي.
 
 ```blade
 <div class="some-class-{{ $id }}">
-    {{-- Your blade markup --}}
+    {{ $pluginTxt['title'] }}
 </div>
 
 <style>
-// Your CSS
+/* تنسيقات CSS الخاصة بك */
 </style>
 
 <script>
-// Your JS
+// شيفرة JavaScript الخاصة بك
 </script>
 ```
 
 ## Composer
 
-يمكن للملحق الخاص بك استخدام مكتبات الطرف الثالث المثبتة من خلال الملحن. تأكد من أن ملف 'composer.json' الذي يحتوي على التبعيات الضرورية، موجود في الدليل الإضافي. قبل نشر الإضافة الخاصة بك، افتح دليل الإضافات في سطر الأوامر وتشغيل الأمر: `composer install --no-dev -o`. بعد ذلك، يمكن تعبئة محتويات الدليل المساعد بكاملها كتعديل منفصل لـ SMF (على سبيل المثال راجع حزمة **PluginMaker**).
+يمكن لإضافتك استخدام مكتبات خارجية مثبّتة عبر Composer. تأكّد من وجود ملف `composer.json` الذي يحدّد التبعيات المطلوبة في مجلد الإضافة. قبل نشر الإضافة، افتح مجلدها في سطر الأوامر ونفّذ `composer install --no-dev -o`. يمكنك بعدها حزم محتويات المجلد كاملةً كتعديل مستقل لـ SMF، كما في حزمة **PluginMaker**.
 
 وعلى سبيل المثال:
 
@@ -233,9 +260,11 @@ class CarbonDate extends Plugin
       "nesbot/carbon": "^3.0"
     },
     "config": {
-      "optimize-autoloader": true
+      "optimize-autoloader": true,
+      "platform": {
+        "php": "8.2"
+      }
     }
 }
 ```
-
 :::

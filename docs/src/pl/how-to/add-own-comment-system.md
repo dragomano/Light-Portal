@@ -2,15 +2,12 @@
 description: Instrukcje dotyczące dodawania własnych komentarzy dla stron portalu
 ---
 
-# Dodaj własny system komentarzy
+# Dodawanie systemu komentarzy
 
-Załóżmy, że nie odpowiada ci domyślny system komentarzy i postanawiasz zintegrować z nim usługę zewnętrzną.
+Zainstaluj i włącz wtyczkę komentarzy zgodną z Twoją wersją Light Portal. Dostępne są między innymi Disqus, FacebookComments, Giscus, TelegramComments i VkComments.
 
-Wybierz i włącz jedną ze wtyczek widżetu komentarzy:
+1. Otwórz ustawienia wtyczki i wprowadź dane wymagane przez usługę.
+2. Przejdź do **Portal → Ustawienia → Strony i bloki**, wybierz dostawcę w opcji **Pokaż komentarze na stronie** i zapisz ustawienia.
+3. W zakładce **Dostosowanie** każdej wybranej strony włącz **Zezwalaj na komentarze** i zapisz stronę.
 
-- Disqus
-- FacebookComments
-- Giscus
-- VkComments
-
-Dostosuj ustawienia wtyczki do swoich potrzeb, a następnie przejdź do sekcji _Portal => Ustawienia => Strony i bloki_, znajdź opcję o nazwie **Pokaż komentarze na stronie** i wybierz żądaną opcję. Na koniec zapisz swoje ustawienia.
+Aby utworzyć własną wtyczkę komentarzy, zobacz hooki [commentProviders](../plugins/all-hooks.md#commentproviders) i [comments](../plugins/all-hooks.md#comments).

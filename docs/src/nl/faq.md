@@ -1,158 +1,157 @@
 ---
-title: FAQ
-description: Frequently Asked Questions about Light Portal
+title: Veelgestelde vragen
+description: Veelgestelde vragen — Light Portal
 ---
 
-# Frequently Asked Questions
+# Veelgestelde vragen
 
-Here are answers to the most popular questions about Light Portal.
+Hier vind je antwoorden op de meestgestelde vragen over Light Portal.
 
-## General questions
+## Algemene vragen
 
-### Which versions of SMF are supported?
+### Welke SMF-versies worden ondersteund?
 
-See [Installation](./getting-started/installation.md).
+Zie [Installatie](./getting-started/installation.md).
 
-### Where can I download Light Portal?
+### Waar kan ik Light Portal downloaden?
 
-See [Installation](./getting-started/installation.md).
-
----
-
-## Installation and Setup
-
-### How do I install Light Portal?
-
-See [Installation](./getting-started/installation.md).
-
-### How do I make the portal the front page?
-
-See [Portal Settings](./getting-started/configuration#settings-for-the-front-page-and-articles).
-
-### Can I use Light Portal alongside another portal?
-
-Yes, you can try combining two portals.
-
-1. Install Light Portal without removing the previous portal
-2. Go to **Settings** → **Miscellaneous** and change the `action`/`page` parameters to differ from the other portal
+Zie [Installatie](./getting-started/installation.md).
 
 ---
 
-## Pagina's
+## Installatie en configuratie
 
-### How do I create a new page?
+### Hoe installeer ik Light Portal?
 
-See [Add Page](./pages/create-new.md).
+Zie [Installatie](./getting-started/installation.md).
 
-### How do I configure SEO for pages?
+### Hoe maak ik het portal de startpagina?
 
-See [SEO Tab](./pages/create-new#seo-tab).
+Zie [Portalinstellingen](./getting-started/configuration.md#settings-for-the-front-page-and-articles).
 
-### What are categories and tags?
+### Kan ik Light Portal naast een ander portal gebruiken?
 
-See [Glossary](./glossary.md)
+Je kunt proberen beide portals tegelijk te gebruiken.
 
-You can create categories in **Portal** → **Categories** and tags in **Portal** → **Tags**.
+1. Installeer Light Portal en laat het bestaande portal staan.
+2. Ga naar **Instellingen → Overige** en geef `action` en `page` andere waarden dan in het andere portal.
+
+---
+
+## Pagina’s
+
+### Hoe maak ik een pagina?
+
+Zie [Pagina toevoegen](./pages/create-new.md).
+
+### Hoe stel ik SEO voor pagina’s in?
+
+Zie [Tabblad SEO](./pages/create-new.md#seo-tab).
+
+### Wat zijn categorieën en tags?
+
+Zie [Begrippenlijst](./glossary.md).
+
+Maak categorieën aan onder **Portal → Categorieën** en tags onder **Portal → Tags**.
 
 ---
 
 ## Blokken
 
-### How do I add a block?
+### Hoe voeg ik een blok toe?
 
-See [Add Block](./blocks/create-new.md).
+Zie [Blok toevoegen](./blocks/create-new.md).
 
-### How do I reorder blocks?
+### Hoe wijzig ik de volgorde van blokken?
 
-In the block management section, drag blocks to the desired order.
+Sleep de blokken in blokbeheer naar de gewenste positie.
 
-### Can I use JavaScript in blocks?
+### Kan ik JavaScript gebruiken in blokken?
 
-Yes, use an HTML-type block for this.
+Ja, gebruik een HTML-blok.
 
-:::warning Warning
+:::warning Waarschuwing
 
-Be careful with external scripts — they can slow down page loading or create security vulnerabilities.
+Externe scripts kunnen het laden vertragen of beveiligingsproblemen veroorzaken.
 
 :::
 
 ---
 
-## Plug-ins
+## Plugins
 
-### What are plugins?
+### Wat zijn plugins?
 
-Plugins extend Light Portal functionality. They can add new block types, integrate with other modifications, and provide additional features.
+Plugins breiden Light Portal uit met bloktypen, integraties met andere modificaties en extra functies.
 
-See [Manage Plugins](./plugins/manage.md) for details.
+Zie [Plugins beheren](./plugins/manage.md).
 
-### How do I install an additional plugin?
+### Hoe installeer ik een extra plugin?
 
-See [Installing additional plugins](./plugins/manage#installing-additional-plugins).
-
----
-
-## Design and Themes
-
-### How do I change the portal appearance?
-
-Light Portal uses the same theme as the rest of the forum. However, you can change the front page layout.
-
-1. **CSS**: Create a file `portal_custom.css` in the `Themes/default/css` folder
-2. **Layouts**: Create a custom front page layout in the `Themes/default/portal_layouts` folder
-
-See [Create Custom Layouts](./how-to/create-layout.md) for details.
+Zie [Meer plugins installeren](./plugins/manage.md#installing-additional-plugins).
 
 ---
 
-## Troubleshooting
+## Vormgeving en thema’s
 
-### Page isn't displaying
+### Hoe verander ik het uiterlijk van het portal?
 
-Check:
+Light Portal gebruikt het thema van het forum. Je kunt wel de indeling van de startpagina aanpassen.
 
-1. Page status (enabled/disabled)
-2. Correct URL (slug)
-3. Visibility settings (Access and placement tab in page settings)
+1. Maak `portal_custom.css` in `Themes/default/css`.
+2. Maak een eigen indeling in `Themes/default/portal_layouts`.
 
-### Block isn't displaying
-
-Check:
-
-1. Whether the block is enabled
-2. Which panel it is assigned to
-3. Visibility settings (Access and placement tab in block settings)
-
-### Errors after update
-
-1. Clear the forum cache and browser cache
-2. Enable weekly table optimization in the **Miscellaneous** tab in portal settings
-3. Reinstall/update plugins if necessary
-
-### Where can I find error logs?
-
-Light Portal logs are in the standard SMF logs. You can also enable debug mode in the portal settings.
+Zie [Eigen indelingen maken](./how-to/create-layout.md).
 
 ---
 
-## Development
+## Problemen oplossen
 
-### How do I create my own plugin?
+### Een pagina wordt niet weergegeven
 
-See [Add Plugin](./plugins/create-new.md).
+Controleer het volgende.
 
-### Where can I find documentation on hooks?
+1. De paginastatus (actief of uitgeschakeld)
+2. De URL en slug
+3. De zichtbaarheid bij toegang en plaatsing van de pagina
 
-See [Portal Hooks](./plugins/all-hooks.md).
+### Een blok wordt niet weergegeven
+
+Controleer het volgende.
+
+1. Of het blok actief is
+2. Aan welk paneel het is toegewezen
+3. De zichtbaarheid bij toegang en plaatsing van het blok
+
+### Fouten na een update
+
+1. Controleer of Light Portal en de geïnstalleerde plugins [samen zijn bijgewerkt](./getting-started/updating.md).
+2. Wis de cache van het forum en van je browser.
+
+### Waar staan de foutlogboeken?
+
+Light Portal gebruikt de gebruikelijke SMF-logboeken. Je kunt de foutopsporingsmodus in de portalinstellingen inschakelen.
 
 ---
 
-## Need Help?
+## Ontwikkeling
 
-If you didn't find the answer to your question:
+### Hoe maak ik een eigen plugin?
 
-1. Search the [support forum](https://www.simplemachines.org/community/index.php?topic=572393.0)
-2. Create a new post describing your problem
-3. Attach screenshots and error logs
+Zie [Plugin toevoegen](./plugins/create-new.md).
 
-Or use the comment section right on this page.
+### Waar vind ik de documentatie van hooks?
+
+Zie [Portalhooks](./plugins/all-hooks.md).
+
+---
+
+## Hulp nodig?
+
+Als je geen antwoord hebt gevonden, volg dan deze stappen.
+
+1. Zoek een oplossing op het [ondersteuningsforum](https://www.simplemachines.org/community/index.php?topic=572393.0).
+2. Plaats een nieuw bericht waarin je het probleem beschrijft.
+3. Voeg schermafbeeldingen en foutlogboeken toe.
+
+Je kunt ook op deze pagina reageren.

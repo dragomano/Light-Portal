@@ -5,61 +5,58 @@ order: 2
 
 # Seite hinzufügen
 
-In this section, you can create a portal page with the content you need.
+Hier können Sie eine Portalseite mit dem gewünschten Inhalt erstellen.
 
-## Page types
+## Seitentypen
 
-### Built-in content types
+### Integrierte Inhaltsformate
 
-- **BBC**: Allows BBCode markup for content
-- **HTML**: Raw HTML content
-- **PHP**: Executable PHP code (admin only)
+- **BBC** — Inhalt mit BBCode-Auszeichnung
+- **HTML** — HTML-Quelltext
+- **PHP** — Ausführbarer PHP-Code (nur für Administratoren)
 
-### Plugin-based pages
+### Inhaltsformate aus Plugins
 
-Plugins can extend the functionality by adding new page types or statuses. Examples:
+Aktivieren Sie ein Parser-Plugin, um das Erstellungsmenü um ein Format zu erweitern. Mit **Markdown** können Sie beispielsweise Seiten in Markdown verfassen.
 
-- **Markdown**: Enables Markdown syntax for content
-- **BlogMode**: Adds a new "Blog entry" type for displaying pages in a separate menu section
+## Inhalt
 
-## Content tab
+Hier können Sie Folgendes einstellen.
 
-Aquí puede configurar:
+- Titel
+- Inhalt
 
-- titel
-- inhalt
+![Reiter „Inhalt“](content_tab.png)
 
-![Content tab](content_tab.png)
+## Zugriff und Platzierung
 
-## Pestaña de acceso y colocación
+Hier können Sie Folgendes einstellen.
 
-Aquí puede configurar:
-
-- status — inactive, active, or unapproved
+- Status – inaktiv, aktiv oder nicht genehmigt
 - Berechtigungen — geben Sie an, wer auf Ihre Seite zugreifen wird
-- kategorie — wenn Sie die Dinge organisiert halten möchten
-- type — default, internal, or draft
+- Kategorie – zur Organisation der Seiten
+- Typ – Standard, intern oder Entwurf. **BlogMode** ergänzt die Option **Blogeintrag** für Benutzer, die Blogeinträge veröffentlichen dürfen.
 
-![Access tab](access_tab.png)
+![Reiter „Zugriff und Platzierung“](access_tab.png)
 
-## SEO tab
+## SEO-Reiter {#seo-tab}
 
-Aquí puede configurar:
+Hier können Sie Folgendes einstellen.
 
 - slug — ist der Teil der URL (`?page=slug`)
 - Beschreibung — die Meta-Beschreibung
 - Tags — werden angezeigt als Seiten-Tags und Meta-Keywords
 
-![SEO tab](seo_tab.png)
+![SEO-Reiter](seo_tab.png)
 
-## Tuning tab
+## Feineinstellungen
 
-Aquí puede configurar:
+Hier können Sie Folgendes einstellen.
 
 - Datum und Zeitpunkt der Veröffentlichung — die Seite kann nach einem Zeitplan veröffentlicht werden
-- zeige den Titel — kann deaktiviert werden, wenn Sie Ihren eigenen Header auf der Seite haben
+- Titel anzeigen. Bei einer eigenen Überschrift können Sie diese Option deaktivieren.
 - zeige den Autor und das Erstellungsdatum an
 - verwandte Seiten anzeigen
-- kommentare — Sie können sie für jede Seite einzeln zulassen oder verweigern
+- Kommentare pro Seite erlauben oder sperren
 
-![Tuning tab](tuning_tab.png)
+![Reiter „Feineinstellungen“](tuning_tab.png)

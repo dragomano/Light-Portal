@@ -20,7 +20,7 @@ description: قائمة بالمفاهيم الأساسية المستخدمة �
 
 ## مقالة
 
-Cards on the front page that display the content set in the settings: forum boards or topics, pages, images, etc.
+بطاقات في الصفحة الرئيسية تعرض المحتوى المحدد في الإعدادات، مثل الأقسام والمواضيع والصفحات والصور.
 
 ## الفئة
 

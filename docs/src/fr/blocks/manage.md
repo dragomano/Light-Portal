@@ -1,20 +1,20 @@
 ---
-description: Description de la zone de gestion des plugins
+description: Présentation de la section de gestion des blocs
 order: 1
 ---
 
 # Gérer les blocs
 
-This section shows all the portal blocks that are set up, whether they're enabled or disabled. The blocks are sorted by panel.
+Cette section affiche tous les blocs configurés, actifs ou inactifs, regroupés par panneau.
 
-For each block, we see its icon, title or description, type, output panel, priority, and a list of available actions.
+Chaque bloc affiche son icône, son titre ou sa description, son type, son panneau, sa priorité et les actions disponibles.
 
-![Manage blocks](manage_blocks.png)
+![Gérer les blocs](manage_blocks.png)
 
-Les actions suivantes sont disponibles pour chaque page :
+Les actions suivantes sont disponibles pour chaque bloc :
 
 - Changement de priorité - à l'intérieur de chaque panneau, vous pouvez configurer un ordre individuel de blocs
 - Activer/désactiver le statut (activer ou désactiver)
-- Cloner - créer un nouveau bloc qui copie le courant
+- Cloner — créer une copie du bloc sélectionné
 - Modifier - modifier les paramètres d'un bloc spécifique
 - Supprimez

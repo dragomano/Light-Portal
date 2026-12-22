@@ -14,7 +14,7 @@ Mevcut ayarların her birini ayrıntılı olarak tanımlamayacağız, yalnızca 
 
 Bu bölümde portal ön sayfasını tamamen özelleştirebilir, bağımsız modu etkinleştirebilir ve portal öğelerine erişmek için kullanıcı izinlerini değiştirebilirsiniz.
 
-### Ön sayfa ve makaleler için ayarlar
+### Ön sayfa ve makaleler için ayarlar {#settings-for-the-front-page-and-articles}
 
 Portal ana sayfasının içeriğini değiştirmek için uygun "portal ana sayfası" modunu seçin:
 
@@ -32,7 +32,7 @@ Bu kendi ana sayfanızı belirleyebileceğiniz ve ana menüden (kullanıcı list
 
 ### Izinler
 
-Burada, portalın çeşitli öğeleri (bloklar ve sayfalar) ile KİMİN ve NEYİ yapabileceğini basitçe belirtirsiniz.
+Portalın bloklarına ve sayfalarına kimlerin erişebileceğini ve hangi işlemleri yapabileceğini belirleyin.
 
 ## Sayfalar ve bloklar
 
@@ -42,7 +42,7 @@ Bu bölümde, sayfaların ve blokların oluşturulması ve görüntülenmesi sı
 
 Bu bölümde, mevcut portal panellerinin bazı ayarlarını değiştirebilir ve bu panellerdeki blokların yönünü özelleştirebilirsiniz.
 
-![Panels](panels.png)
+![Portal panelleri](panels.png)
 
 ## Çeşitli
 
@@ -50,8 +50,8 @@ Bu bölümde, şablon ve eklenti geliştiricileri için faydalı olabilecek port
 
 ### Uyumluluk modu
 
-- Portalın **action** parametresinin değeri - bu ayarı değiştirerek Light Portal'ı diğer benzer modifikasyonlarla birlikte kullanabilirsiniz. Böylece ana sayfa belirtilen adreste açılacaktır.
-- Portal sayfaları için **page** parametresi - yukarıya bakın. Benzer şekilde, portal sayfaları için - parametreyi değiştirin ve farklı URL'lerle açılacaklardır.
+- Light Portal’ı benzer modifikasyonlarla birlikte kullanmak için `action` parametresini değiştirin. Ana sayfa belirttiğiniz adreste açılır.
+- `action` parametresinde olduğu gibi, portal sayfalarının farklı URL’lerde açılması için `page` parametresini değiştirin.
 
 ### Bakım
 
